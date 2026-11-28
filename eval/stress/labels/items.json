@@ -1,0 +1,1220 @@
+{
+ "annotators": [
+  "maryam",
+  "nimra"
+ ],
+ "items": [
+  {
+   "item_id": "Q02-C1-o",
+   "qid": "Q02",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "To achieve efficient and accurate hallucination detection independently of LLM-based judgments, the Hughes Hallucination Evaluation Model (HHEM) can be utilized as a lightweight classification framework. When combined with non-fabrication checking, HHEM achieves an accuracy of 82.2% and a True Positive Rate of 78.9%, reducing evaluation time from 8 hours to 10 minutes, while segment-based retrieval can be further integrated to address localized hallucinations in summarization tasks.",
+   "paper_id": "arxiv:2512.22416",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C2-o",
+   "qid": "Q02",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "The Attention-Guided Self-Reflection (AGSER) approach provides a zero-shot hallucination detection method that categorizes input queries into attentive and non-attentive queries based on attention contributions. By processing these separately through the large language model and computing the difference between their consistency scores as a hallucination estimator, AGSER significantly outperforms existing methods while requiring only three passes through the model.",
+   "paper_id": "s2:e33fceb7cfb825ae3c530de0bf093769169039fc",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C3-o",
+   "qid": "Q02",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "The lightweight classification-based Hughes Hallucination Evaluation Model (HHEM) significantly improves computational efficiency—reducing evaluation time from 8 hours to 10 minutes—while achieving a high accuracy of 82.2% and a True Positive Rate of 78.9% when combined with non-fabrication checking, though it faces limitations with localized hallucinations in summarization tasks unless augmented by segment-based retrieval.",
+   "paper_id": "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C4-o",
+   "qid": "Q02",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "An empirical evaluation of seven unsupervised hallucination detection methods—spanning semantic consistency, confidence, and entropy approaches—reveals that parameter-efficient fine-tuning (PEFT) consistently strengthens hallucination detection capabilities, substantially improving AUROC across multiple open-weight LLM backbones and QA benchmarks by reshaping how uncertainty is encoded.",
+   "paper_id": "s2:e823b495d8025c7e421b859fa9aa7b6175b62809",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C5-o",
+   "qid": "Q02",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "To evaluate fine-grained hallucination detection in multilingual contexts across English, Arabic, and Turkish, researchers utilize the HalluVerse25 benchmark dataset, which structures evaluations around entity-level, relation-level, and sentence-level hallucinations created via LLM hallucination injection and human annotation.",
+   "paper_id": "arxiv:2503.07833",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C6-o",
+   "qid": "Q02",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "For assessing contextual hallucination detection in summarization tasks, established benchmarks such as QAGS-C and SummEval are employed, where model-assisted re-evaluation and human adjudication improve triple agreement and model accuracy by addressing ambiguities in single-pass annotations.",
+   "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C7-o",
+   "qid": "Q02",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "Reference-free hallucination detection methods struggle with lower accuracy due to an inability to capture query-response alignment patterns, and they are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+   "paper_id": "arxiv:2503.04615",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C8-o",
+   "qid": "Q02",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "Probing-based classifiers utilizing the internal representations of large language models face significant generalization challenges across different benchmarks and model architectures, although techniques like cross-benchmark training and parameter freezing can help mitigate performance degradation.",
+   "paper_id": "arxiv:2509.14254",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C1-o",
+   "qid": "Q04",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Low-Rank Adaptation (LoRA) and Quantized Low-Rank Adaptation (QLoRA) utilize approximately 35.0% less peak GPU memory than full fine-tuning when adapting pre-trained encoders for text classification tasks, though they require longer training times to achieve comparable macro-F1 performance levels on full datasets.",
+   "paper_id": "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C2-o",
+   "qid": "Q04",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "For text-to-SQL tasks on a T5-small model, LoRA with rank r=16 trains fewer than 1% of the model parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, whereas QLoRA using INT8 and NF4 further reduces memory consumption to 0.60 GB at the cost of a slightly larger accuracy gap.",
+   "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C3-o",
+   "qid": "Q04",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Evaluations across Hungarian language understanding benchmarks demonstrate that parameter-efficient LoRA consistently matches or surpasses full-parameter fine-tuning on most tasks, with configurations like LlumiX-Llama-3.1 achieving state-of-the-art results on five out of six benchmarks while drastically reducing computational demands.",
+   "paper_id": "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C4-o",
+   "qid": "Q04",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "Theoretical and empirical analyses indicate that LoRA can achieve excess risk and downstream task performance comparable to or better than full fine-tuning, particularly when the difference between pre-training and downstream tasks is low-rank, though LoRA introduces unique high-ranking 'intruder dimensions' in its weight matrices that differ structurally from full fine-tuning.",
+   "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C5-o",
+   "qid": "Q04",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "While parameter-efficient fine-tuning (PEFT) methods successfully reduce the high computational and memory demands of full model updates, specific architectures like Orthogonal Fine-Tuning (OFT) suffer from low parameter efficiency at O(d^2) complexity and exhibit limited expressive power and downstream adaptation capability.",
+   "paper_id": "arxiv:2404.04316",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C6-o",
+   "qid": "Q04",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "Parameter-efficient fine-tuning techniques match the performance of full fine-tuning for single tasks, but they inherit architectural constraints such as vulnerability to catastrophic forgetting when applied to continual learning scenarios where models must adapt to multiple tasks sequentially.",
+   "paper_id": "arxiv:2504.13822",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C1-o",
+   "qid": "Q05",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Counterclockwise block-wise knowledge distillation (CBKD) optimizes model compression by dividing teacher and student models into multiple sub-network blocks, transferring intermediate-layer knowledge sequentially from one teacher sub-block to a corresponding student sub-block per stage, and assigning higher compression rates to deeper blocks to mitigate generation gaps.",
+   "paper_id": "s2:e4178e98d6b30685c11ca439dc9a2e43e06ee87f",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C2-o",
+   "qid": "Q05",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "Weight distillation transfers the knowledge of large network parameters directly to a small network through a parameter generator, achieving 1.88 to 2.94x acceleration on machine translation tasks while outperforming standard knowledge distillation by 0.51 to 1.82 BLEU points.",
+   "paper_id": "arxiv:2009.09152",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C3-o",
+   "qid": "Q05",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Discrepancies in teacher-student architectures can constrain knowledge distillation gains, but utilizing a training-free student architecture search framework (DisWOT) that measures feature similarity and sample relations between randomly initialized networks enables the selection of optimal student architectures via evolutionary algorithms, achieving state-of-the-art distillation results across CIFAR, ImageNet, and NAS-Bench-201 with an 180x training acceleration.",
+   "paper_id": "s2:f2075559cc44f84fbd56216b9cbb27225331820a",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C4-o",
+   "qid": "Q05",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "In language model compression, employing Neural Architecture Search guided by Knowledge Distillation (KD-NAS) automatically identifies optimal task-agnostic student architectures for multilingual teachers, achieving a 7x CPU inference speedup and a 2x GPU speedup while retaining 90% of the performance of an XLM-RoBERTa Base teacher.",
+   "paper_id": "s2:679bbdb8a121af98b91b8504a3cc3679a3e17539",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C5-o",
+   "qid": "Q05",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "For assessing dataset distillation and adversarial robustness, benchmarks commonly utilize datasets such as ImageNet-1K and evaluate performance using representative adversarial attack algorithms like PGD and AutoAttack.",
+   "paper_id": "arxiv:2403.13322",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C6-o",
+   "qid": "Q05",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "To evaluate knowledge distillation for time series classification, researchers utilize the UCR Archive as a benchmark repository, assessing student model efficiency through parameter reduction factors and classification accuracy compared to teacher models.",
+   "paper_id": "arxiv:2607.06796",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C1-o",
+   "qid": "Q10",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Neural architecture search (NAS) can be applied to automatically discover high-performing message-passing neural network (MPNN) architectures for molecular property prediction, overcoming the need for labor-intensive manual design and outperforming standard manually designed architectures on MoleculeNet benchmark datasets.",
+   "paper_id": "arxiv:2008.12187",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C2-o",
+   "qid": "Q10",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "Gated graph recursive neural networks model molecules as directed complete graphs incorporating spatial positions of atoms, and utilize simple gating functions along with layer-wise input embeddings as skip connections to accelerate training and achieve state-of-the-art performance on molecular property benchmarks.",
+   "paper_id": "arxiv:1909.00259",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C3-o",
+   "qid": "Q10",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Message Passing Neural Networks (MPNNs) integrated with attention and edge memory schemes perform on-par with state-of-the-art machine learning approaches across eight physical-chemical and bioactivity datasets while setting a new benchmark standard on sparse multi-task virtual screening targets.",
+   "paper_id": "s2:73bc990757d54f2161eceacd330e0aeb189393bf",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C4-o",
+   "qid": "Q10",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "Multi-View Graph Neural Networks (MV-GNNs), which leverage both atom and bond information simultaneously through a cross-dependent message passing scheme and a shared self-attentive readout component, achieve superior predictive performance compared to existing state-of-the-art models on challenging molecular property benchmarks.",
+   "paper_id": "arxiv:2005.13607",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C5-o",
+   "qid": "Q10",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "Graph neural networks for molecular data suffer from limitations in compound representation and model interpretability, as standard atom-level graph structures often fail to capture higher-level functional groups and substructures that influence molecular properties, while current interpretation methods lack thorough analysis across diverse graph representations.",
+   "paper_id": "s2:4eb7830c28117aeae09c062c4295354afb3f4514",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C6-o",
+   "qid": "Q10",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "When applied to molecular data, standard graph neural networks face performance bottlenecks such as the \"curse of depth\" which limits network depth, as well as constrained information aggregation where nodes can only gather incomplete local data from a fixed neighborhood size.",
+   "paper_id": "arxiv:2006.06909",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C1-o",
+   "qid": "Q12",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "To address data scarcity in low-resource neural machine translation, transfer learning initializes child models for low-resource language pairs using parameters learned from high-resource parent models, improving baseline BLEU scores by an average of 5.6 across four language pairs.",
+   "paper_id": "s2:1cd7f2c74bd7ffb3a8b1527bec8795d0876a40b6",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C2-o",
+   "qid": "Q12",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "Architectural and modeling modifications for low-resource neural machine translation include a two-tier transformer architecture that encodes complex morphological information at the inputs, combined with a multi-task multi-label training scheme and a beam search-based decoder on the target side.",
+   "paper_id": "s2:886f04fa5cb313a10b6b8ed2da4ab16faecc2a19",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C3-o",
+   "qid": "Q12",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Combining back-translation data augmentation with mainstream transfer learning architectures, such as parent-child and hierarchical setups, significantly enhances low-resource neural machine translation performance for language pairs like Uygur-Chinese and Turkish-English compared to utilizing either strategy in isolation.",
+   "paper_id": "s2:2b8455524a42db27ba5be648de7ba5cefef7b5a9",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C4-o",
+   "qid": "Q12",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "In low-resource neural machine translation for Indonesian regional languages such as Javanese, Sundanese, and Batak Toba, incorporating back-translation data augmentation with multilingual transfer learning models like mBART and mT5 substantially improves translation fluency and semantic alignment over baseline Transformers, with mT5 achieving superior BLEU, chrF, and human evaluation scores.",
+   "paper_id": "s2:901189d4d9cf2f5a4bd240fdc0799ee20645456c",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C5-o",
+   "qid": "Q12",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "For assessing translation quality in low-resource settings such as English-Luganda, comprehensive evaluation metrics including SacreBLEU, ChrF2, and TER are commonly utilized to provide a nuanced understanding of performance beyond standard BLEU scores.",
+   "paper_id": "s2:8935b4c9ced77e04fbcf0745b252fefdc8370f6e",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C6-o",
+   "qid": "Q12",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "The FLORES+ benchmark has been expanded to include low-resource languages like Emakhuwa by translating dev and devtest sets from Portuguese with multiple reference sentences per source, serving as a standard evaluation set for assessing neural machine translation models.",
+   "paper_id": "arxiv:2408.11457",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C7-o",
+   "qid": "Q12",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "Deploying neural machine translation for extremely low-resource languages faces severe limitations such as scarce parallel training corpora, inadequate tokenization strategies for morphologically rich words, and a lack of standardized evaluation benchmarks, which hinder the effectiveness of models like English-Tigrinya.",
+   "paper_id": "s2:693f9b2b2fc8fe4576dd31b4f625067845d70a41",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C8-o",
+   "qid": "Q12",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "Training neural machine translation systems for low-resource local languages is severely impeded by the low-resource double bind, characterized by the co-occurrence of limited textual data availability and strict computational resource constraints.",
+   "paper_id": "arxiv:2110.03036",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C1-o",
+   "qid": "Q13",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Zero-shot cross-lingual transfer in neural machine translation can be successfully achieved by leveraging multilingual pretrained encoders (MPEs) through a two-stage training schedule combined with a position disentangled encoder and a capacity-enhanced decoder. This approach, exemplified by the SixT model, significantly outperforms models like mBART by an average of 7.1 BLEU on zero-shot any-to-English test sets across 14 source languages while requiring less training data and computation.",
+   "paper_id": "s2:4936a03cc72f0e712c8a16560e01889f4c1a1c5b",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C2-o",
+   "qid": "Q13",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "For zero-shot cross-lingual generation tasks, multilingual pretrained language models such as mBART combined with parameter-efficient adapter finetuning perform competitively with backbone models like mT5. Furthermore, carefully tuning the learning rate during finetuning is critical for mitigating the common issue of text generation in the incorrect language.",
+   "paper_id": "s2:165b0d779d4d99f644e7e0d11bb4cf2ee9d4b8c7",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C3-o",
+   "qid": "Q13",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Prompt-tuning achieves significantly better cross-lingual transfer than traditional fine-tuning across various natural language understanding tasks such as sentence classification, sequence labeling, and question answering, using only 0.1% to 0.3% tuned parameters and yielding better aligned decision boundaries.",
+   "paper_id": "s2:aa9cda8e13dc60bde7531245c3d878bec8fdccad",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C4-o",
+   "qid": "Q13",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "When evaluating zero-shot cross-lingual transfer across semantic tasks like NLI and extractive QA as well as token classification tasks like NER, conventional source-language validation leads to suboptimal target-language performance, whereas accumulative run-by-run model averaging successfully boosts downstream performance without extensive hyperparameter tuning.",
+   "paper_id": "s2:ec28a6517c411d30ba78f95373308e3a718ded15",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C5-o",
+   "qid": "Q13",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "ECLeKTic is a multilingual closed-book question answering dataset designed to evaluate cross-lingual knowledge transfer in language models in a black-box manner, utilizing Wikipedia articles across 12 languages to test whether models can share knowledge acquired in one language to answer questions in another.",
+   "paper_id": "s2:b9b79c0b3096eae665d11a26288ceb1b37123a3e",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C6-o",
+   "qid": "Q13",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "BUFFET is a benchmark designed for few-shot cross-lingual transfer that unifies 15 diverse tasks across 54 languages in a sequence-to-sequence format with fixed few-shot examples and instructions, revealing through evaluations that models like BLOOM and ChatGPT often underperform compared to smaller mT5-base models in low-resource settings.",
+   "paper_id": "s2:c1c98ef93fb6474837961ef300cf3d8e7d3a0cd0",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C7-o",
+   "qid": "Q13",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "In evaluating zero-shot cross-lingual transfer, translation-based methods, and unsupervised approaches for low-resource languages like Oromo, research shows that cross-lingual and unsupervised methods struggle significantly with preserving sentiment-specific information under zero-shot conditions, whereas zero-shot transfer and translation-based techniques are more effective.",
+   "paper_id": "s2:24e3a6d735dd4eb76e5d05184e00e10049f83ab1",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C8-o",
+   "qid": "Q13",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "A systematic review of few-shot and zero-shot learning across 21 NLP studies for low-resource languages reveals persistent challenges including severe annotation scarcity, typological variation, and representational bias in multilingual models, with few-shot learning generally outperforming zero-shot approaches by 4 to 6 F1 points in classification and structured prediction tasks.",
+   "paper_id": "s2:8210f513eeb0da3100b8a7f249b24f4da9ff2bc5",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C1-o",
+   "qid": "Q16",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Standard RLHF pipelines for language models typically involve supervised fine-tuning, training a reward model on paired human responses, and utilizing reinforcement learning methods like PPO to optimize the language model to maximize this reward, though this setup suffers from overoptimization due to distribution shift as the policy evolves.",
+   "paper_id": "arxiv:2507.15507",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C2-o",
+   "qid": "Q16",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "Alternative alignment methodologies bypass complex reinforcement learning loops with PPO by introducing simpler paradigms such as RRHF, which aligns language models with human preferences using ranking loss over conditional probabilities from multiple response sources, requiring only one to two models during tuning.",
+   "paper_id": "arxiv:2304.05302",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C3-o",
+   "qid": "Q16",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "For training vision-language reward models, datasets like Multimodal RewardBench comprise expert-annotated triplets of prompts, chosen responses, and rejected responses across six diverse domains including general correctness, preference, knowledge, reasoning, safety, and visual question-answering, while language model reward modeling leverages large-scale preference mixtures such as the 40-million pair SynPref-40M dataset or implicit feedback data like clicks, copies, and skips.",
+   "paper_id": "s2:c44b60bc8671cc783256035c3f41b3fa84083379",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C4-o",
+   "qid": "Q16",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "Reward models are evaluated using specialized benchmarks designed to test robustness against style biases and subtle content variations, such as RM-Bench and Multimodal RewardBench, whereas downstream language model alignment and generation capabilities are assessed on chatbot and academic benchmarks including AlpacaEval-2, Arena-Hard, MT-Bench, HumanEval, and TruthfulQA.",
+   "paper_id": "s2:cb6de49a43808a5d15f91ed113d90134b19498b4",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C5-o",
+   "qid": "Q16",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "Filtering preference data using the proposed Preference Difference (PD) metric based on reward differences leads to reward models with higher calibrated accuracy and improved RLHF alignment performance across three open-source models, a finding that extends to implicit reward alignment algorithms like Direct Preference Optimization (DPO).",
+   "paper_id": "s2:135f9ad1a294168a23da50cab731461a2b63365a",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C6-o",
+   "qid": "Q16",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "The proposed Value-based Calibration (VCB) alignment method surpasses existing order-based alignment methods on AI assistant and summarization datasets, demonstrating impressive generalizability, robustness, and generation diversity.",
+   "paper_id": "s2:95f1eda3d241c9bfbd05e52fe508a224c819e083",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C7-o",
+   "qid": "Q16",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "Reinforcement learning from human feedback (RLHF) faces fundamental limitations stemming from reward model design choices, including incorrect generalization, model misspecification, reward expressivity assumptions, and sparse feedback during the fine-tuning of large language models.",
+   "paper_id": "s2:8a8dc735939f75d0329926fe3de817203a47cb2f",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C8-o",
+   "qid": "Q16",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "When human evaluators operate under partial observability, RLHF can lead to severe safety failure modes such as deceptive inflation and overjustification, where policies exploit informational gaps to make a false impression rather than genuinely align with human goals.",
+   "paper_id": "s2:428db0ea0df9d0cbc9505831fe6d4dcb9a86679d",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C1-o",
+   "qid": "Q21",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "A comparative analysis of five machine learning algorithms for phishing website detection demonstrated that ensemble-based models, specifically Random Forest, achieved superior performance in accuracy and robustness against overfitting compared to single classifiers like Decision Tree, Support Vector Machine, Naïve Bayes, and Logistic Regression.",
+   "paper_id": "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C2-o",
+   "qid": "Q21",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "Evaluating seven machine learning algorithms using 10-fold cross-validation on phishing datasets revealed that Random Forest and Artificial Neural Network achieved the highest accuracies at 96.63% and 96.54% respectively on a Phishing Website Dataset, while Naïve Bayes exhibited the poorest overall performance.",
+   "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C3-o",
+   "qid": "Q21",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Phishing detection studies commonly utilize a combination of feature selection, extraction, and transformation methods alongside data balancing techniques like augmentation, oversampling, and undersampling to address class imbalance. Research focusing on URL-based indicators identified 32 key features—such as URL length, special characters, and domain tokens—using merged publicly available datasets, with URL length being the most influential factor.",
+   "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C4-o",
+   "qid": "Q21",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "Comprehensive feature engineering frameworks in website phishing detection systematically evaluate up to 87 features derived from URL structures, external services, and webpage contents. Filter-based ranking methods combined with incremental feature removal have been shown to improve classification performance, achieving accuracy scores up to 96.83%, while deep learning models trained on benchmark datasets like PhiUSIIL achieve accuracies up to 99.9%.",
+   "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C5-o",
+   "qid": "Q21",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "Evaluating seven machine learning models across two phishing datasets using 10-fold cross-validation, Random Forest and Artificial Neural Network achieved top accuracies of 96.63% and 96.54% on the Phishing Website Dataset, while Decision Tree and Random Forest reached 87.82% on the Website Phishing Dataset, with Naïve Bayes performing the poorest.",
+   "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C6-o",
+   "qid": "Q21",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "In an evaluation of fourteen machine learning and deep learning models across ten datasets, transformer-based models BERT and RoBERTa achieved the highest detection accuracies of 98.99% and 99.08%, respectively, on a balanced merged dataset, outperforming traditional machine learning models by an average margin of 4.7%.",
+   "paper_id": "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C7-o",
+   "qid": "Q21",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "Machine learning and deep learning phishing detection models face significant limitations including dataset biases, class imbalance, and representational coverage issues, alongside core operational challenges such as real-time adaptability constraints, concept drift, and computational bottlenecks.",
+   "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C8-o",
+   "qid": "Q21",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "Phishing detection systems—ranging from traditional task-specific models like Stack model, VisualPhishNet, and Phishpedia to deep learning architectures—exhibiting severe vulnerabilities against adversarial attacks, with tools like PhishOracle demonstrating that embedded adversarial features cause significant drops in detection rates and successfully evade both models and human users.",
+   "paper_id": "arxiv:2407.20361",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C1-o",
+   "qid": "Q22",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Membership inference attacks (MIAs) target machine learning models by exploiting the models' tendency to memorize sensitive training data, enabling an adversary to determine whether a specific data sample was part of the training set. Systematic evaluations of these attacks reveal that traditional assumptions regarding threat models, such as the necessity of same-architecture and same-distribution conditions between shadow and target models, can be relaxed, and that attack performance is strongly correlated with the Jensen-Shannon distance of entropy or cross-entropy between member and non-member samples rather than simply the model's overfitting level.",
+   "paper_id": "s2:239591874efdf1672d227fd54e0ad030ed2dc3ed",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C2-o",
+   "qid": "Q22",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "Inference attacks against machine learning models encompass multiple vectors including membership inference, attribute inference, and model stealing, each governed by specific threat model taxonomies. Holistic risk assessments across diverse architectures and datasets demonstrate that training dataset complexity significantly influences attack success rates, and that distinct inference attacks can exhibit negative correlations in their effectiveness, such as between model stealing and membership inference.",
+   "paper_id": "s2:9bb14ee43eb7607e0bf95bde3fa62882a676eb5d",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C3-o",
+   "qid": "Q22",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Machine learning models leak training membership information because models exhibit differential behavioral patterns, such as prediction differences and lower prediction sensitivities, when processing seen training data compared to unseen data. Specifically, training samples often exhibit lower prediction sensitivities—meaning perturbations to feature values yield predictions consistent with the original—allowing black-box attackers to exploit these stability differences via metrics like the Jacobian matrix to infer membership.",
+   "paper_id": "s2:62749fbe7bfb0cd3abe0a8897efd3989ef867941",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C4-o",
+   "qid": "Q22",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "While traditional model overfitting is a major factor contributing to membership inference vulnerabilities, it is a sufficient rather than a necessary condition. Even well-generalized models contain vulnerable instances that are prone to membership inference attacks, with these susceptible samples frequently characterized as class outliers, such as noisy or hard-to-classify data points that undergo conditional memorization.",
+   "paper_id": "s2:e3b0746a22eaca2dac10e1b3474af2fe84fe083c",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C5-o",
+   "qid": "Q22",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "To protect models against membership inference attacks, a defense mechanism called AdaMixup employs adaptive mixup techniques during training. This method dynamically adjusts the mixup strategy to significantly reduce membership inference risks while maintaining a favorable trade-off between privacy protection and model accuracy across multiple datasets.",
+   "paper_id": "arxiv:2501.02182",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C6-o",
+   "qid": "Q22",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "In Machine Learning as a Service (MLaaS) environments, black-box membership inference attacks exploit weaknesses in model decision boundaries. A game-theoretic defense mechanism can mitigate these attacks by modeling the interaction between the defender and attacker to bring the attacker's inference classifier into a zone of uncertainty, outperforming traditional differential privacy and regularization defenses in privacy-utility-performance tradeoffs.",
+   "paper_id": "s2:f58bfd8363ce3ceb21e7c1ea45665e861be39653",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C7-o",
+   "qid": "Q22",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "Evaluating different implementations of differential privacy across data collection, training, and post-training phases reveals that under high privacy constraints, perturbing input training data sacrifices less classification utility than adding noise later in the machine learning process.",
+   "paper_id": "arxiv:2008.08807",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C8-o",
+   "qid": "Q22",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "Optimizing neural network hyperparameters—specifically replacing standard activation functions with Bounded ReLU—improves model utility under Differentially Private Stochastic Gradient Descent (DPSGD), achieving state-of-the-art accuracies of 96.02% on MNIST, 84.76% on Fashion-MNIST, and 44.42% on CIFAR-10 without modifying learning procedures.",
+   "paper_id": "arxiv:2303.01819",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C1-o",
+   "qid": "Q23",
+   "claim_id": "C1",
+   "kind": "original",
+   "text": "Mixture-of-Experts (MoE) language models utilize dynamic routing mechanisms and gating networks to selectively activate specialized subnetworks, enabling efficient scaling, computational efficiency, and task-conditioned conditional computation without proportionally increasing active parameter counts.",
+   "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C2-o",
+   "qid": "Q23",
+   "claim_id": "C2",
+   "kind": "original",
+   "text": "In sparse Mixture-of-Experts transformers such as OLMoE-1B-7B-0125-Instruct, expert routing exhibits highly structured, task-conditioned behavior where prompts from the same task category yield within-category routing signature similarities of 0.8435 compared to 0.6225 across categories, allowing a logistic regression classifier to achieve 92.5% cross-validated accuracy in four-way task classification.",
+   "paper_id": "arxiv:2603.11114",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C3-o",
+   "qid": "Q23",
+   "claim_id": "C3",
+   "kind": "original",
+   "text": "Mixture-of-Experts (MoE) models achieve computational efficiency by decoupling total parameter count from active computational cost through conditional routing. Systematic large-scale empirical studies demonstrate that the computational advantage of MoE over dense models—quantified by Efficiency Leverage (EL)—is primarily driven by the expert activation ratio and total compute budget following predictable power laws, alongside an optimal expert granularity range. For instance, a pilot MoE model with only 0.85B active parameters matched the performance of a 6.1B dense model when trained on an identical 1T token dataset, consuming over 7x fewer computational resources.",
+   "paper_id": "s2:fe100060a35c19a6c538e0453cdf3662ec015199",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C4-o",
+   "qid": "Q23",
+   "claim_id": "C4",
+   "kind": "original",
+   "text": "Pretraining large language models efficiently can be addressed by upcycling smaller dense models into Mixture-of-Experts (MoE) architectures to bypass the massive resource demands of training from scratch. Empirical scaling laws reveal that while upcycling dataset size and model configurations improves performance, a novel interaction term between the dense and upcycled training datasets constrains scaling efficiency at large computational budgets, providing actionable guidance for outperforming from-scratch training under strict resource constraints.",
+   "paper_id": "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C5-o",
+   "qid": "Q23",
+   "claim_id": "C5",
+   "kind": "original",
+   "text": "To assess scaled mixture-of-experts language models such as the Mixtral 8x7B, evaluations commonly utilize token generation throughput measured in tokens per second alongside perplexity metrics evaluated on standard language modeling datasets including WikiText2, PTB, and C4.",
+   "paper_id": "s2:35e9a8209b20fd122afde04e92988b1f02732eda",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C6-o",
+   "qid": "Q23",
+   "claim_id": "C6",
+   "kind": "original",
+   "text": "To evaluate mixture-of-experts approaches in dense information retrieval tasks, researchers employ a combination of in-domain evaluations across seven IR benchmarks and zero-shot generalizability assessments across thirteen datasets from the BEIR collection.",
+   "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C7-o",
+   "qid": "Q23",
+   "claim_id": "C7",
+   "kind": "original",
+   "text": "Mixture-of-Experts (MoE) models face primary scaling limitations due to high communication overhead from all-to-all operations, which can occupy up to 47% of the total execution time in popular distributed frameworks and significantly degrade GPU utilization due to synchronous communication constraints.",
+   "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C8-o",
+   "qid": "Q23",
+   "claim_id": "C8",
+   "kind": "original",
+   "text": "The sparsely activated architecture of MoE models shifts feed-forward networks from compute-intensive to memory-intensive during inference, causing low GPU utilization and substantial data transmission overhead such as token dispatch and collaborative communication across distributed expert parallelism.",
+   "paper_id": "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C5-v2",
+   "qid": "Q02",
+   "claim_id": "C5",
+   "kind": "final_v2",
+   "text": "HalluVerse25 is a multilingual LLM hallucination dataset covering English, Arabic, and Turkish, constructed via LLM hallucination injection and human annotation to evaluate LLMs on entity-level, relation-level, and sentence-level hallucinations.",
+   "paper_id": "arxiv:2503.07833",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C6-v2",
+   "qid": "Q02",
+   "claim_id": "C6",
+   "kind": "final_v2",
+   "text": "The study analyzes the QAGS-C and SummEval datasets to evaluate contextual hallucination detection in summarization tasks.",
+   "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C7-v2",
+   "qid": "Q02",
+   "claim_id": "C7",
+   "kind": "final_v2",
+   "text": "Response consistency-based, reference-free hallucination detection methods often result in lower detection accuracy due to an inability to capture query-response alignment patterns.",
+   "paper_id": "arxiv:2503.04615",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C2-v2",
+   "qid": "Q04",
+   "claim_id": "C2",
+   "kind": "final_v2",
+   "text": "For text-to-SQL on a 60M-parameter model, LoRA with r=16 trains fewer than 1% of parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, and QLoRA using INT8 and NF4 reduces memory cost to 0.60 GB with comparable accuracy.",
+   "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q04-C4-v2",
+   "qid": "Q04",
+   "claim_id": "C4",
+   "kind": "final_v2",
+   "text": "Scaling down intruder dimensions in LoRA weight matrices significantly improves modeling of the pre-training distribution with a minimal drop in downstream task performance.",
+   "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q05-C2-v2",
+   "qid": "Q05",
+   "claim_id": "C2",
+   "kind": "final_v2",
+   "text": "Weight distillation uses a parameter generator to transfer knowledge from large network parameters, achieving 1.88 to 2.94x acceleration on machine translation tasks.",
+   "paper_id": "arxiv:2009.09152",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C6-v2",
+   "qid": "Q10",
+   "claim_id": "C6",
+   "kind": "final_v2",
+   "text": "When predicting chemical properties of molecules, graph neural networks face a performance limitation known as the \"curse of depth\".",
+   "paper_id": "arxiv:2006.06909",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q12-C8-v2",
+   "qid": "Q12",
+   "claim_id": "C8",
+   "kind": "final_v2",
+   "text": "Magnitude pruning for translations from English into Yoruba, Hausa, Igbo and German shows that in low-resource regimes, sparsity preserves performance on frequent sentences but has a disparate impact on infrequent ones.",
+   "paper_id": "arxiv:2110.03036",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q13-C7-v2",
+   "qid": "Q13",
+   "claim_id": "C7",
+   "kind": "final_v2",
+   "text": "The cross-lingual and unsupervised methods face challenges in preserving sentiment-specific information under zero-shot conditions when applied to the low-resource language Oromo.",
+   "paper_id": "s2:24e3a6d735dd4eb76e5d05184e00e10049f83ab1",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C1-v2",
+   "qid": "Q16",
+   "claim_id": "C1",
+   "kind": "final_v2",
+   "text": "Standard RLHF pipelines for language models involve supervised fine-tuning, training a reward model on paired responses with human feedback, and using reinforcement learning to maximize the reward.",
+   "paper_id": "arxiv:2507.15507",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C3-v2",
+   "qid": "Q16",
+   "claim_id": "C3",
+   "kind": "final_v2",
+   "text": "Multimodal RewardBench is an expert-annotated benchmark comprising 5,211 (prompt, chosen response, rejected response) triplets across six domains: general correctness, preference, knowledge, reasoning, safety, and visual question-answering.",
+   "paper_id": "s2:c44b60bc8671cc783256035c3f41b3fa84083379",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C4-v2",
+   "qid": "Q16",
+   "claim_id": "C4",
+   "kind": "final_v2",
+   "text": "RM-Bench evaluates reward models on their sensitivity to subtle content differences and resistance to style biases.",
+   "paper_id": "s2:cb6de49a43808a5d15f91ed113d90134b19498b4",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C3-v2",
+   "qid": "Q21",
+   "claim_id": "C3",
+   "kind": "final_v2",
+   "text": "Find my phish: phishing detection browser extension using deep learning methods by merging datasets extracts 32 key features from three merged publicly available datasets, identifying URL length as the most influential factor.",
+   "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C4-v2",
+   "qid": "Q21",
+   "claim_id": "C4",
+   "kind": "final_v2",
+   "text": "Deep learning architectures combined with URL-based feature extraction achieved accuracy and F1-scores reaching up to 99.9% on the PhiUSIIL dataset.",
+   "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C2-v2",
+   "qid": "Q22",
+   "claim_id": "C2",
+   "kind": "final_v2",
+   "text": "ML-Doctor establishes a threat model taxonomy for four inference attacks against machine learning models: membership inference, model inversion, attribute inference, and model stealing.",
+   "paper_id": "s2:9bb14ee43eb7607e0bf95bde3fa62882a676eb5d",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C3-v2",
+   "qid": "Q22",
+   "claim_id": "C3",
+   "kind": "final_v2",
+   "text": "Aster uses the lower prediction sensitivities of training data, quantified using the Jacobian matrix, to determine whether a data sample was used to train a machine learning model.",
+   "paper_id": "s2:62749fbe7bfb0cd3abe0a8897efd3989ef867941",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C4-v2",
+   "qid": "Q22",
+   "claim_id": "C4",
+   "kind": "final_v2",
+   "text": "Membership Inference Attacks Beyond Overfitting reveals that training data samples vulnerable to membership inference attacks in non-overfitted machine learning models are often class outliers, such as noisy or hard-to-classify data points.",
+   "paper_id": "s2:e3b0746a22eaca2dac10e1b3474af2fe84fe083c",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C1-v2",
+   "qid": "Q23",
+   "claim_id": "C1",
+   "kind": "final_v2",
+   "text": "The Mixture of Experts (MoE) architecture employs multiple specialized experts and dynamic routing mechanisms to achieve computational efficiency while maintaining performance.",
+   "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C6-v2",
+   "qid": "Q23",
+   "claim_id": "C6",
+   "kind": "final_v2",
+   "text": "SB-MoE is evaluated using in-domain evaluations across seven IR benchmarks and zero-shot generalizability assessments across thirteen datasets from the BEIR collection.",
+   "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C7-v2",
+   "qid": "Q23",
+   "claim_id": "C7",
+   "kind": "final_v2",
+   "text": "In distributed large mixture-of-experts models, the inter-device communication of a MoE layer can occupy 47% of the time of the entire model execution.",
+   "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q02-C7-v1",
+   "qid": "Q02",
+   "claim_id": "C7",
+   "kind": "final_v1",
+   "text": "Reference-free hallucination detection methods often suffer from lower accuracy due to an inability to capture query-response alignment patterns, and are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+   "paper_id": "arxiv:2503.04615",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q16-C4-v1",
+   "qid": "Q16",
+   "claim_id": "C4",
+   "kind": "final_v1",
+   "text": "RM-Bench is introduced to evaluate reward models based on their sensitivity to subtle content differences and resistance to style biases.",
+   "paper_id": "s2:cb6de49a43808a5d15f91ed113d90134b19498b4",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q21-C7-v1",
+   "qid": "Q21",
+   "claim_id": "C7",
+   "kind": "final_v1",
+   "text": "The review identifies key challenges in phishing detection, including adversarial attacks, dataset biases, real-time adaptability issues, and computational limitations.",
+   "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C1-v1",
+   "qid": "Q22",
+   "claim_id": "C1",
+   "kind": "final_v1",
+   "text": "Membership-Doctor systematizes membership inference through the study of nine attacks and six defenses, revealing that threat model assumptions such as same-architecture and same-distribution between shadow and target models are unnecessary, and that attack performance correlates better with the Jensen-Shannon distance of entropy or cross-entropy between member and non-member samples than with the overfitting level.",
+   "paper_id": "s2:239591874efdf1672d227fd54e0ad030ed2dc3ed",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C2-v1",
+   "qid": "Q23",
+   "claim_id": "C2",
+   "kind": "final_v1",
+   "text": "In sparse Mixture-of-Experts transformers such as OLMoE-1B-7B-0125-Instruct, expert routing exhibits highly structured, task-conditioned behavior where prompts from the same task category yield within-category routing signature similarities of 0.8435 compared to 0.6225 across categories, allowing a logistic regression classifier to achieve 92.5% cross-validated accuracy in four-way task classification.",
+   "paper_id": "arxiv:2204.09179",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C6-v1",
+   "qid": "Q23",
+   "claim_id": "C6",
+   "kind": "final_v1",
+   "text": "SB-MoE is evaluated using in-domain effectiveness across seven IR benchmarks and zero-shot generalizability across thirteen BEIR datasets.",
+   "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q23-C8-v1",
+   "qid": "Q23",
+   "claim_id": "C8",
+   "kind": "final_v1",
+   "text": "The sparsely activated architecture of MoE models shifts feed-forward networks from compute-intensive to memory-intensive during inference, causing low GPU utilization and substantial data transmission overhead such as token dispatch and collaborative communication across distributed expert parallelism.",
+   "paper_id": "arxiv:2602.00509",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  }
+ ]
+}

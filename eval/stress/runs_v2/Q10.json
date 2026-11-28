@@ -1,0 +1,601 @@
+{
+ "question": "How well do graph neural networks perform on molecular property prediction?",
+ "mode": "verilit",
+ "config": {
+  "verify": true,
+  "retriever": "semantic",
+  "papers_per_question": 5,
+  "max_sub_questions": 4,
+  "max_claims": 2,
+  "max_retries": 2,
+  "threshold": 0.7,
+  "evidence": "passages",
+  "detail_check": true,
+  "generator_style": "loose",
+  "verifier_path": "/home/user/verilit/models/verifier"
+ },
+ "llm": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "sub_questions": [
+  {
+   "sq_id": "S1",
+   "question": "What architectural methods and techniques of graph neural networks are used for molecular property prediction?",
+   "search_query": "graph neural networks molecular property prediction methods",
+   "paper_ids": [
+    "s2:a50f37cdd0614567ef52ffa63c70285d97630ce4",
+    "arxiv:2008.12187",
+    "s2:3a9dcb0e38413611301358648ffe39c7f831a632",
+    "arxiv:2208.04852",
+    "arxiv:1909.00259"
+   ]
+  },
+  {
+   "sq_id": "S2",
+   "question": "What are the reported predictive performance results and benchmarks of graph neural networks in chemistry?",
+   "search_query": "benchmark results graph neural networks molecular datasets",
+   "paper_ids": [
+    "s2:aac94fe0805f92dbd7825da82a90d0a745b18a78",
+    "s2:73bc990757d54f2161eceacd330e0aeb189393bf",
+    "s2:751f05b8b619374936ac47e227c7a2464b67e56f",
+    "s2:e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "arxiv:2005.13607"
+   ]
+  },
+  {
+   "sq_id": "S3",
+   "question": "What are the limitations, bottlenecks, and challenges of applying graph neural networks to molecular data?",
+   "search_query": "limitations graph neural networks molecular property prediction",
+   "paper_ids": [
+    "s2:c43c8e72122ee0a463df379cc16cc60bb88c0d6d",
+    "s2:4eb7830c28117aeae09c062c4295354afb3f4514",
+    "arxiv:2006.06909",
+    "s2:9ef85b6847d934943ccee9c17145a65c610e2c70",
+    "arxiv:2107.04119"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "sub_question": "S1",
+   "original": {
+    "text": "Neural architecture search (NAS) can be applied to automatically discover high-performing message-passing neural network (MPNN) architectures for molecular property prediction, overcoming the need for labor-intensive manual design and outperforming standard manually designed architectures on MoleculeNet benchmark datasets.",
+    "paper_id": "arxiv:2008.12187"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Neural architecture search (NAS) can be applied to automatically discover high-performing message-passing neural network (MPNN) architectures for molecular property prediction, overcoming the need for labor-intensive manual design and outperforming standard manually designed architectures on MoleculeNet benchmark datasets.",
+     "paper_id": "arxiv:2008.12187",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8835,
+     "p_supported": 0.8835,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9223
+    }
+   ],
+   "final": {
+    "text": "Neural architecture search (NAS) can be applied to automatically discover high-performing message-passing neural network (MPNN) architectures for molecular property prediction, overcoming the need for labor-intensive manual design and outperforming standard manually designed architectures on MoleculeNet benchmark datasets.",
+    "paper_id": "arxiv:2008.12187",
+    "label": "SUPPORTED",
+    "confidence": 0.8835
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "sub_question": "S1",
+   "original": {
+    "text": "Gated graph recursive neural networks model molecules as directed complete graphs incorporating spatial positions of atoms, and utilize simple gating functions along with layer-wise input embeddings as skip connections to accelerate training and achieve state-of-the-art performance on molecular property benchmarks.",
+    "paper_id": "arxiv:1909.00259"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Gated graph recursive neural networks model molecules as directed complete graphs incorporating spatial positions of atoms, and utilize simple gating functions along with layer-wise input embeddings as skip connections to accelerate training and achieve state-of-the-art performance on molecular property benchmarks.",
+     "paper_id": "arxiv:1909.00259",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9248,
+     "p_supported": 0.9248,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9516
+    }
+   ],
+   "final": {
+    "text": "Gated graph recursive neural networks model molecules as directed complete graphs incorporating spatial positions of atoms, and utilize simple gating functions along with layer-wise input embeddings as skip connections to accelerate training and achieve state-of-the-art performance on molecular property benchmarks.",
+    "paper_id": "arxiv:1909.00259",
+    "label": "SUPPORTED",
+    "confidence": 0.9248
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "sub_question": "S2",
+   "original": {
+    "text": "Message Passing Neural Networks (MPNNs) integrated with attention and edge memory schemes perform on-par with state-of-the-art machine learning approaches across eight physical-chemical and bioactivity datasets while setting a new benchmark standard on sparse multi-task virtual screening targets.",
+    "paper_id": "s2:73bc990757d54f2161eceacd330e0aeb189393bf"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Message Passing Neural Networks (MPNNs) integrated with attention and edge memory schemes perform on-par with state-of-the-art machine learning approaches across eight physical-chemical and bioactivity datasets while setting a new benchmark standard on sparse multi-task virtual screening targets.",
+     "paper_id": "s2:73bc990757d54f2161eceacd330e0aeb189393bf",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9215,
+     "p_supported": 0.9215,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9491
+    }
+   ],
+   "final": {
+    "text": "Message Passing Neural Networks (MPNNs) integrated with attention and edge memory schemes perform on-par with state-of-the-art machine learning approaches across eight physical-chemical and bioactivity datasets while setting a new benchmark standard on sparse multi-task virtual screening targets.",
+    "paper_id": "s2:73bc990757d54f2161eceacd330e0aeb189393bf",
+    "label": "SUPPORTED",
+    "confidence": 0.9215
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "sub_question": "S2",
+   "original": {
+    "text": "Multi-View Graph Neural Networks (MV-GNNs), which leverage both atom and bond information simultaneously through a cross-dependent message passing scheme and a shared self-attentive readout component, achieve superior predictive performance compared to existing state-of-the-art models on challenging molecular property benchmarks.",
+    "paper_id": "arxiv:2005.13607"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Multi-View Graph Neural Networks (MV-GNNs), which leverage both atom and bond information simultaneously through a cross-dependent message passing scheme and a shared self-attentive readout component, achieve superior predictive performance compared to existing state-of-the-art models on challenging molecular property benchmarks.",
+     "paper_id": "arxiv:2005.13607",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.908,
+     "p_supported": 0.908,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9407
+    }
+   ],
+   "final": {
+    "text": "Multi-View Graph Neural Networks (MV-GNNs), which leverage both atom and bond information simultaneously through a cross-dependent message passing scheme and a shared self-attentive readout component, achieve superior predictive performance compared to existing state-of-the-art models on challenging molecular property benchmarks.",
+    "paper_id": "arxiv:2005.13607",
+    "label": "SUPPORTED",
+    "confidence": 0.908
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "sub_question": "S3",
+   "original": {
+    "text": "Graph neural networks for molecular data suffer from limitations in compound representation and model interpretability, as standard atom-level graph structures often fail to capture higher-level functional groups and substructures that influence molecular properties, while current interpretation methods lack thorough analysis across diverse graph representations.",
+    "paper_id": "s2:4eb7830c28117aeae09c062c4295354afb3f4514"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Graph neural networks for molecular data suffer from limitations in compound representation and model interpretability, as standard atom-level graph structures often fail to capture higher-level functional groups and substructures that influence molecular properties, while current interpretation methods lack thorough analysis across diverse graph representations.",
+     "paper_id": "s2:4eb7830c28117aeae09c062c4295354afb3f4514",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8446,
+     "p_supported": 0.8446,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.8895
+    }
+   ],
+   "final": {
+    "text": "Graph neural networks for molecular data suffer from limitations in compound representation and model interpretability, as standard atom-level graph structures often fail to capture higher-level functional groups and substructures that influence molecular properties, while current interpretation methods lack thorough analysis across diverse graph representations.",
+    "paper_id": "s2:4eb7830c28117aeae09c062c4295354afb3f4514",
+    "label": "SUPPORTED",
+    "confidence": 0.8446
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "sub_question": "S3",
+   "original": {
+    "text": "When applied to molecular data, standard graph neural networks face performance bottlenecks such as the \"curse of depth\" which limits network depth, as well as constrained information aggregation where nodes can only gather incomplete local data from a fixed neighborhood size.",
+    "paper_id": "arxiv:2006.06909"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "When applied to molecular data, standard graph neural networks face performance bottlenecks such as the \"curse of depth\" which limits network depth, as well as constrained information aggregation where nodes can only gather incomplete local data from a fixed neighborhood size.",
+     "paper_id": "arxiv:2006.06909",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.547,
+     "p_supported": 0.2678,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.2533
+    },
+    {
+     "action": "re-retrieve",
+     "text": "When applied to molecular data, standard graph neural networks face performance bottlenecks such as the \"curse of depth\" which limits network depth, as well as constrained information aggregation where nodes can only gather incomplete local data from a fixed neighborhood size.",
+     "paper_id": "arxiv:2106.14232",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8514,
+     "p_supported": 0.8514,
+     "nli_accepted": true,
+     "detail_supported": false,
+     "detail_issue": "the curse of depth and constrained information aggregation are not mentioned",
+     "accepted": false,
+     "alt_p_supported": 0.1085
+    },
+    {
+     "action": "revise",
+     "text": "When predicting chemical properties of molecules, graph neural networks face a performance limitation known as the \"curse of depth\".",
+     "paper_id": "arxiv:2006.06909",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8506,
+     "p_supported": 0.8506,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.8392
+    }
+   ],
+   "final": {
+    "text": "When predicting chemical properties of molecules, graph neural networks face a performance limitation known as the \"curse of depth\".",
+    "paper_id": "arxiv:2006.06909",
+    "label": "SUPPORTED",
+    "confidence": 0.8506
+   },
+   "status": "verified"
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "paper_id": "arxiv:2008.12187",
+   "citation": "Shengli Jiang, Prasanna Balaprakash (2020). Graph Neural Network Architecture Search for Molecular Property Prediction. arXiv. https://arxiv.org/abs/2008.12187"
+  },
+  {
+   "n": 2,
+   "paper_id": "arxiv:1909.00259",
+   "citation": "Hiroyuki Shindo, Yuji Matsumoto (2019). Gated Graph Recursive Neural Networks for Molecular Property Prediction. arXiv. https://arxiv.org/abs/1909.00259"
+  },
+  {
+   "n": 3,
+   "paper_id": "s2:73bc990757d54f2161eceacd330e0aeb189393bf",
+   "citation": "M. Withnall, Edvard Lindelöf, O. Engkvist et al. (2020). Building attention and edge message passing neural networks for bioactivity and physical–chemical property prediction. Journal of Cheminformatics. https://doi.org/10.1186/s13321-019-0407-y"
+  },
+  {
+   "n": 4,
+   "paper_id": "arxiv:2005.13607",
+   "citation": "Hehuan Ma, Yatao Bian, Yu Rong et al. (2020). Multi-View Graph Neural Networks for Molecular Property Prediction. arXiv. https://arxiv.org/abs/2005.13607"
+  },
+  {
+   "n": 5,
+   "paper_id": "s2:4eb7830c28117aeae09c062c4295354afb3f4514",
+   "citation": "Apakorn Kengkanna, M. Ohue (2023). Enhancing Model Learning and Interpretation using Multiple Molecular Graph Representations for Compound Property and Activity Prediction. IEEE Symposium on Computational Intelligence in Bioinformatics and Computational Biology. https://doi.org/10.1109/CIBCB56990.2023.10264879"
+  },
+  {
+   "n": 6,
+   "paper_id": "arxiv:2006.06909",
+   "citation": "Katsuhiko Ishiguro, Kenta Oono, Kohei Hayashi (2020). Weisfeiler-Lehman Embedding for Molecular Graph Neural Networks. arXiv. https://arxiv.org/abs/2006.06909"
+  }
+ ],
+ "evidence_gaps": [],
+ "review": "Graph neural networks (GNNs) have emerged as powerful tools for molecular property prediction, employing various architectural methods and techniques to model chemical structures [1, 2]. To overcome labor-intensive manual design, neural architecture search (NAS) can automatically discover high-performing message-passing neural network (MPNN) architectures that outperform standard manually designed ones on MoleculeNet benchmarks [1]. Additionally, gated graph recursive neural networks represent molecules as directed complete graphs that include atom spatial positions, using simple gating functions and layer-wise input embeddings as skip connections to accelerate training and attain state-of-the-art results [2]. \n\nRegarding predictive performance and benchmarks, MPNNs combined with attention and edge memory schemes perform on-par with leading machine learning approaches across eight physical-chemical and bioactivity datasets and establish a new standard on sparse multi-task virtual screening targets [3]. Furthermore, Multi-View Graph Neural Networks (MV-GNNs) leverage both atom and bond information via a cross-dependent message passing scheme and a shared self-attentive readout component, yielding superior predictive performance on challenging molecular benchmarks compared to existing state-of-the-art models [4]. \n\nDespite their strong performance, the application of GNNs to molecular data encounters several limitations, bottlenecks, and challenges. Specifically, they suffer from compound representation and model interpretability issues, as standard atom-level graph structures frequently fail to capture higher-level functional groups and substructures critical to molecular properties, and current interpretation methods lack thorough analysis across diverse graph representations [5]. Moreover, GNNs face a performance limitation referred to as the \"curse of depth\" when predicting chemical properties [6].",
+ "stats": {
+  "claims": 6,
+  "verified": 6,
+  "unverified": 0,
+  "unchecked": 0,
+  "verified_first_try": 5,
+  "claims_retried": 1,
+  "retry_successes": 1,
+  "total_retries": 2,
+  "sub_questions_covered": 3,
+  "sub_questions": 3,
+  "invalid_citations_in_review": [],
+  "llm_requests": 8,
+  "llm_cache_hits": 1,
+  "search_requests": {
+   "s2": 4,
+   "arxiv": 1
+  },
+  "seconds": 47.0
+ },
+ "papers": {
+  "s2:a50f37cdd0614567ef52ffa63c70285d97630ce4": {
+   "paper_id": "s2:a50f37cdd0614567ef52ffa63c70285d97630ce4",
+   "title": "A compact review of molecular property prediction with graph neural networks.",
+   "abstract": "As graph neural networks are becoming more and more powerful and useful in the field of drug discovery, many pharmaceutical companies are getting interested in utilizing these methods for their own in-house frameworks. This is especially compelling for tasks such as the prediction of molecular properties which is often one of the most crucial tasks in computer-aided drug discovery workflows. The immense hype surrounding these kinds of algorithms has led to the development of many different types of promising architectures and in this review we try to structure this highly dynamic field of AI-research by collecting and classifying 80 GNNs that have been used to predict more than 20 molecular properties using 48 different datasets.",
+   "year": 2020,
+   "authors": [
+    "Oliver Wieder",
+    "S. Kohlbacher",
+    "M. Kuenemann",
+    "A. Garon",
+    "Pierre Ducrot",
+    "T. Seidel",
+    "T. Langer"
+   ],
+   "url": "https://doi.org/10.1016/j.ddtec.2020.11.009",
+   "venue": "Drug Discovery Today : Technologies",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2008.12187": {
+   "paper_id": "arxiv:2008.12187",
+   "title": "Graph Neural Network Architecture Search for Molecular Property Prediction",
+   "abstract": "Predicting the properties of a molecule from its structure is a challenging task. Recently, deep learning methods have improved the state of the art for this task because of their ability to learn useful features from the given data. By treating molecule structure as graphs, where atoms and bonds are modeled as nodes and edges, graph neural networks (GNNs) have been widely used to predict molecular properties. However, the design and development of GNNs for a given data set rely on labor-intensive design and tuning of the network architectures. Neural architecture search (NAS) is a promising approach to discover high-performing neural network architectures automatically. To that end, we develop an NAS approach to automate the design and development of GNNs for molecular property prediction. Specifically, we focus on automated development of message-passing neural networks (MPNNs) to predict the molecular properties of small molecules in quantum mechanics and physical chemistry data sets from the MoleculeNet benchmark. We demonstrate the superiority of the automatically discovered MPNNs by comparing them with manually designed GNNs from the MoleculeNet benchmark. We study the relative importance of the choices in the MPNN search space, demonstrating that customizing the architecture is critical to enhancing performance in molecular property prediction and that the proposed approach can perform customization automatically with minimal manual effort.",
+   "year": 2020,
+   "authors": [
+    "Shengli Jiang",
+    "Prasanna Balaprakash"
+   ],
+   "url": "https://arxiv.org/abs/2008.12187",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:3a9dcb0e38413611301358648ffe39c7f831a632": {
+   "paper_id": "s2:3a9dcb0e38413611301358648ffe39c7f831a632",
+   "title": "Application of message passing neural networks for molecular property prediction.",
+   "abstract": "Accurate molecular property prediction, as one of the classical cheminformatics topics, plays a prominent role in the fields of computer-aided drug design. For instance, property prediction models can be used to quickly screen large molecular libraries to find lead compounds. Message-passing neural networks (MPNNs), a sub-class of Graph neural networks (GNNs), have recently been demonstrated to outperform other deep learning methods on a variety of tasks, including the prediction of molecular characteristics. In this survey, we provide a brief review of the MPNN models and their applications on molecular property prediction.",
+   "year": 2023,
+   "authors": [
+    "Mi-Ru Tang",
+    "Baiqing Li",
+    "Hongming Chen"
+   ],
+   "url": "https://doi.org/10.1016/j.sbi.2023.102616",
+   "venue": "Current Opinion in Structural Biology",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2208.04852": {
+   "paper_id": "arxiv:2208.04852",
+   "title": "Graph neural networks for the prediction of molecular structure-property relationships",
+   "abstract": "Molecular property prediction is of crucial importance in many disciplines such as drug discovery, molecular biology, or material and process design. The frequently employed quantitative structure-property/activity relationships (QSPRs/QSARs) characterize molecules by descriptors which are then mapped to the properties of interest via a linear or nonlinear model. In contrast, graph neural networks, a novel machine learning method, directly work on the molecular graph, i.e., a graph representation where atoms correspond to nodes and bonds correspond to edges. GNNs allow to learn properties in an end-to-end fashion, thereby avoiding the need for informative descriptors as in QSPRs/QSARs. GNNs have been shown to achieve state-of-the-art prediction performance on various property predictions tasks and represent an active field of research. We describe the fundamentals of GNNs and demonstrate the application of GNNs via two examples for molecular property prediction.",
+   "year": 2022,
+   "authors": [
+    "Jan G. Rittig",
+    "Qinghe Gao",
+    "Manuel Dahmen",
+    "Alexander Mitsos",
+    "Artur M. Schweidtmann"
+   ],
+   "url": "https://arxiv.org/abs/2208.04852",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:1909.00259": {
+   "paper_id": "arxiv:1909.00259",
+   "title": "Gated Graph Recursive Neural Networks for Molecular Property Prediction",
+   "abstract": "Molecule property prediction is a fundamental problem for computer-aided drug discovery and materials science. Quantum-chemical simulations such as density functional theory (DFT) have been widely used for calculating the molecule properties, however, because of the heavy computational cost, it is difficult to search a huge number of potential chemical compounds. Machine learning methods for molecular modeling are attractive alternatives, however, the development of expressive, accurate, and scalable graph neural networks for learning molecular representations is still challenging. In this work, we propose a simple and powerful graph neural networks for molecular property prediction. We model a molecular as a directed complete graph in which each atom has a spatial position, and introduce a recursive neural network with simple gating function. We also feed input embeddings for every layers as skip connections to accelerate the training. Experimental results show that our model achieves the state-of-the-art performance on the standard benchmark dataset for molecular property prediction.",
+   "year": 2019,
+   "authors": [
+    "Hiroyuki Shindo",
+    "Yuji Matsumoto"
+   ],
+   "url": "https://arxiv.org/abs/1909.00259",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:aac94fe0805f92dbd7825da82a90d0a745b18a78": {
+   "paper_id": "s2:aac94fe0805f92dbd7825da82a90d0a745b18a78",
+   "title": "Application of Parallelized Graph Neural Networks in Predicting Molecular Properties from Large-Scale Chemical Databases",
+   "abstract": "A parallel GNN architecture is proposed to solve the problems of large computation and poor scalability in molecular property prediction of large-scale chemical databases. This study uses data-level and model-level parallel methods, distributed training and memory optimization methods to learn graph-structured molecular data. To make GNN training as efficient as possible on heterogeneous datasets on multi-node GPU clusters, we optimize graph batching, adaptive sampling, workload balancing, and communication-efficient synchronization. According to the results of the standard chemical benchmark experiment, the parallelized GNN obtained a great acceleration ratio, a small peak memory usage, and still had a high prediction accuracy compared with the basic method. The comprehensive analysis analyzes how using better partitioning and sampling techniques affects how many conversations and what is needed. In computational chemistry and materials science, these distributed and parallel GNN methods seem to have good large-scale molecular prediction capabilities.",
+   "year": 2025,
+   "authors": [
+    "Piotr Tomaszewski",
+    "Adam Wojcik"
+   ],
+   "url": "https://doi.org/10.64972/dea.2025.v3i1.68",
+   "venue": "Data Engineering and Applications",
+   "source": "semantic_scholar"
+  },
+  "s2:73bc990757d54f2161eceacd330e0aeb189393bf": {
+   "paper_id": "s2:73bc990757d54f2161eceacd330e0aeb189393bf",
+   "title": "Building attention and edge message passing neural networks for bioactivity and physical–chemical property prediction",
+   "abstract": "Neural Message Passing for graphs is a promising and relatively recent approach for applying Machine Learning to networked data. As molecules can be described intrinsically as a molecular graph, it makes sense to apply these techniques to improve molecular property prediction in the field of cheminformatics. We introduce Attention and Edge Memory schemes to the existing message passing neural network framework, and benchmark our approaches against eight different physical–chemical and bioactivity datasets from the literature. We remove the need to introduce a priori knowledge of the task and chemical descriptor calculation by using only fundamental graph-derived properties. Our results consistently perform on-par with other state-of-the-art machine learning approaches, and set a new standard on sparse multi-task virtual screening targets. We also investigate model performance as a function of dataset preprocessing, and make some suggestions regarding hyperparameter selection.",
+   "year": 2020,
+   "authors": [
+    "M. Withnall",
+    "Edvard Lindelöf",
+    "O. Engkvist",
+    "Hong-Ming Chen"
+   ],
+   "url": "https://doi.org/10.1186/s13321-019-0407-y",
+   "venue": "Journal of Cheminformatics",
+   "source": "semantic_scholar"
+  },
+  "s2:751f05b8b619374936ac47e227c7a2464b67e56f": {
+   "paper_id": "s2:751f05b8b619374936ac47e227c7a2464b67e56f",
+   "title": "A comprehensive analysis of optimizers in message passing neural networks for molecular property prediction task",
+   "abstract": "Molecular property prediction is fundamental to cheminformatics, particularly in drug discovery and materials science. While Graph Neural Networks (GNNs) have emerged as powerful tools for molecular classification, the choice of optimizer significantly influences model performance. However, there is a lack of systematic studies evaluating the impact of different optimizers on molecular GNNs. To address this gap, this research investigates the effects of eight widely used optimizers on the performance of a message-passing neural network (MPNN) for binary molecular classification. Using benchmark datasets, we analyze training stability, convergence behavior, and classification accuracy. Our results reveal that adaptive gradient-based optimizers outperform traditional methods in terms of convergence stability and predictive accuracy. These findings highlight the critical role of optimizer selection in molecular classification and provide insights into optimization strategies that enhance model reliability and performance.",
+   "year": 2025,
+   "authors": [
+    "Jamshaid Ul Rahman",
+    "H. Ali",
+    "Areen Rassol"
+   ],
+   "url": "https://doi.org/10.1016/j.compbiolchem.2025.108556",
+   "venue": "Comput. Biol. Chem.",
+   "source": "semantic_scholar"
+  },
+  "s2:e24cdf73b3e7e590c2fe5ecac9ae8aa983801367": {
+   "paper_id": "s2:e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+   "title": "Neural Message Passing for Quantum Chemistry",
+   "abstract": "Supervised learning on molecules has incredible potential to be useful in chemistry, drug discovery, and materials science. Luckily, several promising and closely related neural network models invariant to molecular symmetries have already been described in the literature. These models learn a message passing algorithm and aggregation procedure to compute a function of their entire input graph. At this point, the next step is to find a particularly effective variant of this general approach and apply it to chemical prediction benchmarks until we either solve them or reach the limits of the approach. In this paper, we reformulate existing models into a single common framework we call Message Passing Neural Networks (MPNNs) and explore additional novel variations within this framework. Using MPNNs we demonstrate state of the art results on an important molecular property prediction benchmark; these results are strong enough that we believe future work should focus on datasets with larger molecules or more accurate ground truth labels.",
+   "year": 2017,
+   "authors": [
+    "J. Gilmer",
+    "S. Schoenholz",
+    "Patrick F. Riley",
+    "O. Vinyals",
+    "G. Dahl"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.1704.01212",
+   "venue": "International Conference on Machine Learning",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2005.13607": {
+   "paper_id": "arxiv:2005.13607",
+   "title": "Multi-View Graph Neural Networks for Molecular Property Prediction",
+   "abstract": "The crux of molecular property prediction is to generate meaningful representations of the molecules. One promising route is to exploit the molecular graph structure through Graph Neural Networks (GNNs). It is well known that both atoms and bonds significantly affect the chemical properties of a molecule, so an expressive model shall be able to exploit both node (atom) and edge (bond) information simultaneously. Guided by this observation, we present Multi-View Graph Neural Network (MV-GNN), a multi-view message passing architecture to enable more accurate predictions of molecular properties. In MV-GNN, we introduce a shared self-attentive readout component and disagreement loss to stabilize the training process. This readout component also renders the whole architecture interpretable. We further boost the expressive power of MV-GNN by proposing a cross-dependent message passing scheme that enhances information communication of the two views, which results in the MV-GNN^cross variant. Lastly, we theoretically justify the expressiveness of the two proposed models in terms of distinguishing non-isomorphism graphs. Extensive experiments demonstrate that MV-GNN models achieve remarkably superior performance over the state-of-the-art models on a variety of challenging benchmarks. Meanwhile, visualization results of the node importance are consistent with prior knowledge, which confirms the interpretability power of MV-GNN models.",
+   "year": 2020,
+   "authors": [
+    "Hehuan Ma",
+    "Yatao Bian",
+    "Yu Rong",
+    "Wenbing Huang",
+    "Tingyang Xu",
+    "Weiyang Xie",
+    "Geyan Ye",
+    "Junzhou Huang"
+   ],
+   "url": "https://arxiv.org/abs/2005.13607",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:c43c8e72122ee0a463df379cc16cc60bb88c0d6d": {
+   "paper_id": "s2:c43c8e72122ee0a463df379cc16cc60bb88c0d6d",
+   "title": "A Hybrid GNN Approach for Improved Molecular Property Prediction",
+   "abstract": "The development of new drugs is a vital effort that has the potential to improve human health, well-being and life expectancy. Molecular property prediction is a crucial step in drug discovery, as it helps to identify potential therapeutic compounds. However, experimental methods for drug development can often be time-consuming and resource-intensive, with a low probability of success. To address such limitations, deep learning (DL) methods have emerged as a viable alternative due to their ability to identify high-discriminating patterns in molecular data. In particular, graph neural networks (GNNs) operate on graph-structured data to identify promising drug candidates with desirable molecular properties. These methods represent molecules as a set of node (atoms) and edge (chemical bonds) features to aggregate local information for molecular graph representation learning. Despite the availability of several GNN frameworks, each approach has its own shortcomings. Although, some GNNs may excel in certain tasks, they may not perform as well in others. In this work, we propose a hybrid approach that incorporates different graph-based methods to combine their strengths and mitigate their limitations to accurately predict molecular properties. The proposed approach consists in a multi-layered hybrid GNN architecture that integrates multiple GNN frameworks to compute graph embeddings for molecular property prediction. Furthermore, we conduct extensive experiments on multiple benchmark datasets to demonstrate that our hybrid approach significantly outperforms the state-of-the-art graph-based models. The data and code scripts to reproduce the results are available in the repository, https://github.com/pedro-quesado/HybridGNN.",
+   "year": 2024,
+   "authors": [
+    "Pedro Quesado",
+    "Luis H. M. Torres",
+    "Bernardete Ribeiro",
+    "J. Arrais"
+   ],
+   "url": "https://doi.org/10.1089/cmb.2023.0452",
+   "venue": "J. Comput. Biol.",
+   "source": "semantic_scholar"
+  },
+  "s2:4eb7830c28117aeae09c062c4295354afb3f4514": {
+   "paper_id": "s2:4eb7830c28117aeae09c062c4295354afb3f4514",
+   "title": "Enhancing Model Learning and Interpretation using Multiple Molecular Graph Representations for Compound Property and Activity Prediction",
+   "abstract": "Graph neural networks (GNNs) demonstrate great performance in compound property and activity prediction due to their capability to efficiently learn complex molecular graph structures. However, two main limitations persist including compound representation and model interpretability. While atom-level molecular graph representations are commonly used because of their ability to capture natural topology, they may not fully express important substructures or functional groups which significantly influence molecular properties. Consequently, recent research proposes alternative representations employing reduction techniques to integrate higher-level information and leverages both representations for model learning. However, there is still a lack of study about different molecular graph representations on model learning and interpretation. Interpretability is also crucial for drug discovery as it can offer chemical insights and inspiration for optimization. Numerous studies attempt to include model interpretation to explain the rationale behind predictions, but most of them focus solely on individual prediction with little analysis of the interpretation on different molecular graph representations. This research introduces multiple molecular graph representations that incorporate higher-level information and investigates their effects on model learning and interpretation from diverse perspectives. Several experiments are conducted across a broad range of datasets and an attention mechanism is applied to identify significant features. The results indicate that combining atom graph representation with reduced molecular graph representation can yield promising model performance. Furthermore, the interpretation results can provide significant features and potential substructures consistently aligning with background knowledge. These multiple molecular graph representations and interpretation analysis can bolster model comprehension and facilitate relevant applications in drug discovery.",
+   "year": 2023,
+   "authors": [
+    "Apakorn Kengkanna",
+    "M. Ohue"
+   ],
+   "url": "https://doi.org/10.1109/CIBCB56990.2023.10264879",
+   "venue": "IEEE Symposium on Computational Intelligence in Bioinformatics and Computational Biology",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2006.06909": {
+   "paper_id": "arxiv:2006.06909",
+   "title": "Weisfeiler-Lehman Embedding for Molecular Graph Neural Networks",
+   "abstract": "A graph neural network (GNN) is a good choice for predicting the chemical properties of molecules. Compared with other deep networks, however, the current performance of a GNN is limited owing to the \"curse of depth.\" Inspired by long-established feature engineering in the field of chemistry, we expanded an atom representation using Weisfeiler-Lehman (WL) embedding, which is designed to capture local atomic patterns dominating the chemical properties of a molecule. In terms of representability, we show WL embedding can replace the first two layers of ReLU GNN -- a normal embedding and a hidden GNN layer -- with a smaller weight norm. We then demonstrate that WL embedding consistently improves the empirical performance over multiple GNN architectures and several molecular graph datasets.",
+   "year": 2020,
+   "authors": [
+    "Katsuhiko Ishiguro",
+    "Kenta Oono",
+    "Kohei Hayashi"
+   ],
+   "url": "https://arxiv.org/abs/2006.06909",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:9ef85b6847d934943ccee9c17145a65c610e2c70": {
+   "paper_id": "s2:9ef85b6847d934943ccee9c17145a65c610e2c70",
+   "title": "MSGNN: Multi-Scale Graph Neural Network for Molecular Property Prediction",
+   "abstract": "In the field of quantum chemistry, predicting molecular properties (such as solubility) is an important research topic that plays a significant role in advancing various fields, including drug design and material discovery. However, traditional methods based on density functional theory (DFT) in physics are time-consuming and less accurate when predicting a large number of molecular properties. Recent studies have shown that Graph Neural Networks (GNNs) can effectively process molecular graphs, thus accomplishing this task more efficiently. However, traditional Graph Neural Networks have certain limitations in information aggregation, as they can only aggregate information from nodes within a specific neighborhood size, and the information obtained by nodes from neighboring nodes may be incomplete. To address this issue, we propose a multi-scale Graph Neural Network model (MSGNN). By setting distance thresholds to obtain neighbor node information at different scales, and then integrating information from different scales for updates, we can more accurately predict the properties of molecules. We have validated the effectiveness of the model on the QM9 dataset, and the experimental results show that compared with a series of previous benchmark models, our method has made significant improvements on multiple indicators.",
+   "year": 2024,
+   "authors": [
+    "Zhixin Zhang"
+   ],
+   "url": "https://doi.org/10.1109/CISAT62382.2024.10695352",
+   "venue": "2024 7th International Conference on Computer Information Science and Application Technology (CISAT)",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2107.04119": {
+   "paper_id": "arxiv:2107.04119",
+   "title": "Quantitative Evaluation of Explainable Graph Neural Networks for Molecular Property Prediction",
+   "abstract": "Advances in machine learning have led to graph neural network-based methods for drug discovery, yielding promising results in molecular design, chemical synthesis planning, and molecular property prediction. However, current graph neural networks (GNNs) remain of limited acceptance in drug discovery is limited due to their lack of interpretability. Although this major weakness has been mitigated by the development of explainable artificial intelligence (XAI) techniques, the \"ground truth\" assignment in most explainable tasks ultimately rests with subjective judgments by humans so that the quality of model interpretation is hard to evaluate in quantity. In this work, we first build three levels of benchmark datasets to quantitatively assess the interpretability of the state-of-the-art GNN models. Then we implemented recent XAI methods in combination with different GNN algorithms to highlight the benefits, limitations, and future opportunities for drug discovery. As a result, GradInput and IG generally provide the best model interpretability for GNNs, especially when combined with GraphNet and CMPNN. The integrated and developed XAI package is fully open-sourced and can be used by practitioners to train new models on other drug discovery tasks.",
+   "year": 2021,
+   "authors": [
+    "Jiahua Rao",
+    "Shuangjia Zheng",
+    "Yuedong Yang"
+   ],
+   "url": "https://arxiv.org/abs/2107.04119",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2003.00982": {
+   "paper_id": "arxiv:2003.00982",
+   "title": "Benchmarking Graph Neural Networks",
+   "abstract": "In the last few years, graph neural networks (GNNs) have become the standard toolkit for analyzing and learning from data on graphs. This emerging field has witnessed an extensive growth of promising techniques that have been applied with success to computer science, mathematics, biology, physics and chemistry. But for any successful field to become mainstream and reliable, benchmarks must be developed to quantify progress. This led us in March 2020 to release a benchmark framework that i) comprises of a diverse collection of mathematical and real-world graphs, ii) enables fair model comparison with the same parameter budget to identify key architectures, iii) has an open-source, easy-to-use and reproducible code infrastructure, and iv) is flexible for researchers to experiment with new theoretical ideas. As of December 2022, the GitHub repository has reached 2,000 stars and 380 forks, which demonstrates the utility of the proposed open-source framework through the wide usage by the GNN community. In this paper, we present an updated version of our benchmark with a concise presentation of the aforementioned framework characteristics, an additional medium-sized molecular dataset AQSOL, similar to the popular ZINC, but with a real-world measured chemical target, and discuss how this framework can be leveraged to explore new GNN designs and insights. As a proof of value of our benchmark, we study the case of graph positional encoding (PE) in GNNs, which was introduced with this benchmark and has since spurred interest of exploring more powerful PE for Transformers and GNNs in a robust experimental setting.",
+   "year": 2020,
+   "authors": [
+    "Vijay Prakash Dwivedi",
+    "Chaitanya K. Joshi",
+    "Anh Tuan Luu",
+    "Thomas Laurent",
+    "Yoshua Bengio",
+    "Xavier Bresson"
+   ],
+   "url": "https://arxiv.org/abs/2003.00982",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:1704.08165": {
+   "paper_id": "arxiv:1704.08165",
+   "title": "A Generalization of Convolutional Neural Networks to Graph-Structured Data",
+   "abstract": "This paper introduces a generalization of Convolutional Neural Networks (CNNs) from low-dimensional grid data, such as images, to graph-structured data. We propose a novel spatial convolution utilizing a random walk to uncover the relations within the input, analogous to the way the standard convolution uses the spatial neighborhood of a pixel on the grid. The convolution has an intuitive interpretation, is efficient and scalable and can also be used on data with varying graph structure. Furthermore, this generalization can be applied to many standard regression or classification problems, by learning the the underlying graph. We empirically demonstrate the performance of the proposed CNN on MNIST, and challenge the state-of-the-art on Merck molecular activity data set.",
+   "year": 2017,
+   "authors": [
+    "Yotam Hechtlinger",
+    "Purvasha Chakravarti",
+    "Jining Qin"
+   ],
+   "url": "https://arxiv.org/abs/1704.08165",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2106.14232": {
+   "paper_id": "arxiv:2106.14232",
+   "title": "DGL-LifeSci: An Open-Source Toolkit for Deep Learning on Graphs in Life Science",
+   "abstract": "Graph neural networks (GNNs) constitute a class of deep learning methods for graph data. They have wide applications in chemistry and biology, such as molecular property prediction, reaction prediction and drug-target interaction prediction. Despite the interest, GNN-based modeling is challenging as it requires graph data pre-processing and modeling in addition to programming and deep learning. Here we present DGL-LifeSci, an open-source package for deep learning on graphs in life science. DGL-LifeSci is a python toolkit based on RDKit, PyTorch and Deep Graph Library (DGL). DGL-LifeSci allows GNN-based modeling on custom datasets for molecular property prediction, reaction prediction and molecule generation. With its command-line interfaces, users can perform modeling without any background in programming and deep learning. We test the command-line interfaces using standard benchmarks MoleculeNet, USPTO, and ZINC. Compared with previous implementations, DGL-LifeSci achieves a speed up by up to 6x. For modeling flexibility, DGL-LifeSci provides well-optimized modules for various stages of the modeling pipeline. In addition, DGL-LifeSci provides pre-trained models for reproducing the test experiment results and applying models without training. The code is distributed under an Apache-2.0 License and is freely accessible at https://github.com/awslabs/dgl-lifesci.",
+   "year": 2021,
+   "authors": [
+    "Mufei Li",
+    "Jinjing Zhou",
+    "Jiajing Hu",
+    "Wenxuan Fan",
+    "Yangkang Zhang",
+    "Yaxin Gu",
+    "George Karypis"
+   ],
+   "url": "https://arxiv.org/abs/2106.14232",
+   "venue": "arXiv",
+   "source": "arxiv"
+  }
+ },
+ "question_id": "Q10",
+ "area": "ML"
+}

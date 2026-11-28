@@ -1,0 +1,728 @@
+{
+ "question": "How can machine learning detect phishing websites and emails?",
+ "mode": "verilit",
+ "config": {
+  "verify": true,
+  "retriever": "semantic",
+  "papers_per_question": 5,
+  "max_sub_questions": 4,
+  "max_claims": 2,
+  "max_retries": 2,
+  "threshold": 0.7,
+  "evidence": "passages",
+  "detail_check": true,
+  "generator_style": "loose",
+  "verifier_path": "/home/user/verilit/models/verifier"
+ },
+ "llm": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "sub_questions": [
+  {
+   "sq_id": "S1",
+   "question": "What machine learning methods and algorithms are used to detect phishing websites and emails?",
+   "search_query": "machine learning algorithms phishing detection",
+   "paper_ids": [
+    "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+    "arxiv:2201.10752",
+    "s2:4d68f5329782b78e4f3ad432b49f48c44d1d4c41",
+    "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+    "s2:91fc3981a8b18775c81fe96a028719735c5c1975"
+   ]
+  },
+  {
+   "sq_id": "S2",
+   "question": "What feature engineering techniques and datasets are commonly utilized in phishing detection studies?",
+   "search_query": "feature extraction datasets phishing detection",
+   "paper_ids": [
+    "s2:992fc85ef3df0d2c82be7631197064456889cd7d",
+    "s2:81ba9726e7785238201364fba6993c175ad11bb3",
+    "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+    "arxiv:2010.12847",
+    "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429"
+   ]
+  },
+  {
+   "sq_id": "S3",
+   "question": "What are the reported performance results and evaluation metrics of machine learning models for phishing detection?",
+   "search_query": "performance metrics phishing detection machine learning",
+   "paper_ids": [
+    "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+    "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce",
+    "s2:acee278548733f0cb5ea45f71380032b1be2772f",
+    "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+    "s2:6da5cb720f5b667bbda20ba67a9abe0556776315"
+   ]
+  },
+  {
+   "sq_id": "S4",
+   "question": "What are the current limitations, challenges, and adversarial vulnerabilities in machine learning-based phishing detection?",
+   "search_query": "limitations challenges adversarial phishing detection",
+   "paper_ids": [
+    "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+    "arxiv:2407.20361",
+    "s2:62399e64c1e7dc7c2dbe6f43bbce4220251930c3",
+    "s2:8b987b21871c8329e4f9276a9308a1a69b5385b3",
+    "s2:2741c2de4b4dddeab040c9e73bc55b92268d3ca2"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "sub_question": "S1",
+   "original": {
+    "text": "A comparative analysis of five machine learning algorithms for phishing website detection demonstrated that ensemble-based models, specifically Random Forest, achieved superior performance in accuracy and robustness against overfitting compared to single classifiers like Decision Tree, Support Vector Machine, Naïve Bayes, and Logistic Regression.",
+    "paper_id": "s2:f7d1a187458a6a74ed2258ae058d65851e02988a"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "A comparative analysis of five machine learning algorithms for phishing website detection demonstrated that ensemble-based models, specifically Random Forest, achieved superior performance in accuracy and robustness against overfitting compared to single classifiers like Decision Tree, Support Vector Machine, Naïve Bayes, and Logistic Regression.",
+     "paper_id": "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9047,
+     "p_supported": 0.9047,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9391
+    }
+   ],
+   "final": {
+    "text": "A comparative analysis of five machine learning algorithms for phishing website detection demonstrated that ensemble-based models, specifically Random Forest, achieved superior performance in accuracy and robustness against overfitting compared to single classifiers like Decision Tree, Support Vector Machine, Naïve Bayes, and Logistic Regression.",
+    "paper_id": "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+    "label": "SUPPORTED",
+    "confidence": 0.9047
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "sub_question": "S1",
+   "original": {
+    "text": "Evaluating seven machine learning algorithms using 10-fold cross-validation on phishing datasets revealed that Random Forest and Artificial Neural Network achieved the highest accuracies at 96.63% and 96.54% respectively on a Phishing Website Dataset, while Naïve Bayes exhibited the poorest overall performance.",
+    "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Evaluating seven machine learning algorithms using 10-fold cross-validation on phishing datasets revealed that Random Forest and Artificial Neural Network achieved the highest accuracies at 96.63% and 96.54% respectively on a Phishing Website Dataset, while Naïve Bayes exhibited the poorest overall performance.",
+     "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8278,
+     "p_supported": 0.8278,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.8746
+    }
+   ],
+   "final": {
+    "text": "Evaluating seven machine learning algorithms using 10-fold cross-validation on phishing datasets revealed that Random Forest and Artificial Neural Network achieved the highest accuracies at 96.63% and 96.54% respectively on a Phishing Website Dataset, while Naïve Bayes exhibited the poorest overall performance.",
+    "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+    "label": "SUPPORTED",
+    "confidence": 0.8278
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "sub_question": "S2",
+   "original": {
+    "text": "Phishing detection studies commonly utilize a combination of feature selection, extraction, and transformation methods alongside data balancing techniques like augmentation, oversampling, and undersampling to address class imbalance. Research focusing on URL-based indicators identified 32 key features—such as URL length, special characters, and domain tokens—using merged publicly available datasets, with URL length being the most influential factor.",
+    "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Phishing detection studies commonly utilize a combination of feature selection, extraction, and transformation methods alongside data balancing techniques like augmentation, oversampling, and undersampling to address class imbalance. Research focusing on URL-based indicators identified 32 key features—such as URL length, special characters, and domain tokens—using merged publicly available datasets, with URL length being the most influential factor.",
+     "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8978,
+     "p_supported": 0.8978,
+     "nli_accepted": true,
+     "detail_supported": false,
+     "detail_issue": "adds data balancing techniques like augmentation, oversampling, and undersampling which are not mentioned in the abstract",
+     "accepted": false,
+     "alt_p_supported": 0.9333
+    },
+    {
+     "action": "revise",
+     "text": "Find my phish: phishing detection browser extension using deep learning methods by merging datasets extracts 32 key features from three merged publicly available datasets, identifying URL length as the most influential factor.",
+     "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.89,
+     "p_supported": 0.89,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9269
+    }
+   ],
+   "final": {
+    "text": "Find my phish: phishing detection browser extension using deep learning methods by merging datasets extracts 32 key features from three merged publicly available datasets, identifying URL length as the most influential factor.",
+    "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+    "label": "SUPPORTED",
+    "confidence": 0.89
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "sub_question": "S2",
+   "original": {
+    "text": "Comprehensive feature engineering frameworks in website phishing detection systematically evaluate up to 87 features derived from URL structures, external services, and webpage contents. Filter-based ranking methods combined with incremental feature removal have been shown to improve classification performance, achieving accuracy scores up to 96.83%, while deep learning models trained on benchmark datasets like PhiUSIIL achieve accuracies up to 99.9%.",
+    "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Comprehensive feature engineering frameworks in website phishing detection systematically evaluate up to 87 features derived from URL structures, external services, and webpage contents. Filter-based ranking methods combined with incremental feature removal have been shown to improve classification performance, achieving accuracy scores up to 96.83%, while deep learning models trained on benchmark datasets like PhiUSIIL achieve accuracies up to 99.9%.",
+     "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.6123,
+     "p_supported": 0.3203,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.1454
+    },
+    {
+     "action": "re-retrieve",
+     "text": "Comprehensive feature engineering frameworks in website phishing detection systematically evaluate up to 87 features derived from URL structures, external services, and webpage contents. Filter-based ranking methods combined with incremental feature removal have been shown to improve classification performance, achieving accuracy scores up to 96.83%, while deep learning models trained on benchmark datasets like PhiUSIIL achieve accuracies up to 99.9%.",
+     "paper_id": "arxiv:2112.06222",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.5359,
+     "p_supported": 0.4308,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.2725
+    },
+    {
+     "action": "revise",
+     "text": "Deep learning architectures combined with URL-based feature extraction achieved accuracy and F1-scores reaching up to 99.9% on the PhiUSIIL dataset.",
+     "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9274,
+     "p_supported": 0.9274,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9493
+    }
+   ],
+   "final": {
+    "text": "Deep learning architectures combined with URL-based feature extraction achieved accuracy and F1-scores reaching up to 99.9% on the PhiUSIIL dataset.",
+    "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+    "label": "SUPPORTED",
+    "confidence": 0.9274
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "sub_question": "S3",
+   "original": {
+    "text": "Evaluating seven machine learning models across two phishing datasets using 10-fold cross-validation, Random Forest and Artificial Neural Network achieved top accuracies of 96.63% and 96.54% on the Phishing Website Dataset, while Decision Tree and Random Forest reached 87.82% on the Website Phishing Dataset, with Naïve Bayes performing the poorest.",
+    "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Evaluating seven machine learning models across two phishing datasets using 10-fold cross-validation, Random Forest and Artificial Neural Network achieved top accuracies of 96.63% and 96.54% on the Phishing Website Dataset, while Decision Tree and Random Forest reached 87.82% on the Website Phishing Dataset, with Naïve Bayes performing the poorest.",
+     "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.7671,
+     "p_supported": 0.7671,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.7696
+    }
+   ],
+   "final": {
+    "text": "Evaluating seven machine learning models across two phishing datasets using 10-fold cross-validation, Random Forest and Artificial Neural Network achieved top accuracies of 96.63% and 96.54% on the Phishing Website Dataset, while Decision Tree and Random Forest reached 87.82% on the Website Phishing Dataset, with Naïve Bayes performing the poorest.",
+    "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+    "label": "SUPPORTED",
+    "confidence": 0.7671
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "sub_question": "S3",
+   "original": {
+    "text": "In an evaluation of fourteen machine learning and deep learning models across ten datasets, transformer-based models BERT and RoBERTa achieved the highest detection accuracies of 98.99% and 99.08%, respectively, on a balanced merged dataset, outperforming traditional machine learning models by an average margin of 4.7%.",
+    "paper_id": "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "In an evaluation of fourteen machine learning and deep learning models across ten datasets, transformer-based models BERT and RoBERTa achieved the highest detection accuracies of 98.99% and 99.08%, respectively, on a balanced merged dataset, outperforming traditional machine learning models by an average margin of 4.7%.",
+     "paper_id": "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9035,
+     "p_supported": 0.9035,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9375
+    }
+   ],
+   "final": {
+    "text": "In an evaluation of fourteen machine learning and deep learning models across ten datasets, transformer-based models BERT and RoBERTa achieved the highest detection accuracies of 98.99% and 99.08%, respectively, on a balanced merged dataset, outperforming traditional machine learning models by an average margin of 4.7%.",
+    "paper_id": "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce",
+    "label": "SUPPORTED",
+    "confidence": 0.9035
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "sub_question": "S4",
+   "original": {
+    "text": "Machine learning and deep learning phishing detection models face significant limitations including dataset biases, class imbalance, and representational coverage issues, alongside core operational challenges such as real-time adaptability constraints, concept drift, and computational bottlenecks.",
+    "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Machine learning and deep learning phishing detection models face significant limitations including dataset biases, class imbalance, and representational coverage issues, alongside core operational challenges such as real-time adaptability constraints, concept drift, and computational bottlenecks.",
+     "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8432,
+     "p_supported": 0.8432,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.5179
+    }
+   ],
+   "final": {
+    "text": "Machine learning and deep learning phishing detection models face significant limitations including dataset biases, class imbalance, and representational coverage issues, alongside core operational challenges such as real-time adaptability constraints, concept drift, and computational bottlenecks.",
+    "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+    "label": "SUPPORTED",
+    "confidence": 0.8432
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "sub_question": "S4",
+   "original": {
+    "text": "Phishing detection systems—ranging from traditional task-specific models like Stack model, VisualPhishNet, and Phishpedia to deep learning architectures—exhibiting severe vulnerabilities against adversarial attacks, with tools like PhishOracle demonstrating that embedded adversarial features cause significant drops in detection rates and successfully evade both models and human users.",
+    "paper_id": "arxiv:2407.20361"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Phishing detection systems—ranging from traditional task-specific models like Stack model, VisualPhishNet, and Phishpedia to deep learning architectures—exhibiting severe vulnerabilities against adversarial attacks, with tools like PhishOracle demonstrating that embedded adversarial features cause significant drops in detection rates and successfully evade both models and human users.",
+     "paper_id": "arxiv:2407.20361",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8593,
+     "p_supported": 0.8593,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9018
+    }
+   ],
+   "final": {
+    "text": "Phishing detection systems—ranging from traditional task-specific models like Stack model, VisualPhishNet, and Phishpedia to deep learning architectures—exhibiting severe vulnerabilities against adversarial attacks, with tools like PhishOracle demonstrating that embedded adversarial features cause significant drops in detection rates and successfully evade both models and human users.",
+    "paper_id": "arxiv:2407.20361",
+    "label": "SUPPORTED",
+    "confidence": 0.8593
+   },
+   "status": "verified"
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "paper_id": "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+   "citation": "Emma Junior Emmanuel (2025). Comparative analysis of machine learning algorithms for phishing detection. World Journal of Advanced Research and Reviews. https://doi.org/10.30574/wjarr.2025.27.3.3216"
+  },
+  {
+   "n": 2,
+   "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+   "citation": "Mohd Arfian Ismail, H. Nuha, Setyorini et al. (2025). Phishing Detection Using Machine Learning: Performance Evaluation of Classification Algorithms. International Journal on Advanced Science, Engineering and Information Technology. https://doi.org/10.18517/ijaseit.15.5.13271"
+  },
+  {
+   "n": 3,
+   "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+   "citation": "Sandy Khaled Ali, W. Elsersy (2025). Find my phish: phishing detection browser extension using deep learning methods by merging datasets. Internet, Multimedia Systems and Applications. https://doi.org/10.1109/IMSA65733.2025.11167022"
+  },
+  {
+   "n": 4,
+   "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+   "citation": "Hung Nguyen, Thien Ho Huong (2025). Phishing Website Detection Using Deep Learning Based on URL Feature Extraction. 2025 1st International Conference on Emerging Trends in Information Systems and Informatics (ICETISI). https://doi.org/10.1109/ICETISI67983.2025.11405459"
+  },
+  {
+   "n": 5,
+   "paper_id": "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce",
+   "citation": "Abeer Alhuzali, Ahad Alloqmani, Manar Aljabri et al. (2025). In-Depth Analysis of Phishing Email Detection: Evaluating the Performance of Machine Learning and Deep Learning Models Across Multiple Datasets. Applied Sciences. https://doi.org/10.3390/app15063396"
+  },
+  {
+   "n": 6,
+   "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+   "citation": "Eleni Kytidou, Theodosia Tsikriki, George Drosatos et al. (2025). Machine learning techniques for phishing detection: A review of methods, challenges, and future directions. International Journal of Intelligent Decision Technologies. https://doi.org/10.1177/18724981251366763"
+  },
+  {
+   "n": 7,
+   "paper_id": "arxiv:2407.20361",
+   "citation": "Aditya Kulkarni, Vivek Balachandran, Dinil Mon Divakaran et al. (2024). From ML to LLM: Evaluating the Robustness of Phishing Webpage Detection Models against Adversarial Attacks. arXiv. https://arxiv.org/abs/2407.20361"
+  }
+ ],
+ "evidence_gaps": [],
+ "review": "Machine learning and deep learning methods are widely utilized to detect phishing websites and emails using various algorithmic approaches. A comparative analysis of algorithms for phishing website detection showed that ensemble-based models, particularly Random Forest, achieved superior accuracy and robustness against overfitting compared to single classifiers such as Decision Tree, Support Vector Machine, Naïve Bayes, and Logistic Regression [1]. When evaluating seven algorithms using 10-fold cross-validation, Random Forest and Artificial Neural Network attained the highest accuracies at 96.63% and 96.54% on a Phishing Website Dataset, whereas Naïve Bayes showed the poorest overall performance [2]. For transformer-based models evaluated across ten datasets, BERT and RoBERTa achieved top detection accuracies of 98.99% and 99.08% on a balanced merged dataset, outperforming traditional machine learning models by an average margin of 4.7% [5]. \n\nFeature engineering and dataset utilization are critical components of these detection systems. For instance, a deep learning browser extension extracts 32 key features by merging three publicly available datasets and identifies URL length as the most influential factor [3]. Furthermore, deep learning architectures combined with URL-based feature extraction achieved accuracies and F1-scores up to 99.9% on the PhiUSIIL dataset [4]. Performance results further indicate that Decision Tree and Random Forest reached 87.82% accuracy on the Website Phishing Dataset [2]. \n\nDespite high performance, machine learning-based phishing detection encounters several limitations, operational challenges, and adversarial vulnerabilities. Models face dataset biases, class imbalance, and representational coverage issues, alongside real-time adaptability constraints, concept drift, and computational bottlenecks [6]. Additionally, systems ranging from traditional task-specific models (such as Stack models, VisualPhishNet, and Phishpedia) to deep learning architectures exhibit severe vulnerabilities against adversarial attacks, where embedded adversarial features cause significant drops in detection rates and successfully evade both models and human users [7].",
+ "stats": {
+  "claims": 8,
+  "verified": 8,
+  "unverified": 0,
+  "unchecked": 0,
+  "verified_first_try": 6,
+  "claims_retried": 2,
+  "retry_successes": 2,
+  "total_retries": 3,
+  "sub_questions_covered": 4,
+  "sub_questions": 4,
+  "invalid_citations_in_review": [],
+  "llm_requests": 11,
+  "llm_cache_hits": 1,
+  "search_requests": {
+   "s2": 5,
+   "arxiv": 2
+  },
+  "seconds": 87.9
+ },
+ "papers": {
+  "s2:f7d1a187458a6a74ed2258ae058d65851e02988a": {
+   "paper_id": "s2:f7d1a187458a6a74ed2258ae058d65851e02988a",
+   "title": "Comparative analysis of machine learning algorithms for phishing detection",
+   "abstract": "Phishing attacks have become one of the most prevalent forms of cybercrime, leading to significant financial losses and breaches of personal information. Traditional rule-based methods of detecting phishing websites and emails are increasingly insufficient due to the evolving sophistication of attackers. Machine learning (ML) provides a promising alternative by enabling automated classification of phishing and legitimate instances based on extracted features. This study presents a comparative analysis of five widely used ML algorithms, namely Decision Tree, Random Forest, Support Vector Machine (SVM), Naïve Bayes, and Logistic Regression, for phishing detection. A publicly available phishing dataset was utilized, containing both legitimate and malicious samples with relevant URL and website-based features. Preprocessing steps included feature encoding and normalization. The models were evaluated using standard performance metrics: accuracy, precision, recall, F1, score, and ROC, AUC. The results indicate that ensemble-based models, particularly Random Forest, achieved superior performance across most metrics, with higher accuracy and robustness against overfitting compared to single classifiers. While Logistic Regression and Naïve Bayes offered lightweight alternatives with faster training times, their predictive power was comparatively lower. The findings highlight the importance of algorithm selection in phishing detection systems and provide practical insights for cybersecurity practitioners. Future work will extend this analysis by incorporating larger datasets and exploring deep learning approaches for real-time phishing detection.",
+   "year": 2025,
+   "authors": [
+    "Emma Junior Emmanuel"
+   ],
+   "url": "https://doi.org/10.30574/wjarr.2025.27.3.3216",
+   "venue": "World Journal of Advanced Research and Reviews",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2201.10752": {
+   "paper_id": "arxiv:2201.10752",
+   "title": "Phishing Attacks Detection -- A Machine Learning-Based Approach",
+   "abstract": "Phishing attacks are one of the most common social engineering attacks targeting users emails to fraudulently steal confidential and sensitive information. They can be used as a part of more massive attacks launched to gain a foothold in corporate or government networks. Over the last decade, a number of anti-phishing techniques have been proposed to detect and mitigate these attacks. However, they are still inefficient and inaccurate. Thus, there is a great need for efficient and accurate detection techniques to cope with these attacks. In this paper, we proposed a phishing attack detection technique based on machine learning. We collected and analyzed more than 4000 phishing emails targeting the email service of the University of North Dakota. We modeled these attacks by selecting 10 relevant features and building a large dataset. This dataset was used to train, validate, and test the machine learning algorithms. For performance evaluation, four metrics have been used, namely probability of detection, probability of miss-detection, probability of false alarm, and accuracy. The experimental results show that better detection can be achieved using an artificial neural network.",
+   "year": 2022,
+   "authors": [
+    "Fatima Salahdine",
+    "Zakaria El Mrabet",
+    "Naima Kaabouch"
+   ],
+   "url": "https://arxiv.org/abs/2201.10752",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:4d68f5329782b78e4f3ad432b49f48c44d1d4c41": {
+   "paper_id": "s2:4d68f5329782b78e4f3ad432b49f48c44d1d4c41",
+   "title": "A Developed Model Based on Machine Learning Algorithms for Phishing Website Detection",
+   "abstract": "Users are accessing websites for many purposes, such as obtaining information about a particular topic, buying items, accessing their accounts, etc. Cybercriminals use phishing websites to attain the sensitive information of the users, like usernames and passwords, credit card details, etc. Detecting phishing websites helps in protecting the information and the money of people. Machine learning algorithms can be applied to detect phishing websites. In this paper, a model based on various machine learning algorithms is developed to detect phishing websites. The machine learning algorithms used in this model are Decision Tree, Random Forest, Extra Trees, K-Nearest Neighbors, Multilayer Perceptron and Support Vector Machine. The dataset of phishing websites is taken from the Kaggle website. The algorithms mentioned above of the developed model are compared together to identify which algorithm has better classification results. The extra trees algorithm offers the best results for accuracy, precision, and F1-Score. This paper also compares the developed model with a previous model that uses the same dataset and relies upon decision tree, random forest, and support vector machine to determine which model has better classification report results. The developed model, depending on the Decision Tree and SVM, offers better classification results than those of the previous models. The developed model is compared with another preceding model relying upon Decision Tree and Random Forest algorithms to determine which model generates better results for accuracy, precision, recall/sensitivity, and F1-Score. The developed model, depending on the Decision Tree, presents better results for accuracy, recall, and F1-Score than the results of accuracy, sensitivity, and F1-Score for the preceding model based on the Decision Tree.",
+   "year": 2024,
+   "authors": [
+    "Hussein Abdel-jaber",
+    "Hussein Albazar",
+    "Mu'awya Naser"
+   ],
+   "url": "https://doi.org/10.2174/0126662558323858240612064259",
+   "venue": "Recent Advances in Computer Science and Communications",
+   "source": "semantic_scholar"
+  },
+  "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b": {
+   "paper_id": "s2:8013d76db04e6c35f4cdd0a6e8ec9ed9caf1019b",
+   "title": "Phishing Detection Using Machine Learning: Performance Evaluation of Classification Algorithms",
+   "abstract": "Phishing attacks pose a major cybersecurity threat by exploiting human vulnerabilities through deceptive websites and emails. Detecting and classifying these phishing attacks is crucial in identifying essential patterns in the attacks. However, such effort is extensive and thus requires support from machine learning-based techniques. This study evaluates the effectiveness of seven machine learning (ML) models—Decision Tree (DT), K-Nearest Neighbors (KNN), Naïve Bayes (NB), Random Forest (RF), Support Vector Machine (SVM), Artificial Neural Network (ANN), and Logistic Regression (LR)—on two phishing datasets. The models used 10-fold cross-validation for evaluation, with the performance metrics evaluated as accuracy, precision, recall, and F1-score. RF and ANN performed the best on the Phishing Website Dataset with the highest accuracies of 96.63% and 96.54%, respectively. On the Website Phishing Dataset, DT and RF achieved the highest accuracy of 87.82%. NB exhibited the poorest performance, attributable to insufficient recollection. Confusion matrices and heatmaps validated that RF, ANN, and SVM yield the most dependable classification outcomes. The results indicate that ensemble learning (RF) and deep learning (ANN) are exceptionally effective for phishing detection. Subsequent efforts should concentrate on hyperparameter optimization, feature selection, and hybrid modeling to improve accuracy.",
+   "year": 2025,
+   "authors": [
+    "Mohd Arfian Ismail",
+    "H. Nuha",
+    "Setyorini",
+    "S. Yasin"
+   ],
+   "url": "https://doi.org/10.18517/ijaseit.15.5.13271",
+   "venue": "International Journal on Advanced Science, Engineering and Information Technology",
+   "source": "semantic_scholar"
+  },
+  "s2:91fc3981a8b18775c81fe96a028719735c5c1975": {
+   "paper_id": "s2:91fc3981a8b18775c81fe96a028719735c5c1975",
+   "title": "Enhancing Phishing Detection using Machine Learning Algorithms",
+   "abstract": "The current article introduces the application of machine learning algorithms to aid phishing, i.e., the application of these algorithms to prepare well-fitting, realistic phishing attacks. Due to the nature of ML in having attributes, including natural language comprehension and pattern recognition ability, phishing attacks have the potential to evade the current traditional security tactic and execute real-time. As per the paper, the supervised learning is being trained for phishing email crafting and the unsupervised learning training for phishing victim behavioral pattern exploitation, illustrating how ML can be effectively utilized to automate and escalate phishing attacks. The findings showcase the need for adaptive ML-based security solutions to detect and counter such emerging threats.",
+   "year": 2025,
+   "authors": [
+    "Jeswin K S",
+    "Shubhankar Gupta",
+    "Rajashree",
+    "Santhanakrishnan",
+    "J. Miriam",
+    "Nafees Muneera"
+   ],
+   "url": "https://doi.org/10.1109/ICICT64420.2025.11005375",
+   "venue": "International Congress on Information and Communication Technology",
+   "source": "semantic_scholar"
+  },
+  "s2:992fc85ef3df0d2c82be7631197064456889cd7d": {
+   "paper_id": "s2:992fc85ef3df0d2c82be7631197064456889cd7d",
+   "title": "Phishing Web Page Detection Based on Data Enhancement and Feature Engineering",
+   "abstract": "Phishing, a deceptive cyberattack technique, poses a significant threat to online users by tricking them into disclosing personal or financial information through counterfeit web pages that impersonate legitimate ones. This paper explores data enhancement and feature engineering techniques as a means to improve the performance of phishing web page detection methods. Data enhancement involves methods like data augmentation, oversampling, and undersampling, which aim to balance class distribution and enhance data diversity and quality. These techniques are essential to mitigate the data imbalance issue often encountered in phishing detection datasets. Feature engineering techniques, including feature selection, extraction, and transformation, are introduced to reduce data dimensionality and enhance the discriminative power of features. The proposed approach is experimentally validated, providing a valuable resource for improving online security in the face of evolving cyber threats. This work lays the foundation for future research in the domain of phishing detection, addressing a critical issue in cybersecurity.",
+   "year": 2024,
+   "authors": [
+    "An-Ran Zhu",
+    "Ping Wu",
+    "Xiang-Yu Hu"
+   ],
+   "url": "https://doi.org/10.1109/EEBDA60612.2024.10485824",
+   "venue": "2024 IEEE 3rd International Conference on Electrical Engineering, Big Data and Algorithms (EEBDA)",
+   "source": "semantic_scholar"
+  },
+  "s2:81ba9726e7785238201364fba6993c175ad11bb3": {
+   "paper_id": "s2:81ba9726e7785238201364fba6993c175ad11bb3",
+   "title": "A Literature Survey on Website Phishing Detection Using Data Science Models and Leveraging Various Datasets",
+   "abstract": "In the modern era of computing, driven by technological advancements, data and its attributes are fueling significant shifts in technology, particularly in operations related to data analysis, management, security, and maintenance. To protect crucial data and identify and understand security incidents, it is essential to extract patterns and insights from cybersecurity data. This literature survey highlights the growing body of research in phishing detection, emphasizes the dominance of threat detection techniques, and identifies specific datasets and algorithms that have shown promising results with high accuracy. Different phishing detection approaches, including Machine Learning, Generative models, hybrid models, List-Based Models, Visual Similarity Models, Heuristic Models, and Deep Learning-based techniques, are studied and compared. Data cleaning, data balancing, feature selection, and feature extraction were carried out during the model development process to build the most sustainable model. A study and analysis were conducted on various scientific papers published in the last two years in research journals, articles, conferences, technical workshops, technology books, and high-ranking business blogs. This study enhances readers' understanding of various phishing website detection techniques, the datasets used, and the comparative performance of the algorithms employed. Key Words: Website phishing, machine learning, deep learning, data processing, data security",
+   "year": 2025,
+   "authors": [
+    "A. Selvi",
+    "P. Pushpa"
+   ],
+   "url": "https://doi.org/10.55041/ijsrem51645",
+   "venue": "INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+   "source": "semantic_scholar"
+  },
+  "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2": {
+   "paper_id": "s2:0095c3694e4aac16a4d7975c7f3f7804a185f5d2",
+   "title": "Find my phish: phishing detection browser extension using deep learning methods by merging datasets",
+   "abstract": "Phishing remains one of the most important cybersecurity threats, with millions of phishing websites emerging every month. Despite years of research and advancements in detection techniques, phishing attacks continue to evolve, targeting various sectors such as business and healthcare. This study explores phishing detection using machine learning and deep learning by focusing on raw URL structures rather than email-based attacks. We analyze and merge three publicly available datasets to extract and evaluate key features that contribute to effective phishing detection. The datasets include URL-based phishing indicators, structural characteristics, and binary classification labels. After feature extraction and selection, we identify 32 features, such as URL length, number of special characters, and domain tokens, that significantly impact model performance. Our feature importance analysis highlights URL length as the most influential factor in differentiating phishing from legitimate websites. Using deep learning models trained on the newly merged dataset, this study aims to improve the accuracy and adaptability of phishing detection in various real-world scenarios. The findings emphasize the need for robust, automated feature extraction techniques to enhance phishing prevention efforts.",
+   "year": 2025,
+   "authors": [
+    "Sandy Khaled Ali",
+    "W. Elsersy"
+   ],
+   "url": "https://doi.org/10.1109/IMSA65733.2025.11167022",
+   "venue": "Internet, Multimedia Systems and Applications",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2010.12847": {
+   "paper_id": "arxiv:2010.12847",
+   "title": "Towards Benchmark Datasets for Machine Learning Based Website Phishing Detection: An experimental study",
+   "abstract": "In this paper, we present a general scheme for building reproducible and extensible datasets for website phishing detection. The aim is to (1) enable comparison of systems using different features, (2) overtake the short-lived nature of phishing websites, and (3) keep track of the evolution of phishing tactics. For experimenting the proposed scheme, we start by adopting a refined classification of website phishing features and we systematically select a total of 87 commonly recognized ones, we classify them, and we made them subjects for relevance and runtime analysis. We use the collected set of features to build a dataset in light of the proposed scheme. Thereafter, we use a conceptual replication approach to check the genericity of former findings for the built dataset. Specifically, we evaluate the performance of classifiers on individual classes and on combinations of classes, we investigate different combinations of models, and we explore the effects of filter and wrapper methods on the selection of discriminative features. The results show that Random Forest is the most predictive classifier. Features gathered from external services are found the most discriminative where features extracted from web page contents are found less distinguishing. Besides external service based features, some web page content features are found time consuming and not suitable for runtime detection. The use of hybrid features provided the best accuracy score of 96.61%. By investigating different feature selection methods, filter-based ranking together with incremental removal of less important features improved the performance up to 96.83% better than wrapper methods.",
+   "year": 2020,
+   "authors": [
+    "Abdelhakim Hannousse",
+    "Salima Yahiouche"
+   ],
+   "url": "https://arxiv.org/abs/2010.12847",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429": {
+   "paper_id": "s2:8f87deaa2b42f856d0669e9e0e395e38ed139429",
+   "title": "Phishing Website Detection Using Deep Learning Based on URL Feature Extraction",
+   "abstract": "In the rapidly evolving digital landscape of recent years, Internet users are increasingly exposed to sophisticated cybersecurity threats, particularly phishing websites. To address this challenge, this paper employs four deep learning architectures for phishing detection using URL-based feature extraction: Convolutional Neural Networks (CNN), Long Short-Term Memory (LSTM) with Attention, Bidirectional Long Short-Term Memory (BiLSTM) with Attention, and Multi-Layer Perceptron (MLP) with Attention. The models were evaluated on two distinct datasets, Mendeley and PhiUSIIL, to assess their predictive performance. Experimental results show that models trained on the PhiUSIIL achieved significantly higher performance than those trained on Mendeley, with accuracy and F1-scores reaching up to 99.9%. Among the evaluated models, BiLSTM achieved the highest predictive performance, while MLP-Attention provided competitive accuracy with lower computational cost. These results highlight the effectiveness of combining robust feature engineering with attention mechanisms for phishing detection and offer practical insights into balancing model complexity and performance in scalable, real-time security systems.",
+   "year": 2025,
+   "authors": [
+    "Hung Nguyen",
+    "Thien Ho Huong"
+   ],
+   "url": "https://doi.org/10.1109/ICETISI67983.2025.11405459",
+   "venue": "2025 1st International Conference on Emerging Trends in Information Systems and Informatics (ICETISI)",
+   "source": "semantic_scholar"
+  },
+  "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce": {
+   "paper_id": "s2:faef61f36dc15c66ffe8e4532bf9be506c0149ce",
+   "title": "In-Depth Analysis of Phishing Email Detection: Evaluating the Performance of Machine Learning and Deep Learning Models Across Multiple Datasets",
+   "abstract": "Phishing emails remain a primary vector for cyberattacks, necessitating advanced detection mechanisms. Existing studies often focus on limited datasets or a small number of models, lacking a comprehensive evaluation approach. This study develops a novel framework for implementing and testing phishing email detection models to address this gap. A total of fourteen machine learning (ML) and deep learning (DL) models are evaluated across ten datasets, including nine publicly available datasets and a merged dataset created for this study. The evaluation is conducted using multiple performance metrics to ensure a comprehensive comparison. Experimental results demonstrate that DL models consistently outperform their ML counterparts in both accuracy and robustness. Notably, transformer-based models BERT and RoBERTa achieve the highest detection accuracies of 98.99% and 99.08%, respectively, on the balanced merged dataset, outperforming traditional ML approaches by an average margin of 4.7%. These findings highlight the superiority of DL in phishing detection and emphasize the potential of AI-driven solutions in strengthening email security systems. This study provides a benchmark for future research and sets the stage for advancements in cybersecurity innovation.",
+   "year": 2025,
+   "authors": [
+    "Abeer Alhuzali",
+    "Ahad Alloqmani",
+    "Manar Aljabri",
+    "Fatemah Alharbi"
+   ],
+   "url": "https://doi.org/10.3390/app15063396",
+   "venue": "Applied Sciences",
+   "source": "semantic_scholar"
+  },
+  "s2:acee278548733f0cb5ea45f71380032b1be2772f": {
+   "paper_id": "s2:acee278548733f0cb5ea45f71380032b1be2772f",
+   "title": "“Hybrid Machine Learning Model for Phishing Detection”",
+   "abstract": "Phishing threats have remained a long-standing information security issue for many years, causing billions of pounds in losses both in the United Kingdom and worldwide [1]. The aim of the study was to develop and evaluate the performance of the Machine Learning models that would detect and monitor phishing attacks more accurately. A single dataset with 42 features, a total of 247950 phishing and non-phishing emails was used to develop eight supervised machine learning models. The metrics used in evaluating the models show that the enhanced hybrid algorithm developed from combining two models (decision trees and the random forests) from the trained models generated the best classifier with an accuracy of 96%, precision 98%, f-measure 96%, sensitivity 94%, MCC 92% and ROC 96%. The enhanced hybrid voting model developed was integrated with a Django web application using 13 important features to build an accurate phishing detection and monitoring application. The model is proposed as a novel hybrid model because it demonstrated higher classification capabilities due to its inherent design to deal with complex patterns, overfitting issue and the presence of many features when compared to the other single analysis models in the experiments.",
+   "year": 2024,
+   "authors": [
+    "Perceval Maturure",
+    "Asim Ali",
+    "A. Gegov"
+   ],
+   "url": "https://doi.org/10.1109/IS61756.2024.10705257",
+   "venue": "IEEE International Conference on Intelligent Systems",
+   "source": "semantic_scholar"
+  },
+  "s2:6da5cb720f5b667bbda20ba67a9abe0556776315": {
+   "paper_id": "s2:6da5cb720f5b667bbda20ba67a9abe0556776315",
+   "title": "Machine Learning-Driven Phishing Detection: A Robust Browser Extension Solution",
+   "abstract": "This paper addresses the evolving challenge of phishing threats with the rise of sophisticated evasion techniques. The research focuses on leveraging machine learning (ML) techniques for the automatic detection of phishing websites, providing an efficient and scalable solution to mitigate such cyber threats. This system captures the important patterns in URLs and the attributes of websites by following the technique of feature engineering, which were used to feed the machine learning models with classifications. The most important features checked were the use of suspicious domains, which leads to misleading URLs, inconsistent or unregular structure of the page, and the usage of obfuscation techniques. Models were evaluated using metrics such as F1 score and area under the receiver operating characteristic curve (AUC-ROC), showing good generalization to new data and high accuracy for detection. The study also compares the computation efficiency and detection performance of various machine learning algorithms, identifying the most efficient model for real-time phishing website detection. The work concludes by highlighting the potential of integrating these machine learning-based detection systems with web browsers and security instruments to protect end-users against real-time phishing attacks through an automated and scalable solution",
+   "year": 2025,
+   "authors": [
+    "Sunil Kumar B.",
+    "A. Kiran",
+    "V. E",
+    "Raghavendra D. Hegde",
+    "Dev Vijay Fuletra",
+    "Kunal Ittigi"
+   ],
+   "url": "https://doi.org/10.38124/ijisrt/25mar670",
+   "venue": "International Journal of Innovative Science and Research Technology",
+   "source": "semantic_scholar"
+  },
+  "s2:d7d11296b3629cec50808e6962bcc9bc402a175c": {
+   "paper_id": "s2:d7d11296b3629cec50808e6962bcc9bc402a175c",
+   "title": "Machine learning techniques for phishing detection: A review of methods, challenges, and future directions",
+   "abstract": "Phishing remains a persistent and evolving cybersecurity challenge, leveraging deception to manipulate users into disclosing confidential information. Traditional detection techniques, such as blacklists and heuristic-based methods, struggle to keep pace with sophisticated phishing attacks that continuously adapt to evade detection. In response, machine learning (ML) and deep learning (DL) have emerged as effective solutions, utilizing structured data such as URL composition, webpage content, and domain characteristics to enhance phishing detection accuracy. This paper presents a broad narrative review of ML-driven phishing detection approaches, covering supervised learning, deep learning architectures, large language models (LLMs), ensemble models, and hybrid frameworks. It also reviews feature engineering methods and publicly available datasets, noting common limitations in representational coverage, class balance, and reproducibility. We identify key challenges in phishing detection, including adversarial attacks, dataset biases, real-time adaptability issues, and computational limitations. Finally, we outline actionable future research directions, including the development of adaptive detection systems, continual learning benchmarks, LLM-based hybrid models, and cross-platform intelligence sharing. By addressing these challenges and promoting ML-based methodologies, this review aims to provide insights that will lead to future innovations in phishing detection approaches.",
+   "year": 2025,
+   "authors": [
+    "Eleni Kytidou",
+    "Theodosia Tsikriki",
+    "George Drosatos",
+    "Konstantinos Rantos"
+   ],
+   "url": "https://doi.org/10.1177/18724981251366763",
+   "venue": "International Journal of Intelligent Decision Technologies",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2407.20361": {
+   "paper_id": "arxiv:2407.20361",
+   "title": "From ML to LLM: Evaluating the Robustness of Phishing Webpage Detection Models against Adversarial Attacks",
+   "abstract": "Phishing attacks attempt to deceive users into stealing sensitive information, posing a significant cybersecurity threat. Advances in machine learning (ML) and deep learning (DL) have led to the development of numerous phishing webpage detection solutions, but these models remain vulnerable to adversarial attacks. Evaluating their robustness against adversarial phishing webpages is essential. Existing tools contain datasets of pre-designed phishing webpages for a limited number of brands, and lack diversity in phishing features. To address these challenges, we develop PhishOracle, a tool that generates adversarial phishing webpages by embedding diverse phishing features into legitimate webpages. We evaluate the robustness of three existing task-specific models - Stack model, VisualPhishNet, and Phishpedia - against PhishOracle-generated adversarial phishing webpages and observe a significant drop in their detection rates. In contrast, a multimodal large language model (MLLM)-based phishing detector demonstrates stronger robustness against these adversarial attacks but still is prone to evasion. Our findings highlight the vulnerability of phishing detection models to adversarial attacks, emphasizing the need for more robust detection approaches. Furthermore, we conduct a user study to evaluate whether PhishOracle-generated adversarial phishing webpages can deceive users. The results show that many of these phishing webpages evade not only existing detection models but also users.",
+   "year": 2024,
+   "authors": [
+    "Aditya Kulkarni",
+    "Vivek Balachandran",
+    "Dinil Mon Divakaran",
+    "Tamal Das"
+   ],
+   "url": "https://arxiv.org/abs/2407.20361",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:62399e64c1e7dc7c2dbe6f43bbce4220251930c3": {
+   "paper_id": "s2:62399e64c1e7dc7c2dbe6f43bbce4220251930c3",
+   "title": "Phishing URL Detection with Deep Learning: Trends, Challenges, and Future Directions",
+   "abstract": "Phishing is a growing cybersecurity threat, with attackers continuously evolving their tactics to traditional detection mechanisms. We are observing a sharp increase in phishing attacks, particularly with an increase in smishing incidents and the manipulation of social media platforms for malicious activities. This paper first discusses traditional phishing URL detection methods and their limitations. The study then focuses on different deep learning approaches, including convolutional neural networks (CNNs), recurrent neural networks (RNNs), and transformer-based models, showcasing their accuracy in detecting phishing URLs. Despite considerable advancements in deep learning based detection, the paper also highlights several challenges that exist in such systems, like imbalanced datasets, adversarial attacks, scalability issues, and real-time detection constraints. In addition, we discuss the necessity of advanced solutions such as federated learning, adversarial training, and the integration of real-time threat intelligence to improve phishing detection capabilities.",
+   "year": 2025,
+   "authors": [
+    "Sangeetha T.S",
+    "Piyoosh Purushothaman Nair"
+   ],
+   "url": "https://doi.org/10.1109/PICC67314.2025.11291322",
+   "venue": "2025 International Conference on Power, Instrumentation, Control, and Computing (PICC)",
+   "source": "semantic_scholar"
+  },
+  "s2:8b987b21871c8329e4f9276a9308a1a69b5385b3": {
+   "paper_id": "s2:8b987b21871c8329e4f9276a9308a1a69b5385b3",
+   "title": "A Comprehensive Review on an Advanced Machine Learning Approach for Enhancing Phishing Website Detection",
+   "abstract": "Abstract: Phishing attacks continue to pose a significant threat to online security, exploiting user trust to steal sensitive information. This paper presents a comprehensive review of advanced machine learning techniques for enhancing phishing website detection. We analyze recent developments in feature engineering, focusing on content-based, URL-based, and networkbased attributes. Various machine learning algorithms, including supervised and unsupervised learning, are examined, highlighting their strengths and limitations in this domain. Furthermore, we investigate the potential of ensemble methods and deep learning models to improve detection accuracy. Additionally, we address challenges such as concept drift and adversarial attacks, discussing potential mitigation strategies. Finally, we outline future research directions, emphasizing the need for adaptable and real-time detection systems to counter evolving phishing tactics. This review serves as a valuable resource for researchers and practitioners seeking to develop more robust and effective phishing website detection solutions.",
+   "year": 2024,
+   "authors": [
+    "Gulshan Kumar",
+    "K. S."
+   ],
+   "url": "https://doi.org/10.22214/ijraset.2024.63091",
+   "venue": "International Journal for Research in Applied Science and Engineering Technology",
+   "source": "semantic_scholar"
+  },
+  "s2:2741c2de4b4dddeab040c9e73bc55b92268d3ca2": {
+   "paper_id": "s2:2741c2de4b4dddeab040c9e73bc55b92268d3ca2",
+   "title": "Deep Learning-Based Intrusion Detection Systems for Phishing Email Detection: A Short Survey",
+   "abstract": "Phishing remains a prevalent and evolving threat within the cybersecurity landscape, exploiting human vulnerabilities through deceptive email content. This survey presents a focused review of deep learning-based intrusion detection systems (IDSs) tailored to phishing email detection. It emphasizes recent innovations in neural architectures, including CNNs, RNNs, Transformer-based models, and hybrid or multi-modal systems, highlighting their design principles and comparative performance. We analyze a wide range of public and private phishing-related email datasets.assessing their scope, representativeness, and limitations in supporting generalizable detection models. Furthermore, we examine how these models cope with real-world deployment challenges, including adversarial manipulation, data imbalance, and the integration of multi-modal cues like URLs and headers. This work aims to guide future research by identifying critical gaps in robustness, scalability, and dataset diversity.",
+   "year": 2025,
+   "authors": [
+    "Axel De Nardin",
+    "Silvia Zottin",
+    "C. Piciarelli",
+    "G. Foresti"
+   ],
+   "url": "https://doi.org/10.1109/ICCVW69036.2025.00784",
+   "venue": "2025 IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2310.11113": {
+   "paper_id": "arxiv:2310.11113",
+   "title": "Revisiting Sentiment Analysis for Software Engineering in the Era of Large Language Models",
+   "abstract": "Software development involves collaborative interactions where stakeholders express opinions across various platforms. Recognizing the sentiments conveyed in these interactions is crucial for the effective development and ongoing maintenance of software systems. For software products, analyzing the sentiment of user feedback, e.g., reviews, comments, and forum posts can provide valuable insights into user satisfaction and areas for improvement. This can guide the development of future updates and features. However, accurately identifying sentiments in software engineering datasets remains challenging. This study investigates bigger large language models (bLLMs) in addressing the labeled data shortage that hampers fine-tuned smaller large language models (sLLMs) in software engineering tasks. We conduct a comprehensive empirical study using five established datasets to assess three open-source bLLMs in zero-shot and few-shot scenarios. Additionally, we compare them with fine-tuned sLLMs, using sLLMs to learn contextual embeddings of text from software platforms. Our experimental findings demonstrate that bLLMs exhibit state-of-the-art performance on datasets marked by limited training data and imbalanced distributions. bLLMs can also achieve excellent performance under a zero-shot setting. However, when ample training data is available or the dataset exhibits a more balanced distribution, fine-tuned sLLMs can still achieve superior results.",
+   "year": 2023,
+   "authors": [
+    "Ting Zhang",
+    "Ivana Clairine Irsan",
+    "Ferdian Thung",
+    "David Lo"
+   ],
+   "url": "https://arxiv.org/abs/2310.11113",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2112.06222": {
+   "paper_id": "arxiv:2112.06222",
+   "title": "Rise of Distributed Deep Learning Training in the Big Model Era: From a Software Engineering Perspective",
+   "abstract": "Deep learning (DL) has become a key component of modern software. In the \"big model\" era, the rich features of DL-based software substantially rely on powerful DL models, e.g., BERT, GPT-3, and the recently emerging GPT-4, which are trained on the powerful cloud with large datasets. Hence, training effective DL models has become a vital stage in the whole software lifecycle. When training deep learning models, especially those big models, developers need to parallelize and distribute the computation and memory resources amongst multiple devices in the training process, which is known as distributed deep learning training, or distributed training for short. However, the unique challenges that developers encounter in distributed training process have not been studied in the software engineering community. Given the increasingly heavy dependence of current DL-based software on distributed training, this paper aims to fill in the knowledge gap and presents the first comprehensive study on developers' issues in distributed training. To this end, we analyze 1,131 real-world developers' issues about using these frameworks reported on Stack Overflow and GitHub. We construct a fine-grained taxonomy consisting of 30 categories regarding the fault symptoms and summarize common fix patterns for different symptoms. Based on the results, we suggest actionable implications on research avenues that can potentially facilitate the distributed training to develop DL-based software, such as focusing on the frequent and common fix patterns when designing testing or debugging tools, developing efficient testing and debugging techniques for communication configuration along with the synthesis of network configuration analysis, designing new multi-device checkpoint-and-replay techniques to help reproduction, and designing serverless APIs for cloud platforms.",
+   "year": 2021,
+   "authors": [
+    "Xuanzhe Liu",
+    "Diandian Gu",
+    "Zhenpeng Chen",
+    "Jinfeng Wen",
+    "Zili Zhang",
+    "Yun Ma",
+    "Haoyu Wang",
+    "Xin Jin"
+   ],
+   "url": "https://arxiv.org/abs/2112.06222",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2602.07079": {
+   "paper_id": "arxiv:2602.07079",
+   "title": "Comprehensive Evaluation of Large Language Models on Software Engineering Tasks: A Multi-Task Benchmark",
+   "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities in software engineering, yet comprehensive benchmarks covering diverse SE activities remain limited. We present a multi-task evaluation of 11 state-of-the-art LLMs across five representative software engineering tasks: bug fixing, feature development, code refactoring, technical copywriting, and research synthesis. Our automated verification framework measures both output quality and completion efficiency. Key findings reveal that (1) models achieving identical perfect scores exhibit 22x variation in completion time, 49x variation in tool efficiency, and 53x variation in estimated cost; (2) tool usage frequency shows no correlation with success (r = 0.077, p = 0.575) - one model used 917 tool calls while another solved the same task with 3 calls; (3) we identify two distinct inefficiency patterns: loop inefficiency and inference inefficiency; and (4) coding tasks achieve 100 percent success while research tasks present greater challenges (90.9 percent). We release all experimental data, verification scripts, and analysis code for full reproducibility.",
+   "year": 2026,
+   "authors": [
+    "Go Frendi Gunawan",
+    "Mukhlis Amien"
+   ],
+   "url": "https://arxiv.org/abs/2602.07079",
+   "venue": "arXiv",
+   "source": "arxiv"
+  }
+ },
+ "question_id": "Q21",
+ "area": "Cybersecurity"
+}

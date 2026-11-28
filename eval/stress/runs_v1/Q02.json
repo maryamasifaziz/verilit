@@ -1,0 +1,855 @@
+{
+ "question": "What methods are used to detect hallucinations in the outputs of large language models?",
+ "mode": "verilit",
+ "config": {
+  "verify": true,
+  "retriever": "semantic",
+  "papers_per_question": 5,
+  "max_sub_questions": 4,
+  "max_claims": 2,
+  "max_retries": 2,
+  "threshold": 0.7,
+  "evidence": "abstract",
+  "detail_check": false,
+  "generator_style": "loose",
+  "verifier_path": "/home/user/verilit/models/verifier"
+ },
+ "llm": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "sub_questions": [
+  {
+   "sq_id": "S1",
+   "question": "What algorithmic approaches and architectures are used to detect hallucinations in large language models?",
+   "search_query": "hallucination detection methods large language models",
+   "paper_ids": [
+    "arxiv:2504.17004",
+    "arxiv:2512.22416",
+    "s2:411b725522e2747e890ba5acfbf43d22f759c00a",
+    "arxiv:2310.00259",
+    "s2:e33fceb7cfb825ae3c530de0bf093769169039fc"
+   ]
+  },
+  {
+   "sq_id": "S2",
+   "question": "What are the reported performance results and effectiveness of different hallucination detection techniques?",
+   "search_query": "evaluation results hallucination detection llm",
+   "paper_ids": [
+    "s2:c87c2e6f5e984b06ef6845d3f2a1288db12ee9e0",
+    "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9",
+    "s2:5122a8d8650ad9543ef4a6a6a303c93b1b221ff1",
+    "s2:e823b495d8025c7e421b859fa9aa7b6175b62809",
+    "s2:9ceb16d949e5517b2790e85ab9372b1855daba79"
+   ]
+  },
+  {
+   "sq_id": "S3",
+   "question": "What standard datasets and benchmarks are utilized to evaluate hallucination detection in language models?",
+   "search_query": "benchmarks datasets hallucination detection llm",
+   "paper_ids": [
+    "arxiv:2402.16211",
+    "arxiv:2503.07833",
+    "s2:e69e8125707470ec312088a4fe9eb5979fda759c",
+    "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+    "arxiv:2610.17125"
+   ]
+  },
+  {
+   "sq_id": "S4",
+   "question": "What are the current limitations and challenges associated with detecting hallucinations in generated outputs?",
+   "search_query": "limitations challenges hallucination detection llm",
+   "paper_ids": [
+    "arxiv:2503.04615",
+    "arxiv:2402.16211",
+    "arxiv:2509.14254",
+    "s2:4eaa30f0b32cfb2fc711e9b618dd106a2d410e09",
+    "s2:900cdfbcfffd171c4bb0eafc4727de853211c0a8"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "sub_question": "S1",
+   "original": {
+    "text": "To achieve efficient and accurate hallucination detection independently of LLM-based judgments, the Hughes Hallucination Evaluation Model (HHEM) can be utilized as a lightweight classification framework. When combined with non-fabrication checking, HHEM achieves an accuracy of 82.2% and a True Positive Rate of 78.9%, reducing evaluation time from 8 hours to 10 minutes, while segment-based retrieval can be further integrated to address localized hallucinations in summarization tasks.",
+    "paper_id": "arxiv:2512.22416"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "To achieve efficient and accurate hallucination detection independently of LLM-based judgments, the Hughes Hallucination Evaluation Model (HHEM) can be utilized as a lightweight classification framework. When combined with non-fabrication checking, HHEM achieves an accuracy of 82.2% and a True Positive Rate of 78.9%, reducing evaluation time from 8 hours to 10 minutes, while segment-based retrieval can be further integrated to address localized hallucinations in summarization tasks.",
+     "paper_id": "arxiv:2512.22416",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8791,
+     "p_supported": 0.8791,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.8725
+    }
+   ],
+   "final": {
+    "text": "To achieve efficient and accurate hallucination detection independently of LLM-based judgments, the Hughes Hallucination Evaluation Model (HHEM) can be utilized as a lightweight classification framework. When combined with non-fabrication checking, HHEM achieves an accuracy of 82.2% and a True Positive Rate of 78.9%, reducing evaluation time from 8 hours to 10 minutes, while segment-based retrieval can be further integrated to address localized hallucinations in summarization tasks.",
+    "paper_id": "arxiv:2512.22416",
+    "label": "SUPPORTED",
+    "confidence": 0.8791
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "sub_question": "S1",
+   "original": {
+    "text": "The Attention-Guided Self-Reflection (AGSER) approach provides a zero-shot hallucination detection method that categorizes input queries into attentive and non-attentive queries based on attention contributions. By processing these separately through the large language model and computing the difference between their consistency scores as a hallucination estimator, AGSER significantly outperforms existing methods while requiring only three passes through the model.",
+    "paper_id": "s2:e33fceb7cfb825ae3c530de0bf093769169039fc"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "The Attention-Guided Self-Reflection (AGSER) approach provides a zero-shot hallucination detection method that categorizes input queries into attentive and non-attentive queries based on attention contributions. By processing these separately through the large language model and computing the difference between their consistency scores as a hallucination estimator, AGSER significantly outperforms existing methods while requiring only three passes through the model.",
+     "paper_id": "s2:e33fceb7cfb825ae3c530de0bf093769169039fc",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9457,
+     "p_supported": 0.9457,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.9138
+    }
+   ],
+   "final": {
+    "text": "The Attention-Guided Self-Reflection (AGSER) approach provides a zero-shot hallucination detection method that categorizes input queries into attentive and non-attentive queries based on attention contributions. By processing these separately through the large language model and computing the difference between their consistency scores as a hallucination estimator, AGSER significantly outperforms existing methods while requiring only three passes through the model.",
+    "paper_id": "s2:e33fceb7cfb825ae3c530de0bf093769169039fc",
+    "label": "SUPPORTED",
+    "confidence": 0.9457
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "sub_question": "S2",
+   "original": {
+    "text": "The lightweight classification-based Hughes Hallucination Evaluation Model (HHEM) significantly improves computational efficiency—reducing evaluation time from 8 hours to 10 minutes—while achieving a high accuracy of 82.2% and a True Positive Rate of 78.9% when combined with non-fabrication checking, though it faces limitations with localized hallucinations in summarization tasks unless augmented by segment-based retrieval.",
+    "paper_id": "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "The lightweight classification-based Hughes Hallucination Evaluation Model (HHEM) significantly improves computational efficiency—reducing evaluation time from 8 hours to 10 minutes—while achieving a high accuracy of 82.2% and a True Positive Rate of 78.9% when combined with non-fabrication checking, though it faces limitations with localized hallucinations in summarization tasks unless augmented by segment-based retrieval.",
+     "paper_id": "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9258,
+     "p_supported": 0.9258,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.888
+    }
+   ],
+   "final": {
+    "text": "The lightweight classification-based Hughes Hallucination Evaluation Model (HHEM) significantly improves computational efficiency—reducing evaluation time from 8 hours to 10 minutes—while achieving a high accuracy of 82.2% and a True Positive Rate of 78.9% when combined with non-fabrication checking, though it faces limitations with localized hallucinations in summarization tasks unless augmented by segment-based retrieval.",
+    "paper_id": "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9",
+    "label": "SUPPORTED",
+    "confidence": 0.9258
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "sub_question": "S2",
+   "original": {
+    "text": "An empirical evaluation of seven unsupervised hallucination detection methods—spanning semantic consistency, confidence, and entropy approaches—reveals that parameter-efficient fine-tuning (PEFT) consistently strengthens hallucination detection capabilities, substantially improving AUROC across multiple open-weight LLM backbones and QA benchmarks by reshaping how uncertainty is encoded.",
+    "paper_id": "s2:e823b495d8025c7e421b859fa9aa7b6175b62809"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "An empirical evaluation of seven unsupervised hallucination detection methods—spanning semantic consistency, confidence, and entropy approaches—reveals that parameter-efficient fine-tuning (PEFT) consistently strengthens hallucination detection capabilities, substantially improving AUROC across multiple open-weight LLM backbones and QA benchmarks by reshaping how uncertainty is encoded.",
+     "paper_id": "s2:e823b495d8025c7e421b859fa9aa7b6175b62809",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9445,
+     "p_supported": 0.9445,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.9119
+    }
+   ],
+   "final": {
+    "text": "An empirical evaluation of seven unsupervised hallucination detection methods—spanning semantic consistency, confidence, and entropy approaches—reveals that parameter-efficient fine-tuning (PEFT) consistently strengthens hallucination detection capabilities, substantially improving AUROC across multiple open-weight LLM backbones and QA benchmarks by reshaping how uncertainty is encoded.",
+    "paper_id": "s2:e823b495d8025c7e421b859fa9aa7b6175b62809",
+    "label": "SUPPORTED",
+    "confidence": 0.9445
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "sub_question": "S3",
+   "original": {
+    "text": "To evaluate fine-grained hallucination detection in multilingual contexts across English, Arabic, and Turkish, researchers utilize the HalluVerse25 benchmark dataset, which structures evaluations around entity-level, relation-level, and sentence-level hallucinations created via LLM hallucination injection and human annotation.",
+    "paper_id": "arxiv:2503.07833"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "To evaluate fine-grained hallucination detection in multilingual contexts across English, Arabic, and Turkish, researchers utilize the HalluVerse25 benchmark dataset, which structures evaluations around entity-level, relation-level, and sentence-level hallucinations created via LLM hallucination injection and human annotation.",
+     "paper_id": "arxiv:2503.07833",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8947,
+     "p_supported": 0.8947,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.9163
+    }
+   ],
+   "final": {
+    "text": "To evaluate fine-grained hallucination detection in multilingual contexts across English, Arabic, and Turkish, researchers utilize the HalluVerse25 benchmark dataset, which structures evaluations around entity-level, relation-level, and sentence-level hallucinations created via LLM hallucination injection and human annotation.",
+    "paper_id": "arxiv:2503.07833",
+    "label": "SUPPORTED",
+    "confidence": 0.8947
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "sub_question": "S3",
+   "original": {
+    "text": "For assessing contextual hallucination detection in summarization tasks, established benchmarks such as QAGS-C and SummEval are employed, where model-assisted re-evaluation and human adjudication improve triple agreement and model accuracy by addressing ambiguities in single-pass annotations.",
+    "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "For assessing contextual hallucination detection in summarization tasks, established benchmarks such as QAGS-C and SummEval are employed, where model-assisted re-evaluation and human adjudication improve triple agreement and model accuracy by addressing ambiguities in single-pass annotations.",
+     "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.7286,
+     "p_supported": 0.1276,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.522
+    },
+    {
+     "action": "re-retrieve",
+     "text": "For assessing contextual hallucination detection in summarization tasks, established benchmarks such as QAGS-C and SummEval are employed, where model-assisted re-evaluation and human adjudication improve triple agreement and model accuracy by addressing ambiguities in single-pass annotations.",
+     "paper_id": "arxiv:2412.20622",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.6664,
+     "p_supported": 0.2567,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.316
+    },
+    {
+     "action": "revise",
+     "text": "The study analyzes the QAGS-C and SummEval datasets to evaluate contextual hallucination detection in summarization tasks.",
+     "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9347,
+     "p_supported": 0.9347,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.921
+    }
+   ],
+   "final": {
+    "text": "The study analyzes the QAGS-C and SummEval datasets to evaluate contextual hallucination detection in summarization tasks.",
+    "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+    "label": "SUPPORTED",
+    "confidence": 0.9347
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "sub_question": "S4",
+   "original": {
+    "text": "Reference-free hallucination detection methods struggle with lower accuracy due to an inability to capture query-response alignment patterns, and they are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+    "paper_id": "arxiv:2503.04615"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Reference-free hallucination detection methods struggle with lower accuracy due to an inability to capture query-response alignment patterns, and they are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+     "paper_id": "arxiv:2503.04615",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.4292,
+     "p_supported": 0.4292,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.7885
+    },
+    {
+     "action": "re-retrieve",
+     "text": "Reference-free hallucination detection methods struggle with lower accuracy due to an inability to capture query-response alignment patterns, and they are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+     "paper_id": "arxiv:2104.08704",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.7787,
+     "p_supported": 0.1018,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.0463
+    },
+    {
+     "action": "revise",
+     "text": "Reference-free hallucination detection methods often suffer from lower accuracy due to an inability to capture query-response alignment patterns, and are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+     "paper_id": "arxiv:2503.04615",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8515,
+     "p_supported": 0.8515,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.8652
+    }
+   ],
+   "final": {
+    "text": "Reference-free hallucination detection methods often suffer from lower accuracy due to an inability to capture query-response alignment patterns, and are further constrained by a lack of large-scale benchmark datasets spanning diverse domains.",
+    "paper_id": "arxiv:2503.04615",
+    "label": "SUPPORTED",
+    "confidence": 0.8515
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "sub_question": "S4",
+   "original": {
+    "text": "Probing-based classifiers utilizing the internal representations of large language models face significant generalization challenges across different benchmarks and model architectures, although techniques like cross-benchmark training and parameter freezing can help mitigate performance degradation.",
+    "paper_id": "arxiv:2509.14254"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Probing-based classifiers utilizing the internal representations of large language models face significant generalization challenges across different benchmarks and model architectures, although techniques like cross-benchmark training and parameter freezing can help mitigate performance degradation.",
+     "paper_id": "arxiv:2509.14254",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.938,
+     "p_supported": 0.938,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.9033
+    }
+   ],
+   "final": {
+    "text": "Probing-based classifiers utilizing the internal representations of large language models face significant generalization challenges across different benchmarks and model architectures, although techniques like cross-benchmark training and parameter freezing can help mitigate performance degradation.",
+    "paper_id": "arxiv:2509.14254",
+    "label": "SUPPORTED",
+    "confidence": 0.938
+   },
+   "status": "verified"
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "paper_id": "arxiv:2512.22416",
+   "citation": "Chenggong Zhang, Haopeng Wang, Hexi Meng (2025). Hallucination Detection and Evaluation of Large Language Model. arXiv. https://arxiv.org/abs/2512.22416"
+  },
+  {
+   "n": 2,
+   "paper_id": "s2:e33fceb7cfb825ae3c530de0bf093769169039fc",
+   "citation": "Q. Liu, Xinlong Chen, Yue Ding et al. (2025). Attention-guided Self-reflection for Zero-shot Hallucination Detection in Large Language Models. Conference on Empirical Methods in Natural Language Processing. https://doi.org/10.48550/arXiv.2501.09997"
+  },
+  {
+   "n": 3,
+   "paper_id": "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9",
+   "citation": "Chenggong Zhang, Haopeng Wang (2025). Hallucination Detection and Evaluation of Large Language Model. arXiv.org. https://doi.org/10.48550/arXiv.2512.22416"
+  },
+  {
+   "n": 4,
+   "paper_id": "s2:e823b495d8025c7e421b859fa9aa7b6175b62809",
+   "citation": "Xuehai Hu, Yi-Fan Zhang, Song-Tao Wei et al. (2026). Small Updates, Big Doubts: Does Parameter-Efficient Fine-tuning Enhance Hallucination Detection ?. arXiv.org. https://doi.org/10.48550/arXiv.2602.11166"
+  },
+  {
+   "n": 5,
+   "paper_id": "arxiv:2503.07833",
+   "citation": "Samir Abdaljalil, Hasan Kurban, Erchin Serpedin (2025). HalluVerse25: Fine-grained Multilingual Benchmark Dataset for LLM Hallucinations. arXiv. https://arxiv.org/abs/2503.07833"
+  },
+  {
+   "n": 6,
+   "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+   "citation": "Ismail Furkan Atasoy, Begum Mutlu, E. Sezer et al. (2026). Do Benchmarks Underestimate LLM Performance? Evaluating Hallucination Detection With LLM-First Human-Adjudicated Assessment. arXiv.org. https://doi.org/10.48550/arXiv.2605.08462"
+  },
+  {
+   "n": 7,
+   "paper_id": "arxiv:2503.04615",
+   "citation": "Ashok Urlana, Gopichand Kanumolu, Charaka Vinayak Kumar et al. (2025). HalluCounter: Reference-free LLM Hallucination Detection in the Wild!. arXiv. https://arxiv.org/abs/2503.04615"
+  },
+  {
+   "n": 8,
+   "paper_id": "arxiv:2509.14254",
+   "citation": "Martin Preiß (2025). Hallucination Detection with the Internal Layers of LLMs. arXiv. https://arxiv.org/abs/2509.14254"
+  }
+ ],
+ "evidence_gaps": [],
+ "review": "Various algorithmic approaches and architectures have been developed to detect hallucinations in large language models independently of LLM-based judgments [1]. A lightweight classification framework, the Hughes Hallucination Evaluation Model (HHEM), can be utilized alongside non-fabrication checking [1, 3]. Additionally, the Attention-Guided Self-Reflection (AGSER) zero-shot approach categorizes input queries into attentive and non-attentive types based on attention contributions, computing the difference between their consistency scores [2]. Furthermore, unsupervised methods spanning semantic consistency, confidence, and entropy can be enhanced through parameter-efficient fine-tuning (PEFT) [4].\n\nRegarding performance, combining HHEM with non-fabrication checking achieves an accuracy of 82.2% and a True Positive Rate of 78.9%, while reducing evaluation time drastically from 8 hours to 10 minutes [1, 3]. PEFT consistently strengthens hallucination detection capabilities by improving AUROC across multiple open-weight LLM backbones and QA benchmarks [4]. AGSER significantly outperforms existing methods while requiring only three passes through the model [2]. To evaluate these techniques, standard datasets and benchmarks are utilized. The HalluVerse25 benchmark structures multilingual evaluations across English, Arabic, and Turkish for entity-, relation-, and sentence-level hallucinations [5], whereas QAGS-C and SummEval are used to evaluate contextual hallucination detection in summarization tasks [6].\n\nCurrent limitations and challenges include reference-free methods suffering from lower accuracy because they cannot capture query-response alignment patterns, alongside constraints from a lack of large-scale benchmark datasets across diverse domains [7]. Moreover, probing-based classifiers using internal model representations face significant generalization challenges across different benchmarks and model architectures, though cross-benchmark training and parameter freezing help mitigate performance degradation [8], and HHEM faces specific limitations with localized hallucinations in summarization tasks unless augmented by segment-based retrieval [1, 3].",
+ "stats": {
+  "claims": 8,
+  "verified": 8,
+  "unverified": 0,
+  "unchecked": 0,
+  "verified_first_try": 6,
+  "claims_retried": 2,
+  "retry_successes": 2,
+  "total_retries": 4,
+  "sub_questions_covered": 4,
+  "sub_questions": 4,
+  "invalid_citations_in_review": [],
+  "llm_requests": 2,
+  "llm_cache_hits": 1,
+  "search_requests": {
+   "s2": 3,
+   "arxiv": 2
+  },
+  "seconds": 46.2
+ },
+ "papers": {
+  "arxiv:2504.17004": {
+   "paper_id": "arxiv:2504.17004",
+   "title": "(Im)possibility of Automated Hallucination Detection in Large Language Models",
+   "abstract": "Is automated hallucination detection possible? In this work, we introduce a theoretical framework to analyze the feasibility of automatically detecting hallucinations produced by large language models (LLMs). Inspired by the classical Gold-Angluin framework for language identification and its recent adaptation to language generation by Kleinberg and Mullainathan, we investigate whether an algorithm, trained on examples drawn from an unknown target language $K$ (selected from a countable collection) and given access to an LLM, can reliably determine whether the LLM's outputs are correct or constitute hallucinations. First, we establish an equivalence between hallucination detection and the classical task of language identification. We prove that any hallucination detection method can be converted into a language identification method, and conversely, algorithms solving language identification can be adapted for hallucination detection. Given the inherent difficulty of language identification, this implies that hallucination detection is fundamentally impossible for most language collections if the detector is trained using only correct examples from the target language. Second, we show that the use of expert-labeled feedback, i.e., training the detector with both positive examples (correct statements) and negative examples (explicitly labeled incorrect statements), dramatically changes this conclusion. Under this enriched training regime, automated hallucination detection becomes possible for all countable language collections. These results highlight the essential role of expert-labeled examples in training hallucination detectors and provide theoretical support for feedback-based methods, such as reinforcement learning with human feedback (RLHF), which have proven critical for reliable LLM deployment.",
+   "year": 2025,
+   "authors": [
+    "Amin Karbasi",
+    "Omar Montasser",
+    "John Sous",
+    "Grigoris Velegkas"
+   ],
+   "url": "https://arxiv.org/abs/2504.17004",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2512.22416": {
+   "paper_id": "arxiv:2512.22416",
+   "title": "Hallucination Detection and Evaluation of Large Language Model",
+   "abstract": "Hallucinations in Large Language Models (LLMs) pose a significant challenge, generating misleading or unverifiable content that undermines trust and reliability. Existing evaluation methods, such as KnowHalu, employ multi-stage verification but suffer from high computational costs. To address this, we integrate the Hughes Hallucination Evaluation Model (HHEM), a lightweight classification-based framework that operates independently of LLM-based judgments, significantly improving efficiency while maintaining high detection accuracy. We conduct a comparative analysis of hallucination detection methods across various LLMs, evaluating True Positive Rate (TPR), True Negative Rate (TNR), and Accuracy on question-answering (QA) and summarization tasks. Our results show that HHEM reduces evaluation time from 8 hours to 10 minutes, while HHEM with non-fabrication checking achieves the highest accuracy \\(82.2\\%\\) and TPR \\(78.9\\%\\). However, HHEM struggles with localized hallucinations in summarization tasks. To address this, we introduce segment-based retrieval, improving detection by verifying smaller text components. Additionally, our cumulative distribution function (CDF) analysis indicates that larger models (7B-9B parameters) generally exhibit fewer hallucinations, while intermediate-sized models show higher instability. These findings highlight the need for structured evaluation frameworks that balance computational efficiency with robust factual validation, enhancing the reliability of LLM-generated content.",
+   "year": 2025,
+   "authors": [
+    "Chenggong Zhang",
+    "Haopeng Wang",
+    "Hexi Meng"
+   ],
+   "url": "https://arxiv.org/abs/2512.22416",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:411b725522e2747e890ba5acfbf43d22f759c00a": {
+   "paper_id": "s2:411b725522e2747e890ba5acfbf43d22f759c00a",
+   "title": "Unsupervised Real-Time Hallucination Detection based on the Internal States of Large Language Models",
+   "abstract": "Hallucinations in large language models (LLMs) refer to the phenomenon of LLMs producing responses that are coherent yet factually inaccurate. This issue undermines the effectiveness of LLMs in practical applications, necessitating research into detecting and mitigating hallucinations of LLMs. Previous studies have mainly concentrated on post-processing techniques for hallucination detection, which tend to be computationally intensive and limited in effectiveness due to their separation from the LLM's inference process. To overcome these limitations, we introduce MIND, an unsupervised training framework that leverages the internal states of LLMs for real-time hallucination detection without requiring manual annotations. Additionally, we present HELM, a new benchmark for evaluating hallucination detection across multiple LLMs, featuring diverse LLM outputs and the internal states of LLMs during their inference process. Our experiments demonstrate that MIND outperforms existing state-of-the-art methods in hallucination detection.",
+   "year": 2024,
+   "authors": [
+    "Wei-Hang Su",
+    "Changyue Wang",
+    "Qing-Yao Ai",
+    "Yi-Ran Hu",
+    "Zhijing Wu",
+    "Yu-Jia Zhou",
+    "Yi-Qun Liu"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2403.06448",
+   "venue": "Annual Meeting of the Association for Computational Linguistics",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2310.00259": {
+   "paper_id": "arxiv:2310.00259",
+   "title": "AutoHall: Automated Factuality Hallucination Dataset Generation for Large Language Models",
+   "abstract": "Large language models (LLMs) have gained broad applications across various domains but still struggle with hallucinations. Currently, hallucinations occur frequently in the generation of factual content and pose a great challenge to trustworthy LLMs. However, hallucination detection is hindered by the laborious and expensive manual annotation of hallucinatory content. Meanwhile, as different LLMs exhibit distinct types and rates of hallucination, the collection of hallucination datasets is inherently model-specific, which also increases the cost. To address this issue, this paper proposes a method called $\\textbf{AutoHall}$ for $\\underline{Auto}$matically constructing model-specific $\\underline{Hall}$ucination datasets based on existing fact-checking datasets. The empirical results reveal variations in hallucination proportions and types among different models. Moreover, we introduce a zero-resource and black-box hallucination detection method based on self-contradiction to recognize the hallucination in our constructed dataset, achieving superior detection performance compared to baselines. Further analysis on our dataset provides insight into factors that may contribute to LLM hallucinations. Our codes and datasets are publicly available at https://github.com/zouyingcao/AutoHall.",
+   "year": 2023,
+   "authors": [
+    "Zouying Cao",
+    "Yifei Yang",
+    "XiaoJing Li",
+    "Hai Zhao"
+   ],
+   "url": "https://arxiv.org/abs/2310.00259",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:e33fceb7cfb825ae3c530de0bf093769169039fc": {
+   "paper_id": "s2:e33fceb7cfb825ae3c530de0bf093769169039fc",
+   "title": "Attention-guided Self-reflection for Zero-shot Hallucination Detection in Large Language Models",
+   "abstract": "Hallucination has emerged as a significant barrier to the effective application of Large Language Models (LLMs). In this work, we introduce a novel Attention-Guided SElf-Reflection (AGSER) approach for zero-shot hallucination detection in LLMs. The AGSER method utilizes attention contributions to categorize the input query into attentive and non-attentive queries. Each query is then processed separately through the LLMs, allowing us to compute consistency scores between the generated responses and the original answer. The difference between the two consistency scores serves as a hallucination estimator. In addition to its efficacy in detecting hallucinations, AGSER notably reduces computational overhead, requiring only three passes through the LLM and utilizing two sets of tokens. We have conducted extensive experiments with four widely-used LLMs across three different hallucination benchmarks, demonstrating that our approach significantly outperforms existing methods in zero-shot hallucination detection.",
+   "year": 2025,
+   "authors": [
+    "Q. Liu",
+    "Xinlong Chen",
+    "Yue Ding",
+    "Bo-Wen Song",
+    "Wei-Qiang Wang",
+    "Shu Wu",
+    "Liang Wang"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2501.09997",
+   "venue": "Conference on Empirical Methods in Natural Language Processing",
+   "source": "semantic_scholar"
+  },
+  "s2:c87c2e6f5e984b06ef6845d3f2a1288db12ee9e0": {
+   "paper_id": "s2:c87c2e6f5e984b06ef6845d3f2a1288db12ee9e0",
+   "title": "Evaluating Evaluation Metrics - The Mirage of Hallucination Detection",
+   "abstract": "Hallucinations pose a significant obstacle to the reliability and widespread adoption of language models, yet their accurate measurement remains a persistent challenge. While many task- and domain-specific metrics have been proposed to assess faithfulness and factuality concerns, the robustness and generalization of these metrics are still untested. In this paper, we conduct a large-scale empirical evaluation of 6 diverse sets of hallucination detection metrics across 4 datasets, 37 language models from 5 families, and 5 decoding methods. Our extensive investigation reveals concerning gaps in current hallucination evaluation: metrics often fail to align with human judgments, take an overtly myopic view of the problem, and show inconsistent gains with parameter scaling. Encouragingly, LLM-based evaluation, particularly with GPT-4, yields the best overall results, and mode-seeking decoding methods seem to reduce hallucinations, especially in knowledge-grounded settings. These findings underscore the need for more robust metrics to understand and quantify hallucinations, and better strategies to mitigate them.",
+   "year": 2025,
+   "authors": [
+    "Atharva Kulkarni",
+    "Yuan Zhang",
+    "Joel Ruben Antony Moniz",
+    "Xiou Ge",
+    "Bo-Hsiang Tseng",
+    "Dhivya Piraviperumal",
+    "S. Swayamdipta",
+    "Hong Yu"
+   ],
+   "url": "https://doi.org/10.18653/v1/2025.findings-emnlp.1035",
+   "venue": "Conference on Empirical Methods in Natural Language Processing",
+   "source": "semantic_scholar"
+  },
+  "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9": {
+   "paper_id": "s2:68da1f19392c7e26b78f0038198b53a6ada66ba9",
+   "title": "Hallucination Detection and Evaluation of Large Language Model",
+   "abstract": "Hallucinations in Large Language Models (LLMs) pose a significant challenge, generating misleading or unverifiable content that undermines trust and reliability. Existing evaluation methods, such as KnowHalu, employ multi-stage verification but suffer from high computational costs. To address this, we integrate the Hughes Hallucination Evaluation Model (HHEM), a lightweight classification-based framework that operates independently of LLM-based judgments, significantly improving efficiency while maintaining high detection accuracy. We conduct a comparative analysis of hallucination detection methods across various LLMs, evaluating True Positive Rate (TPR), True Negative Rate (TNR), and Accuracy on question-answering (QA) and summarization tasks. Our results show that HHEM reduces evaluation time from 8 hours to 10 minutes, while HHEM with non-fabrication checking achieves the highest accuracy \\(82.2\\%\\) and TPR \\(78.9\\%\\). However, HHEM struggles with localized hallucinations in summarization tasks. To address this, we introduce segment-based retrieval, improving detection by verifying smaller text components. Additionally, our cumulative distribution function (CDF) analysis indicates that larger models (7B-9B parameters) generally exhibit fewer hallucinations, while intermediate-sized models show higher instability. These findings highlight the need for structured evaluation frameworks that balance computational efficiency with robust factual validation, enhancing the reliability of LLM-generated content.",
+   "year": 2025,
+   "authors": [
+    "Chenggong Zhang",
+    "Haopeng Wang"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2512.22416",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:5122a8d8650ad9543ef4a6a6a303c93b1b221ff1": {
+   "paper_id": "s2:5122a8d8650ad9543ef4a6a6a303c93b1b221ff1",
+   "title": "Hallucination Detection in Large Language Models",
+   "abstract": "The concern over hallucination, a situation where a model generates fluent but factually inaccurate or fabricated information-has grown with the steady development of Large Language Models like GPT and Gemini. Such results have the potential to erode safety, dependability, and trust in AI driven fields such as journalism, healthcare, and education. This problem is addressed through the Hallucination Detector project, which offers an online interactive web tool based on Streamlit for analyzing and identifying hallucinated content in model-generated text. This model applies various methods for model uncertainty and reliability metrics calculation, including ensemble scoring Model(1), LLM-as-a-Judge evaluation Model (2), and Black-Box scoring Model(3), powered by the uqlm library (Uncertainty Quantification for Language Models). All these methods combined evaluate models for agreement, confidence, and factual consistency to calculate the probability of hallucinations. It allows users to interactively detect and visualize language model hallucination tendencies in a straightforward, user-friendly manner. This research contributes to a safer and more understandable usage of generative AI systems by advancing transparency, interpretability, and accountability of AI-generated content through integrating several uncertainty-based evaluation paradigms.",
+   "year": 2026,
+   "authors": [
+    "S. Kumari",
+    "P. Bagane",
+    "Uttam Waghmode",
+    "Sailatha Shetty",
+    "Aryan Unawane",
+    "A. Vidhate"
+   ],
+   "url": "https://doi.org/10.1109/ICCUBEA69821.2026.11702324",
+   "venue": "International Conference on Computing Communication Control and automation",
+   "source": "semantic_scholar"
+  },
+  "s2:e823b495d8025c7e421b859fa9aa7b6175b62809": {
+   "paper_id": "s2:e823b495d8025c7e421b859fa9aa7b6175b62809",
+   "title": "Small Updates, Big Doubts: Does Parameter-Efficient Fine-tuning Enhance Hallucination Detection ?",
+   "abstract": "Parameter-efficient fine-tuning (PEFT) methods are widely used to adapt large language models (LLMs) to downstream tasks and are often assumed to improve factual correctness. However, how the parameter-efficient fine-tuning methods affect hallucination behavior remains insufficiently understood, especially on QA datasets. In this work, we systematically investigate the impact of PEFT on hallucination detection through a comprehensive empirical study across three open-weight LLM backbones and three fact-seeking QA benchmarks. For each model, we evaluate performance using seven unsupervised hallucination detection methods spanning three complementary approaches: semantic consistency based detectors, confidence based detectors, and entropy based detectors. This multifaceted evaluation enables us to characterize how PEFT reshapes uncertainty across different detection paradigms. In conclusion, our experimental results show that PEFT consistently strengthens hallucination detection ability, substantially improving AUROC across a wide range of hallucination detectors. Besides, further analyses using linear probes and representation diagnostics indicate that PEFT methods primarily reshapes how uncertainty is encoded and surfaced, comparing with injecting new factual knowledge into the models.",
+   "year": 2026,
+   "authors": [
+    "Xuehai Hu",
+    "Yi-Fan Zhang",
+    "Song-Tao Wei",
+    "Chen Zhao",
+    "Qian-Nan Li",
+    "Bing-Zhe Li",
+    "Feng Chen"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2602.11166",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:9ceb16d949e5517b2790e85ab9372b1855daba79": {
+   "paper_id": "s2:9ceb16d949e5517b2790e85ab9372b1855daba79",
+   "title": "HalluciNot: Hallucination Detection Through Context and Common Knowledge Verification",
+   "abstract": "This paper introduces a comprehensive system for detecting hallucinations in large language model (LLM) outputs in enterprise settings. We present a novel taxonomy of LLM responses specific to hallucination in enterprise applications, categorizing them into context-based, common knowledge, enterprise-specific, and innocuous statements. Our hallucination detection model HDM-2 validates LLM responses with respect to both context and generally known facts (common knowledge). It provides both hallucination scores and word-level annotations, enabling precise identification of problematic content. To evaluate it on context-based and common-knowledge hallucinations, we introduce a new dataset HDMBench. Experimental results demonstrate that HDM-2 out-performs existing approaches across RagTruth, TruthfulQA, and HDMBench datasets. This work addresses the specific challenges of enterprise deployment, including computational efficiency, domain specialization, and fine-grained error identification. Our evaluation dataset, model weights, and inference code are publicly available.",
+   "year": 2025,
+   "authors": [
+    "Bibek Paudel",
+    "Alexander Lyzhov",
+    "Preetam Joshi",
+    "Puneet Anand"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2504.07069",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2402.16211": {
+   "paper_id": "arxiv:2402.16211",
+   "title": "HypoTermQA: Hypothetical Terms Dataset for Benchmarking Hallucination Tendency of LLMs",
+   "abstract": "Hallucinations pose a significant challenge to the reliability and alignment of Large Language Models (LLMs), limiting their widespread acceptance beyond chatbot applications. Despite ongoing efforts, hallucinations remain a prevalent challenge in LLMs. The detection of hallucinations itself is also a formidable task, frequently requiring manual labeling or constrained evaluations. This paper introduces an automated scalable framework that combines benchmarking LLMs' hallucination tendencies with efficient hallucination detection. We leverage LLMs to generate challenging tasks related to hypothetical phenomena, subsequently employing them as agents for efficient hallucination detection. The framework is domain-agnostic, allowing the use of any language model for benchmark creation or evaluation in any domain. We introduce the publicly available HypoTermQA Benchmarking Dataset, on which state-of-the-art models' performance ranged between 3% and 11%, and evaluator agents demonstrated a 6% error rate in hallucination prediction. The proposed framework provides opportunities to test and improve LLMs. Additionally, it has the potential to generate benchmarking datasets tailored to specific domains, such as law, health, and finance.",
+   "year": 2024,
+   "authors": [
+    "Cem Uluoglakci",
+    "Tugba Taskaya Temizel"
+   ],
+   "url": "https://arxiv.org/abs/2402.16211",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2503.07833": {
+   "paper_id": "arxiv:2503.07833",
+   "title": "HalluVerse25: Fine-grained Multilingual Benchmark Dataset for LLM Hallucinations",
+   "abstract": "Large Language Models (LLMs) are increasingly used in various contexts, yet remain prone to generating non-factual content, commonly referred to as \"hallucinations\". The literature categorizes hallucinations into several types, including entity-level, relation-level, and sentence-level hallucinations. However, existing hallucination datasets often fail to capture fine-grained hallucinations in multilingual settings. In this work, we introduce HalluVerse25, a multilingual LLM hallucination dataset that categorizes fine-grained hallucinations in English, Arabic, and Turkish. Our dataset construction pipeline uses an LLM to inject hallucinations into factual biographical sentences, followed by a rigorous human annotation process to ensure data quality. We evaluate several LLMs on HalluVerse25, providing valuable insights into how proprietary models perform in detecting LLM-generated hallucinations across different contexts.",
+   "year": 2025,
+   "authors": [
+    "Samir Abdaljalil",
+    "Hasan Kurban",
+    "Erchin Serpedin"
+   ],
+   "url": "https://arxiv.org/abs/2503.07833",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:e69e8125707470ec312088a4fe9eb5979fda759c": {
+   "paper_id": "s2:e69e8125707470ec312088a4fe9eb5979fda759c",
+   "title": "Decision Models as Judges for Hallucination Detection",
+   "abstract": "Large language models are widely used as judges of model outputs (LLM-as-a-Judge), but they are costly and can hallucinate or be overconfident. Decision models are a potential alternative. They return a predefined verdict with a probability for each label instead of free-form text and are much cheaper and faster. We test this promise on hallucination detection. We build binary benchmarks for five hallucination types (9,852 items from six datasets) and compare five decision models with the generative judge gpt-6-sol. Performance depends strongly on the type: the best decision model matches gpt-6-sol in balanced accuracy on context inconsistency and comes within 3 percentage points on factual errors, but trails it by 4-8 points on logical and instruction inconsistency. Decision-model probabilities are overconfident, though less so than the GPT-6 models, and separate correct from incorrect decisions only moderately. We also find that a confidence cascade of decision models improves on the best single model by 1.9-3.3 points on three types and matches or exceeds gpt-6-sol at 1-3% of its cost. Overall, decision models are a practical low-cost judge for some hallucination types but need to be validated before use.",
+   "year": 2026,
+   "authors": [
+    "Hao-Zheng Liu",
+    "Zhao-Qian Xue",
+    "Zhong-Yin Wang",
+    "Jun-Ting Mu",
+    "Zi-Hui Ma",
+    "Shu-Ya Feng",
+    "Ling-Yao Li"
+   ],
+   "url": "https://www.semanticscholar.org/paper/e69e8125707470ec312088a4fe9eb5979fda759c",
+   "venue": null,
+   "source": "semantic_scholar"
+  },
+  "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0": {
+   "paper_id": "s2:325bbd2753be3efea25e6c7a6481b3f21a2859c0",
+   "title": "Do Benchmarks Underestimate LLM Performance? Evaluating Hallucination Detection With LLM-First Human-Adjudicated Assessment",
+   "abstract": "Hallucination remains a persistent challenge in Large Language Models (LLMs), particularly in context-grounded settings such as RAG and agentic AI systems. This study focuses on contextual hallucination detection in summarization tasks. We analyze the QAGS-C and SummEval datasets by comparing original benchmark annotations with reason and span-based predictions from Gemini 2.5 Flash and GPT-5 Mini. To address systematic divergences between human labels and LLM judgments, we re-evaluated all conflicted samples through a human adjudication process involving 2 cross-cultural adjudicators. Following this re-evaluation, triple agreement (between human, GPT, and Gemini) increased by 6.38% for QAGS-C and 7.62% for SummEval. Similarly, model accuracy improved, with GPT increasing by 4.25% on QAGS-C and 2.34% on SummEval, while Gemini showed gains of 8.51% and 3.80%, respectively. Notably, adjudicators frequently sided with the models'judgments over original human annotations when LLMs provided explicit reasoning. Overall human adjudicator agreement ranged between 83% and 87%. These findings suggest that for ambiguity-prone tasks, single-pass annotations may be insufficient, and model-assisted re-evaluation yields more reliable benchmarks.",
+   "year": 2026,
+   "authors": [
+    "Ismail Furkan Atasoy",
+    "Begum Mutlu",
+    "E. Sezer",
+    "Abdelrahman Wahdan"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2605.08462",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2610.17125": {
+   "paper_id": "arxiv:2610.17125",
+   "title": "ToolHACE: A Dataset for Detecting Hallucinations in Tool-Based LLM Responses",
+   "abstract": "Tool-augmented language models ground their responses in external tool outputs, improving reliability beyond parametric knowledge alone. However, even when the correct tool is called and returns accurate information, models may still contradict such outputs, omit critical details, or generate unsupported claims. Existing hallucination benchmarks for tool-augmented dialogue primarily focus on the tool-calling stage, evaluating whether the correct tool and arguments are selected, while overlooking errors that arise during post-tool response generation. To address this gap, we introduce ToolHACE, a span-level benchmark for hallucination detection in tool-augmented LLM responses, covering five fine-grained hallucination categories. Through extensive experiments with modern hallucination detectors, we show that post-tool-call hallucinations are widespread and remain challenging to detect. Our results further demonstrate that effective detection requires training on specialized tool-augmented corpora, while transfer from tool-agnostic hallucination datasets performs poorly in this setting. These findings highlight the need for dedicated benchmarks and models for reliable hallucination detection in tool-augmented language systems.",
+   "year": 2026,
+   "authors": [
+    "Nikolay Ivanov",
+    "Sergey Pletenev",
+    "Elisei Rykov",
+    "Anatolii Frolov",
+    "Bogdan Monogov",
+    "Alexander Potekhin",
+    "Maria Marina",
+    "Daniil Moskovskiy",
+    "Viktor Moskvoretskii",
+    "Alexander Panchenko",
+    "Ilseyar Alimova"
+   ],
+   "url": "https://arxiv.org/abs/2610.17125",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2503.04615": {
+   "paper_id": "arxiv:2503.04615",
+   "title": "HalluCounter: Reference-free LLM Hallucination Detection in the Wild!",
+   "abstract": "Response consistency-based, reference-free hallucination detection (RFHD) methods do not depend on internal model states, such as generation probabilities or gradients, which Grey-box models typically rely on but are inaccessible in closed-source LLMs. However, their inability to capture query-response alignment patterns often results in lower detection accuracy. Additionally, the lack of large-scale benchmark datasets spanning diverse domains remains a challenge, as most existing datasets are limited in size and scope. To this end, we propose HalluCounter, a novel reference-free hallucination detection method that utilizes both response-response and query-response consistency and alignment patterns. This enables the training of a classifier that detects hallucinations and provides a confidence score and an optimal response for user queries. Furthermore, we introduce HalluCounterEval, a benchmark dataset comprising both synthetically generated and human-curated samples across multiple domains. Our method outperforms state-of-the-art approaches by a significant margin, achieving over 90\\% average confidence in hallucination detection across datasets.",
+   "year": 2025,
+   "authors": [
+    "Ashok Urlana",
+    "Gopichand Kanumolu",
+    "Charaka Vinayak Kumar",
+    "Bala Mallikarjunarao Garlapati",
+    "Rahul Mishra"
+   ],
+   "url": "https://arxiv.org/abs/2503.04615",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2509.14254": {
+   "paper_id": "arxiv:2509.14254",
+   "title": "Hallucination Detection with the Internal Layers of LLMs",
+   "abstract": "Large Language Models (LLMs) have succeeded in a variety of natural language processing tasks [Zha+25]. However, they have notable limitations. LLMs tend to generate hallucinations, a seemingly plausible yet factually unsupported output [Hua+24], which have serious real-world consequences [Kay23; Rum+24]. Recent work has shown that probing-based classifiers that utilize LLMs' internal representations can detect hallucinations [AM23; Bei+24; Bur+24; DYT24; Ji+24; SMZ24; Su+24]. This approach, since it does not involve model training, can enhance reliability without significantly increasing computational costs. Building upon this approach, this thesis proposed novel methods for hallucination detection using LLM internal representations and evaluated them across three benchmarks: TruthfulQA, HaluEval, and ReFact. Specifically, a new architecture that dynamically weights and combines internal LLM layers was developed to improve hallucination detection performance. Throughout extensive experiments, two key findings were obtained: First, the proposed approach was shown to achieve superior performance compared to traditional probing methods, though generalization across benchmarks and LLMs remains challenging. Second, these generalization limitations were demonstrated to be mitigated through cross-benchmark training and parameter freezing. While not consistently improving, both techniques yielded better performance on individual benchmarks and reduced performance degradation when transferred to other benchmarks. These findings open new avenues for improving LLM reliability through internal representation analysis.",
+   "year": 2025,
+   "authors": [
+    "Martin Preiß"
+   ],
+   "url": "https://arxiv.org/abs/2509.14254",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:4eaa30f0b32cfb2fc711e9b618dd106a2d410e09": {
+   "paper_id": "s2:4eaa30f0b32cfb2fc711e9b618dd106a2d410e09",
+   "title": "HuDEx: Integrating Hallucination Detection and Explainability for Enhancing the Reliability of LLM responses",
+   "abstract": "Recent advances in large language models (LLMs) have shown promising improvements, often surpassing existing methods across a wide range of downstream tasks in natural language processing. However, these models still face challenges, which may hinder their practical applicability. For example, the phenomenon of hallucination is known to compromise the reliability of LLMs, especially in fields that demand high factual precision. Current benchmarks primarily focus on hallucination detection and factuality evaluation but do not extend beyond identification. This paper proposes an explanation enhanced hallucination-detection model, coined as HuDEx, aimed at enhancing the reliability of LLM-generated responses by both detecting hallucinations and providing detailed explanations. The proposed model provides a novel approach to integrate detection with explanations, and enable both users and the LLM itself to understand and reduce errors. Our measurement results demonstrate that the proposed model surpasses larger LLMs, such as Llama3 70B and GPT-4, in hallucination detection accuracy, while maintaining reliable explanations. Furthermore, the proposed model performs well in both zero-shot and other test environments, showcasing its adaptability across diverse benchmark datasets. The proposed approach further enhances the hallucination detection research by introducing a novel approach to integrating interpretability with hallucination detection, which further enhances the performance and reliability of evaluating hallucinations in language models.",
+   "year": 2025,
+   "authors": [
+    "Sujeong Lee",
+    "Hayoung Lee",
+    "Seongsoo Heo",
+    "Wonik Choi"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2502.08109",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:900cdfbcfffd171c4bb0eafc4727de853211c0a8": {
+   "paper_id": "s2:900cdfbcfffd171c4bb0eafc4727de853211c0a8",
+   "title": "SLM Meets LLM: Balancing Latency, Interpretability and Consistency in Hallucination Detection",
+   "abstract": "Large language models (LLMs) are highly capable but face latency challenges in real-time applications, such as conducting online hallucination detection. To overcome this issue, we propose a novel framework that leverages a small language model (SLM) classifier for initial detection, followed by a LLM as constrained reasoner to generate detailed explanations for detected hallucinated content. This study optimizes the real-time interpretable hallucination detection by introducing effective prompting techniques that align LLM-generated explanations with SLM decisions. Empirical experiment results demonstrate its effectiveness, thereby enhancing the overall user experience.",
+   "year": 2024,
+   "authors": [
+    "Meng-Ya Hu",
+    "Rui Xu",
+    "Deren Lei",
+    "Yaxi Li",
+    "Ming-Yu Wang",
+    "Emily Ching",
+    "Eslam Kamal",
+    "Alex Deng"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2408.12748",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2310.18344": {
+   "paper_id": "arxiv:2310.18344",
+   "title": "Chainpoll: A high efficacy method for LLM hallucination detection",
+   "abstract": "Large language models (LLMs) have experienced notable advancements in generating coherent and contextually relevant responses. However, hallucinations - incorrect or unfounded claims - are still prevalent, prompting the creation of automated metrics to detect these in LLM outputs. Our contributions include: introducing ChainPoll, an innovative hallucination detection method that excels compared to its counterparts, and unveiling RealHall, a refined collection of benchmark datasets to assess hallucination detection metrics from recent studies. While creating RealHall, we assessed tasks and datasets from previous hallucination detection studies and observed that many are not suitable for the potent LLMs currently in use. Overcoming this, we opted for four datasets challenging for modern LLMs and pertinent to real-world scenarios. Using RealHall, we conducted a comprehensive comparison of ChainPoll with numerous hallucination metrics from recent studies. Our findings indicate that ChainPoll outperforms in all RealHall benchmarks, achieving an overall AUROC of 0.781. This surpasses the next best theoretical method by 11% and exceeds industry standards by over 23%. Additionally, ChainPoll is cost-effective and offers greater transparency than other metrics. We introduce two novel metrics to assess LLM hallucinations: Adherence and Correctness. Adherence is relevant to Retrieval Augmented Generation workflows, evaluating an LLM's analytical capabilities within given documents and contexts. In contrast, Correctness identifies logical and reasoning errors.",
+   "year": 2023,
+   "authors": [
+    "Robert Friel",
+    "Atindriyo Sanyal"
+   ],
+   "url": "https://arxiv.org/abs/2310.18344",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2411.19187": {
+   "paper_id": "arxiv:2411.19187",
+   "title": "Beyond Logit Lens: Contextual Embeddings for Robust Hallucination Detection & Grounding in VLMs",
+   "abstract": "The rapid development of Large Multimodal Models (LMMs) has significantly advanced multimodal understanding by harnessing the language abilities of Large Language Models (LLMs) and integrating modality-specific encoders. However, LMMs are plagued by hallucinations that limit their reliability and adoption. While traditional methods to detect and mitigate these hallucinations often involve costly training or rely heavily on external models, recent approaches utilizing internal model features present a promising alternative. In this paper, we critically assess the limitations of the state-of-the-art training-free technique, the logit lens, in handling generalized visual hallucinations. We introduce ContextualLens, a refined method that leverages contextual token embeddings from middle layers of LMMs. This approach significantly improves hallucination detection and grounding across diverse categories, including actions and OCR, while also excelling in tasks requiring contextual understanding, such as spatial relations and attribute comparison. Our novel grounding technique yields highly precise bounding boxes, facilitating a transition from Zero-Shot Object Segmentation to Grounded Visual Question Answering. Our contributions pave the way for more reliable and interpretable multimodal models.",
+   "year": 2024,
+   "authors": [
+    "Anirudh Phukan",
+    "Divyansh",
+    "Harshit Kumar Morj",
+    "Vaishnavi",
+    "Apoorv Saxena",
+    "Koustava Goswami"
+   ],
+   "url": "https://arxiv.org/abs/2411.19187",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2412.20622": {
+   "paper_id": "arxiv:2412.20622",
+   "title": "Towards a Systematic Evaluation of Hallucinations in Large-Vision Language Models",
+   "abstract": "Large Vision-Language Models (LVLMs) have demonstrated remarkable performance in complex multimodal tasks. However, these models still suffer from hallucinations, particularly when required to implicitly recognize or infer diverse visual entities from images for complex vision-language tasks. To address this challenge, we propose HALLUCINOGEN, a novel visual question answering (VQA) benchmark that employs contextual reasoning prompts as hallucination attacks to evaluate the extent of hallucination in state-of-the-art LVLMs. Our benchmark provides a comprehensive study of the implicit reasoning capabilities of these models by first categorizing visual entities based on the ease of recognition in an image as either salient (prominent, visibly recognizable objects such as a car) or latent entities (such as identifying a disease from a chest X-ray), which are not readily visible and require domain knowledge or contextual reasoning for accurate inference. Next, we design hallucination attacks for both types of entities to assess hallucinations in LVLMs while performing various vision-language tasks, such as locating or reasoning about specific entities within an image, where models must perform implicit reasoning by verifying the existence of the queried entity within the image before generating responses. Finally, our extensive evaluations of eleven LVLMs, including powerful open-source models (like LLaMA-3.2 and DeepSeek-V2), commercial models like Gemini, and two hallucination mitigation strategies across multiple datasets, demonstrate that current LVLMs remain susceptible to hallucination attacks.",
+   "year": 2024,
+   "authors": [
+    "Ashish Seth",
+    "Dinesh Manocha",
+    "Chirag Agarwal"
+   ],
+   "url": "https://arxiv.org/abs/2412.20622",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2408.05767": {
+   "paper_id": "arxiv:2408.05767",
+   "title": "Reference-free Hallucination Detection for Large Vision-Language Models",
+   "abstract": "Large vision-language models (LVLMs) have made significant progress in recent years. While LVLMs exhibit excellent ability in language understanding, question answering, and conversations of visual inputs, they are prone to producing hallucinations. While several methods are proposed to evaluate the hallucinations in LVLMs, most are reference-based and depend on external tools, which complicates their practical application. To assess the viability of alternative methods, it is critical to understand whether the reference-free approaches, which do not rely on any external tools, can efficiently detect hallucinations. Therefore, we initiate an exploratory study to demonstrate the effectiveness of different reference-free solutions in detecting hallucinations in LVLMs. In particular, we conduct an extensive study on three kinds of techniques: uncertainty-based, consistency-based, and supervised uncertainty quantification methods on four representative LVLMs across two different tasks. The empirical results show that the reference-free approaches are capable of effectively detecting non-factual responses in LVLMs, with the supervised uncertainty quantification method outperforming the others, achieving the best performance across different settings.",
+   "year": 2024,
+   "authors": [
+    "Qing Li",
+    "Jiahui Geng",
+    "Chenyang Lyu",
+    "Derui Zhu",
+    "Maxim Panov",
+    "Fakhri Karray"
+   ],
+   "url": "https://arxiv.org/abs/2408.05767",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2505.12265": {
+   "paper_id": "arxiv:2505.12265",
+   "title": "Learning Auxiliary Tasks Improves Reference-Free Hallucination Detection in Open-Domain Long-Form Generation",
+   "abstract": "Hallucination, the generation of factually incorrect information, remains a significant challenge for large language models (LLMs), especially in open-domain long-form generation. Existing approaches for detecting hallucination in long-form tasks either focus on limited domains or rely heavily on external fact-checking tools, which may not always be available. In this work, we systematically investigate reference-free hallucination detection in open-domain long-form responses. Our findings reveal that internal states (e.g., model's output probability and entropy) alone are insufficient for reliably (i.e., better than random guessing) distinguishing between factual and hallucinated content. To enhance detection, we explore various existing approaches, including prompting-based methods, probing, and fine-tuning, with fine-tuning proving the most effective. To further improve the accuracy, we introduce a new paradigm, named RATE-FT, that augments fine-tuning with an auxiliary task for the model to jointly learn with the main task of hallucination detection. With extensive experiments and analysis using a variety of model families & datasets, we demonstrate the effectiveness and generalizability of our method, e.g., +3% over general fine-tuning methods on LongFact.",
+   "year": 2025,
+   "authors": [
+    "Chengwei Qin",
+    "Wenxuan Zhou",
+    "Karthik Abinav Sankararaman",
+    "Nanshu Wang",
+    "Tengyu Xu",
+    "Alexander Radovic",
+    "Eryk Helenowski",
+    "Arya Talebzadeh",
+    "Aditya Tayade",
+    "Sinong Wang",
+    "Shafiq Joty",
+    "Han Fang",
+    "Hao Ma"
+   ],
+   "url": "https://arxiv.org/abs/2505.12265",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2104.08704": {
+   "paper_id": "arxiv:2104.08704",
+   "title": "A Token-level Reference-free Hallucination Detection Benchmark for Free-form Text Generation",
+   "abstract": "Large pretrained generative models like GPT-3 often suffer from hallucinating non-existent or incorrect content, which undermines their potential merits in real applications. Existing work usually attempts to detect these hallucinations based on a corresponding oracle reference at a sentence or document level. However ground-truth references may not be readily available for many free-form text generation applications, and sentence- or document-level detection may fail to provide the fine-grained signals that would prevent fallacious content in real time. As a first step to addressing these issues, we propose a novel token-level, reference-free hallucination detection task and an associated annotated dataset named HaDes (HAllucination DEtection dataSet). To create this dataset, we first perturb a large number of text segments extracted from English language Wikipedia, and then verify these with crowd-sourced annotations. To mitigate label imbalance during annotation, we utilize an iterative model-in-loop strategy. We conduct comprehensive data analyses and create multiple baseline models.",
+   "year": 2021,
+   "authors": [
+    "Tianyu Liu",
+    "Yizhe Zhang",
+    "Chris Brockett",
+    "Yi Mao",
+    "Zhifang Sui",
+    "Weizhu Chen",
+    "Bill Dolan"
+   ],
+   "url": "https://arxiv.org/abs/2104.08704",
+   "venue": "arXiv",
+   "source": "arxiv"
+  }
+ },
+ "question_id": "Q02",
+ "area": "NLP",
+ "replayed_from": "eval/stress/runs_v2/Q02.json"
+}

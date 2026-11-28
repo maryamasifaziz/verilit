@@ -1,0 +1,764 @@
+{
+ "question": "What are the trade-offs of parameter-efficient fine-tuning methods such as LoRA compared with full fine-tuning?",
+ "mode": "verilit",
+ "config": {
+  "verify": true,
+  "retriever": "semantic",
+  "papers_per_question": 5,
+  "max_sub_questions": 4,
+  "max_claims": 2,
+  "max_retries": 2,
+  "threshold": 0.7,
+  "evidence": "abstract",
+  "detail_check": false,
+  "generator_style": "loose",
+  "verifier_path": "/home/user/verilit/models/verifier"
+ },
+ "llm": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "sub_questions": [
+  {
+   "sq_id": "S1",
+   "question": "What are the computational and memory cost trade-offs between parameter-efficient fine-tuning and full fine-tuning?",
+   "search_query": "parameter efficient fine tuning memory cost trade offs",
+   "paper_ids": [
+    "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde",
+    "s2:d4e602343e9dcc64abae9b3e99503699d31419d8",
+    "arxiv:2501.18824",
+    "arxiv:2309.05173",
+    "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842"
+   ]
+  },
+  {
+   "sq_id": "S2",
+   "question": "How do the downstream task performance and accuracy of methods like LoRA compare to full fine-tuning?",
+   "search_query": "lora vs full fine tuning task performance accuracy",
+   "paper_ids": [
+    "s2:b0eeedc957938f0385777ff1f47ff338bc32d3ac",
+    "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca",
+    "s2:a587befe1e66a05ac6a3e3fbd7093298e138a873",
+    "s2:944017b4b092a64139df5cdd5f09c4adc36ad256",
+    "s2:b9d018f7fe2136923e07bb2ce56784433de71b56"
+   ]
+  },
+  {
+   "sq_id": "S3",
+   "question": "What are the limitations and architectural constraints of using parameter-efficient fine-tuning instead of updating all model parameters?",
+   "search_query": "limitations of parameter efficient fine tuning methods",
+   "paper_ids": [
+    "arxiv:2404.13506",
+    "arxiv:2404.04316",
+    "arxiv:2504.13822",
+    "s2:f161d62536253f16592be30227f5a338e15c42d1",
+    "arxiv:2308.12043"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "sub_question": "S1",
+   "original": {
+    "text": "Low-Rank Adaptation (LoRA) and Quantized Low-Rank Adaptation (QLoRA) utilize approximately 35.0% less peak GPU memory than full fine-tuning when adapting pre-trained encoders for text classification tasks, though they require longer training times to achieve comparable macro-F1 performance levels on full datasets.",
+    "paper_id": "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Low-Rank Adaptation (LoRA) and Quantized Low-Rank Adaptation (QLoRA) utilize approximately 35.0% less peak GPU memory than full fine-tuning when adapting pre-trained encoders for text classification tasks, though they require longer training times to achieve comparable macro-F1 performance levels on full datasets.",
+     "paper_id": "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.5262,
+     "p_supported": 0.5262,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.8495
+    },
+    {
+     "action": "re-retrieve",
+     "text": "Low-Rank Adaptation (LoRA) and Quantized Low-Rank Adaptation (QLoRA) utilize approximately 35.0% less peak GPU memory than full fine-tuning when adapting pre-trained encoders for text classification tasks, though they require longer training times to achieve comparable macro-F1 performance levels on full datasets.",
+     "paper_id": "arxiv:2406.13046",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.8804,
+     "p_supported": 0.0738,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.0993
+    },
+    {
+     "action": "revise",
+     "text": "LoRA and QLoRA use approximately 35.0% less peak GPU memory than full fine tuning but require longer training times.",
+     "paper_id": "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.6613,
+     "p_supported": 0.6613,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.89
+    }
+   ],
+   "final": {
+    "text": "LoRA and QLoRA use approximately 35.0% less peak GPU memory than full fine tuning but require longer training times.",
+    "paper_id": "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde",
+    "label": "INSUFFICIENT",
+    "confidence": 0.6613
+   },
+   "status": "unverified"
+  },
+  {
+   "id": "C2",
+   "sub_question": "S1",
+   "original": {
+    "text": "For text-to-SQL tasks on a T5-small model, LoRA with rank r=16 trains fewer than 1% of the model parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, whereas QLoRA using INT8 and NF4 further reduces memory consumption to 0.60 GB at the cost of a slightly larger accuracy gap.",
+    "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "For text-to-SQL tasks on a T5-small model, LoRA with rank r=16 trains fewer than 1% of the model parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, whereas QLoRA using INT8 and NF4 further reduces memory consumption to 0.60 GB at the cost of a slightly larger accuracy gap.",
+     "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.7726,
+     "p_supported": 0.1452,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.4014
+    },
+    {
+     "action": "re-retrieve",
+     "text": "For text-to-SQL tasks on a T5-small model, LoRA with rank r=16 trains fewer than 1% of the model parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, whereas QLoRA using INT8 and NF4 further reduces memory consumption to 0.60 GB at the cost of a slightly larger accuracy gap.",
+     "paper_id": "arxiv:2308.15363",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.4728,
+     "p_supported": 0.4728,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.4633
+    },
+    {
+     "action": "revise",
+     "text": "For text-to-SQL on a 60M-parameter model, LoRA with r=16 trains fewer than 1% of parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, and QLoRA using INT8 and NF4 reduces memory cost to 0.60 GB with comparable accuracy.",
+     "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8227,
+     "p_supported": 0.8227,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.902
+    }
+   ],
+   "final": {
+    "text": "For text-to-SQL on a 60M-parameter model, LoRA with r=16 trains fewer than 1% of parameters and consumes 31% less peak GPU memory while recovering within 11.6 percentage points of full fine-tuning accuracy, and QLoRA using INT8 and NF4 reduces memory cost to 0.60 GB with comparable accuracy.",
+    "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+    "label": "SUPPORTED",
+    "confidence": 0.8227
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "sub_question": "S2",
+   "original": {
+    "text": "Evaluations across Hungarian language understanding benchmarks demonstrate that parameter-efficient LoRA consistently matches or surpasses full-parameter fine-tuning on most tasks, with configurations like LlumiX-Llama-3.1 achieving state-of-the-art results on five out of six benchmarks while drastically reducing computational demands.",
+    "paper_id": "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Evaluations across Hungarian language understanding benchmarks demonstrate that parameter-efficient LoRA consistently matches or surpasses full-parameter fine-tuning on most tasks, with configurations like LlumiX-Llama-3.1 achieving state-of-the-art results on five out of six benchmarks while drastically reducing computational demands.",
+     "paper_id": "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9403,
+     "p_supported": 0.9403,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.9163
+    }
+   ],
+   "final": {
+    "text": "Evaluations across Hungarian language understanding benchmarks demonstrate that parameter-efficient LoRA consistently matches or surpasses full-parameter fine-tuning on most tasks, with configurations like LlumiX-Llama-3.1 achieving state-of-the-art results on five out of six benchmarks while drastically reducing computational demands.",
+    "paper_id": "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca",
+    "label": "SUPPORTED",
+    "confidence": 0.9403
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "sub_question": "S2",
+   "original": {
+    "text": "Theoretical and empirical analyses indicate that LoRA can achieve excess risk and downstream task performance comparable to or better than full fine-tuning, particularly when the difference between pre-training and downstream tasks is low-rank, though LoRA introduces unique high-ranking 'intruder dimensions' in its weight matrices that differ structurally from full fine-tuning.",
+    "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Theoretical and empirical analyses indicate that LoRA can achieve excess risk and downstream task performance comparable to or better than full fine-tuning, particularly when the difference between pre-training and downstream tasks is low-rank, though LoRA introduces unique high-ranking 'intruder dimensions' in its weight matrices that differ structurally from full fine-tuning.",
+     "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.4365,
+     "p_supported": 0.4365,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.8824
+    },
+    {
+     "action": "re-retrieve",
+     "text": "Theoretical and empirical analyses indicate that LoRA can achieve excess risk and downstream task performance comparable to or better than full fine-tuning, particularly when the difference between pre-training and downstream tasks is low-rank, though LoRA introduces unique high-ranking 'intruder dimensions' in its weight matrices that differ structurally from full fine-tuning.",
+     "paper_id": "arxiv:1508.01549",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.7547,
+     "p_supported": 0.2092,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.2364
+    },
+    {
+     "action": "revise",
+     "text": null,
+     "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56",
+     "label": null,
+     "raw_label": null,
+     "confidence": null,
+     "p_supported": null,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": null
+    }
+   ],
+   "final": {
+    "text": "Theoretical and empirical analyses indicate that LoRA can achieve excess risk and downstream task performance comparable to or better than full fine-tuning, particularly when the difference between pre-training and downstream tasks is low-rank, though LoRA introduces unique high-ranking 'intruder dimensions' in its weight matrices that differ structurally from full fine-tuning.",
+    "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56",
+    "label": "INSUFFICIENT",
+    "confidence": 0.4365
+   },
+   "status": "unverified"
+  },
+  {
+   "id": "C5",
+   "sub_question": "S3",
+   "original": {
+    "text": "While parameter-efficient fine-tuning (PEFT) methods successfully reduce the high computational and memory demands of full model updates, specific architectures like Orthogonal Fine-Tuning (OFT) suffer from low parameter efficiency at O(d^2) complexity and exhibit limited expressive power and downstream adaptation capability.",
+    "paper_id": "arxiv:2404.04316"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "While parameter-efficient fine-tuning (PEFT) methods successfully reduce the high computational and memory demands of full model updates, specific architectures like Orthogonal Fine-Tuning (OFT) suffer from low parameter efficiency at O(d^2) complexity and exhibit limited expressive power and downstream adaptation capability.",
+     "paper_id": "arxiv:2404.04316",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8808,
+     "p_supported": 0.8808,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.8757
+    }
+   ],
+   "final": {
+    "text": "While parameter-efficient fine-tuning (PEFT) methods successfully reduce the high computational and memory demands of full model updates, specific architectures like Orthogonal Fine-Tuning (OFT) suffer from low parameter efficiency at O(d^2) complexity and exhibit limited expressive power and downstream adaptation capability.",
+    "paper_id": "arxiv:2404.04316",
+    "label": "SUPPORTED",
+    "confidence": 0.8808
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "sub_question": "S3",
+   "original": {
+    "text": "Parameter-efficient fine-tuning techniques match the performance of full fine-tuning for single tasks, but they inherit architectural constraints such as vulnerability to catastrophic forgetting when applied to continual learning scenarios where models must adapt to multiple tasks sequentially.",
+    "paper_id": "arxiv:2504.13822"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Parameter-efficient fine-tuning techniques match the performance of full fine-tuning for single tasks, but they inherit architectural constraints such as vulnerability to catastrophic forgetting when applied to continual learning scenarios where models must adapt to multiple tasks sequentially.",
+     "paper_id": "arxiv:2504.13822",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.7623,
+     "p_supported": 0.7623,
+     "nli_accepted": true,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": true,
+     "alt_p_supported": 0.712
+    }
+   ],
+   "final": {
+    "text": "Parameter-efficient fine-tuning techniques match the performance of full fine-tuning for single tasks, but they inherit architectural constraints such as vulnerability to catastrophic forgetting when applied to continual learning scenarios where models must adapt to multiple tasks sequentially.",
+    "paper_id": "arxiv:2504.13822",
+    "label": "SUPPORTED",
+    "confidence": 0.7623
+   },
+   "status": "verified"
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+   "citation": "Mahendra Singh Rathor, Anagheem Azzam (2026). How Small Can You Go? A Controlled Study of LoRA Rank, Target Modules, and Quantization Trade-offs for Text-to-SQL on a 60M-Parameter Model. arXiv.org. https://doi.org/10.48550/arXiv.2607.25583"
+  },
+  {
+   "n": 2,
+   "paper_id": "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca",
+   "citation": "Kristóf Varga, Péter Hatvani, Z. Yang (2025). Full-parameter fine-tuning vs. LoRA fine-tuning on PULI models. Proceedings of the International Conference on Formal Methods and Foundations of Artificial Intelligence. https://doi.org/10.17048/fmfai.2025.226"
+  },
+  {
+   "n": 3,
+   "paper_id": "arxiv:2404.04316",
+   "citation": "Xinyu Ma, Xu Chu, Zhibang Yang et al. (2024). Parameter Efficient Quasi-Orthogonal Fine-Tuning via Givens Rotation. arXiv. https://arxiv.org/abs/2404.04316"
+  },
+  {
+   "n": 4,
+   "paper_id": "arxiv:2504.13822",
+   "citation": "Eric Nuertey Coleman, Luigi Quarantiello, Ziyue Liu et al. (2025). Parameter-Efficient Continual Fine-Tuning: A Survey. arXiv. https://arxiv.org/abs/2504.13822"
+  }
+ ],
+ "evidence_gaps": [],
+ "review": "Parameter-efficient fine-tuning (PEFT) methods, such as Low-Rank Adaptation (LoRA), present distinct trade-offs in computational cost, memory consumption, and downstream task performance when compared to full fine-tuning. Regarding computational and memory costs, LoRA (configured with r=16 on a 60M-parameter text-to-SQL model) trains fewer than 1% of the model's parameters and achieves a 31% reduction in peak GPU memory usage, while QLoRA utilizes INT8 and NF4 to further lower memory costs to 0.60 GB [1]. These methods successfully mitigate the high demands of full model updates [3].\n\nIn terms of downstream task performance, PEFT approaches frequently demonstrate strong competitiveness. Across Hungarian language understanding benchmarks, parameter-efficient LoRA consistently matches or outperforms full-parameter fine-tuning on most tasks, with configurations such as LlumiX-Llama-3.1 attaining state-of-the-art performance on five out of six benchmarks alongside reduced computational requirements [2]. For single tasks, PEFT techniques can fully match the accuracy of full fine-tuning, recovering within 11.6 percentage points in specific text-to-SQL evaluations with comparable or competitive accuracy achieved by QLoRA [1, 4].\n\nHowever, adopting parameter-efficient alternatives introduces specific limitations and architectural constraints. Certain methods, such as Orthogonal Fine-Tuning (OFT), suffer from low parameter efficiency at O(d^2) complexity as well as limited expressive power and restricted downstream adaptation capability [3]. Furthermore, while PEFT performs comparably to full fine-tuning on single tasks, it inherits architectural constraints that make it vulnerable to catastrophic forgetting during continual learning scenarios where sequential adaptation to multiple tasks is required [4].",
+ "stats": {
+  "claims": 6,
+  "verified": 4,
+  "unverified": 2,
+  "unchecked": 0,
+  "verified_first_try": 3,
+  "claims_retried": 3,
+  "retry_successes": 1,
+  "total_retries": 6,
+  "sub_questions_covered": 3,
+  "sub_questions": 3,
+  "invalid_citations_in_review": [],
+  "llm_requests": 3,
+  "llm_cache_hits": 1,
+  "search_requests": {
+   "s2": 5,
+   "arxiv": 3
+  },
+  "seconds": 70.9
+ },
+ "papers": {
+  "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde": {
+   "paper_id": "s2:48f120a6a910f4b2c4d5209a8a41d3ad311f3fde",
+   "title": "Performance and Computational Cost of Full and Parameter-Efficient Fine Tuning for Arabic Sentiment Classification Across Training Set Sizes",
+   "abstract": "Pre-trained language models are typically adapted to downstream tasks via full fine tuning. However, this entails substantial computational and memory overhead. Parameter-efficient alternatives such as Low-Rank Adaptation (LoRA), Quantized Low-Rank Adaptation (QLoRA), and frozen backbone mitigate these costs, but empirical evidence on how their performance–cost trade-offs change under low labeled data in Arabic remains limited. This paper compares four adaptation strategies: full fine tuning, frozen backbone, LoRA, and QLoRA for Arabic binary sentiment classification on the Hotel Arabic Reviews Dataset, using CAMeLBERT-Mix as the pre-trained encoder. The methods are evaluated under a unified experimental setting at three labeled-data levels: the full training set, 100 samples per class, and 25 samples per class. The evaluation metrics are reported as means and standard deviations across five random seeds. At the full-data level, full fine tuning, LoRA, and QLoRA achieve macro-F1 scores between 0.9569 and 0.9579 and are comparable within seed variability, while the frozen backbone exhibits performance that is approximately ten points lower. LoRA and QLoRA use approximately 35.0% less peak GPU memory than full fine tuning but require longer training times. Under reduced-data conditions, full fine tuning outperforms all other adaptation strategies with the differences being statically significant.",
+   "year": 2026,
+   "authors": [
+    "Teif Aldaajani",
+    "Morooj Alqurashi",
+    "Sarah Aljuaid",
+    "M. Althobaiti"
+   ],
+   "url": "https://doi.org/10.3390/computation14080191",
+   "venue": "Computation",
+   "source": "semantic_scholar"
+  },
+  "s2:d4e602343e9dcc64abae9b3e99503699d31419d8": {
+   "paper_id": "s2:d4e602343e9dcc64abae9b3e99503699d31419d8",
+   "title": "Curriculum Debiasing: Toward Robust Parameter-Efficient Fine-Tuning Against Dataset Biases",
+   "abstract": "Parameter-efficient fine-tuning (PEFT) addresses the memory footprint issue of full fine-tuning by modifying only a subset of model parameters. However, on datasets exhibiting spurious correlations, we observed that PEFT slows down the model’s convergence on unbiased examples, while the convergence on biased examples remains fast. This leads to the model’s overfitting on biased examples, causing significant performance degradation in out-of-distribution (OOD) scenarios. Traditional debiasing methods mitigate this issue by emphasizing unbiased examples during training but often come at the cost of in-distribution (ID) performance drops. To address this trade-off issue, we propose a C URRICULUM D EBIASING framework that presents examples in a biased-to-unbiased order. Our framework initially limits the model’s exposure to unbiased examples, which are more difficult to learn, allowing it to first establish a foundation on easy-to-converge biased examples. As training progresses, we gradually increase the proportion of unbiased examples in the training set, guiding the model away from reliance on spurious correlations. Compared to the original PEFT methods, our method accelerates convergence on unbiased examples by approximately twofold and improves ID and OOD performance by 1.2% and 8.0%, respectively. 1",
+   "year": 2025,
+   "authors": [
+    "Mingyu Lee",
+    "Yeachan Kim",
+    "Wing-Lam Mok",
+    "Sangkeun Lee"
+   ],
+   "url": "https://doi.org/10.18653/v1/2025.acl-long.469",
+   "venue": "Annual Meeting of the Association for Computational Linguistics",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2501.18824": {
+   "paper_id": "arxiv:2501.18824",
+   "title": "Memory-Efficient Fine-Tuning of Transformers via Token Selection",
+   "abstract": "Fine-tuning provides an effective means to specialize pre-trained models for various downstream tasks. However, fine-tuning often incurs high memory overhead, especially for large transformer-based models, such as LLMs. While existing methods may reduce certain parts of the memory required for fine-tuning, they still require caching all intermediate activations computed in the forward pass to update weights during the backward pass. In this work, we develop TokenTune, a method to reduce memory usage, specifically the memory to store intermediate activations, in the fine-tuning of transformer-based models. During the backward pass, TokenTune approximates the gradient computation by backpropagating through just a subset of input tokens. Thus, with TokenTune, only a subset of intermediate activations are cached during the forward pass. Also, TokenTune can be easily combined with existing methods like LoRA, further reducing the memory cost. We evaluate our approach on pre-trained transformer models with up to billions of parameters, considering the performance on multiple downstream tasks such as text classification and question answering in a few-shot learning setup. Overall, TokenTune achieves performance on par with full fine-tuning or representative memory-efficient fine-tuning methods, while greatly reducing the memory footprint, especially when combined with other methods with complementary memory reduction mechanisms. We hope that our approach will facilitate the fine-tuning of large transformers, in specializing them for specific domains or co-training them with other neural components from a larger system. Our code is available at https://github.com/facebookresearch/tokentune.",
+   "year": 2025,
+   "authors": [
+    "Antoine Simoulin",
+    "Namyong Park",
+    "Xiaoyi Liu",
+    "Grey Yang"
+   ],
+   "url": "https://arxiv.org/abs/2501.18824",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2309.05173": {
+   "paper_id": "arxiv:2309.05173",
+   "title": "DePT: Decomposed Prompt Tuning for Parameter-Efficient Fine-tuning",
+   "abstract": "Prompt tuning (PT), where a small amount of trainable soft (continuous) prompt vectors is affixed to the input of language models (LM), has shown promising results across various tasks and models for parameter-efficient fine-tuning (PEFT). PT stands out from other PEFT approaches because it maintains competitive performance with fewer trainable parameters and does not drastically scale up its parameters as the model size expands. However, PT introduces additional soft prompt tokens, leading to longer input sequences, which significantly impacts training and inference time and memory usage due to the Transformer's quadratic complexity. Particularly concerning for Large Language Models (LLMs) that face heavy daily querying. To address this issue, we propose Decomposed Prompt Tuning (DePT), which decomposes the soft prompt into a shorter soft prompt and a pair of low-rank matrices that are then optimised with two different learning rates. This allows DePT to achieve better performance while saving substantial memory and time costs compared to vanilla PT and its variants, without changing trainable parameter sizes. Through extensive experiments on 23 natural language processing (NLP) and vision-language (VL) tasks, we demonstrate that DePT outperforms state-of-the-art PEFT approaches, including the full fine-tuning baseline, in some scenarios. Additionally, we empirically show that DEPT grows more efficient as the model size increases. Our further study reveals that DePT integrates seamlessly with parameter-efficient transfer learning in the few-shot learning setting and highlights its adaptability to various model architectures and sizes.",
+   "year": 2023,
+   "authors": [
+    "Zhengxiang Shi",
+    "Aldo Lipani"
+   ],
+   "url": "https://arxiv.org/abs/2309.05173",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842": {
+   "paper_id": "s2:205c5e48ce4b4d93459c4a37abf3e9eaa785c842",
+   "title": "How Small Can You Go? A Controlled Study of LoRA Rank, Target Modules, and Quantization Trade-offs for Text-to-SQL on a 60M-Parameter Model",
+   "abstract": "Parameter-efficient fine-tuning (PEFT) and low-bit quantization are now standard tools for adapting language models under tight compute budgets, yet their interaction is most often studied on billion-parameter models where the design space is expensive to explore. We ask a complementary question: on a specific, fully reproducible 60M-parameter encoder-decoder model (T5-small) and a single-table text-to-SQL benchmark (WikiSQL), how much task accuracy does each efficiency knob actually cost? We run a controlled, single-variable study over (i) LoRA rank r in {2, 4, 8, 16, 32}, (ii) the set of adapted modules, and (iii) numerical precision. We report task accuracy alongside system-level metrics including trainable parameters, peak training memory, inference latency, and throughput, and frame adaptation as a constrained trade-off rather than an accuracy-only objective. Our results show that LoRA with r=16 recovers within 11.6 percentage points of full fine-tuning accuracy (59.6% vs. 71.2% exact-match) while training fewer than 1% of parameters and consuming 31% less peak GPU memory. Within this setting, rank beyond r=16 yields no measurable accuracy gain. QLoRA with INT8 and NF4 quantization achieves comparable accuracy (52.8% and 53.2%) at dramatically lower memory cost (0.60 GB each), demonstrating a compelling trade-off for memory-constrained deployments. All code, configurations, and logs are released for full reproducibility.",
+   "year": 2026,
+   "authors": [
+    "Mahendra Singh Rathor",
+    "Anagheem Azzam"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2607.25583",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:b0eeedc957938f0385777ff1f47ff338bc32d3ac": {
+   "paper_id": "s2:b0eeedc957938f0385777ff1f47ff338bc32d3ac",
+   "title": "LoRA vs. Full Fine-Tuning: A Theoretical Perspective",
+   "abstract": "Fine-tuning adapts a pre-trained model to downstream tasks using a small amount of labeled data. Low-Rank Adaptation (LoRA) is an efficient fine-tuning method that reduces memory and computation costs while often achieving performance close to full fine-tuning. Despite its widespread use, the theoretical behavior of LoRA is not yet well understood. In this paper, we study LoRA in a simple linear regression setting and compare its excess risk with that of full fine-tuning. Our analysis identifies regimes in which LoRA achieves lower excess risk than full fine-tuning in both overdetermined and underdetermined settings. Specifically, our theory predicts that LoRA can outperform full fine-tuning when the difference between the pretraining and the downstream tasks is effectively low-rank. We further show how the choice of LoRA rank affects generalization performance, explaining why using a very small rank can improve test accuracy in certain settings, even though it limits model expressivity. Finally, we support our theoretical results with experiments on practical tasks, suggesting that the identified tradeoffs and insights extend beyond linear regression.",
+   "year": 2026,
+   "authors": [
+    "Ali Zindari",
+    "Rotem Mulayoff",
+    "Sebastian U. Stich"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2605.19018",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca": {
+   "paper_id": "s2:2c14ac459441fae5f61094bf8e749a3c3486f4ca",
+   "title": "Full-parameter fine-tuning vs. LoRA fine-tuning on PULI models",
+   "abstract": "In this study, we compare full-parameter fine-tuning and parameter- efficient LoRA on various Hungarian PULI large language models, evaluating their performance across six Hungarian language understanding benchmarks. While full-parameter fine-tuning updates all model weights and requires substantial computational resources, LoRA adapts a smaller subset of parameters, enabling more efficient training. Our experiments on the monolingual PULI 3SX and the multilingual LlumiX and LlumiX-Llama-3.1 models reveal that LoRA consistently matches or surpasses full fine-tuning on most tasks, particularly when applied to larger models. Notably, LlumiXLlama- 3.1 with LoRA achieves state-of-the-art results on five out of six benchmarks while significantly reducing resource demands. These findings highlight LoRA’s potential as a scalable and effective fine-tuning method for Hungarian large language models.",
+   "year": 2025,
+   "authors": [
+    "Kristóf Varga",
+    "Péter Hatvani",
+    "Z. Yang"
+   ],
+   "url": "https://doi.org/10.17048/fmfai.2025.226",
+   "venue": "Proceedings of the International Conference on Formal Methods and Foundations of Artificial Intelligence",
+   "source": "semantic_scholar"
+  },
+  "s2:a587befe1e66a05ac6a3e3fbd7093298e138a873": {
+   "paper_id": "s2:a587befe1e66a05ac6a3e3fbd7093298e138a873",
+   "title": "Beyond Full Fine-tuning: Harnessing the Power of LoRA for Multi-Task Instruction Tuning",
+   "abstract": "Low-Rank Adaptation (LoRA) is a widespread parameter-efficient fine-tuning algorithm for large-scale language models. It has been commonly accepted that LoRA mostly achieves promising results in single-task, low-resource settings, and struggles to handle multi-task instruction tuning scenarios. In this paper, we conduct a systematic study of LoRA on diverse tasks and rich resources with different learning capacities, examining its performance on seen tasks during training and its cross-task generalization on unseen tasks. Our findings challenge the prevalent assumption that the limited learning capacity will inevitably result in performance decline. In fact, our study reveals that when configured with an appropriate rank, LoRA can achieve remarkable performance in high-resource and multi-task scenarios, even comparable to that achieved through full fine-tuning. It turns out that the constrained learning capacity encourages LoRA to prioritize conforming to instruction requirements rather than memorizing specialized features of particular tasks or instances. This study reveals the underlying connection between learning capacity and generalization capabilities for robust parameter-efficient fine-tuning, highlighting a promising direction for the broader application of LoRA across various tasks and settings.",
+   "year": 2024,
+   "authors": [
+    "Chunlei Xin",
+    "Yaojie Lu",
+    "Hong-Yu Lin",
+    "Shu-Heng Zhou",
+    "Hui-Jia Zhu",
+    "Wei-Qiang Wang",
+    "Zhongyi Liu",
+    "Xian-Pei Han",
+    "Le Sun"
+   ],
+   "url": "https://doi.org/10.63317/2vwsp22dxock",
+   "venue": "International Conference on Language Resources and Evaluation",
+   "source": "semantic_scholar"
+  },
+  "s2:944017b4b092a64139df5cdd5f09c4adc36ad256": {
+   "paper_id": "s2:944017b4b092a64139df5cdd5f09c4adc36ad256",
+   "title": "Beyond LoRA vs. Full Fine-Tuning: Gradient-Guided Optimizer Routing for LLM Adaptation",
+   "abstract": "Recent literature on fine-tuning Large Language Models highlights a fundamental debate. While Full Fine-Tuning (FFT) provides greater representational plasticity, Low-Rank Adaptation (LoRA) can match or surpass FFT performance while constraining updates to a low-rank space and potentially benefiting from additional regularization. Through empirical evaluation across diverse tasks (SQL, Medical QA, and Counterfactual Knowledge) and varying language models (Gemma-3-1B, Qwen2.5-1.5B, and Qwen2.5-3B), we observe both trends and find that the better static architecture depends on the task and model. Spectral and truncation analyses further show that endpoint compressibility alone does not explain these task differences, suggesting task-score sensitivity and constrained optimization trajectories as possible explanations. To address this challenge, we propose a Mixture of LoRA and Full (MoLF) Fine-Tuning, a unified framework that enables continuous navigation between both training regimes. MoLF dynamically routes updates between FFT and LoRA at the optimizer level to ensure that exact gradient signals are available to both experts throughout training, while only selected experts update their weights. For memory-constrained environments, we also introduce MoLF-Efficient, which freezes base weights and only routes updates among a pair of LoRA experts of potentially varying rank. Our evaluations show that MoLF either improves on or stays within $1.5$ percentage points of the better of FFT and LoRA across the nine tested settings, while MoLF-Efficient outperforms both AdaLoRA and AdaMix in eight of nine settings, with gains over the stronger baseline of up to $11.70$ percentage points on Fact, $3.13$ on Med, and $2.98$ on SQL.",
+   "year": 2026,
+   "authors": [
+    "Hao Tang",
+    "Xiuqi Zhu",
+    "Xin-Ying Zhang",
+    "Bo-Xun Li",
+    "Virginia Smith",
+    "Kevin Kuo"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2605.07111",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:b9d018f7fe2136923e07bb2ce56784433de71b56": {
+   "paper_id": "s2:b9d018f7fe2136923e07bb2ce56784433de71b56",
+   "title": "LoRA vs Full Fine-tuning: An Illusion of Equivalence",
+   "abstract": "Fine-tuning is a crucial paradigm for adapting pre-trained large language models to downstream tasks. Recently, methods like Low-Rank Adaptation (LoRA) have been shown to effectively fine-tune LLMs with an extreme reduction in trainable parameters. But, \\emph{are their learned solutions really equivalent?} We study how LoRA and full-finetuning change pre-trained models by analyzing the model's weight matrices through the lens of their spectral properties. We find that LoRA and full fine-tuning yield weight matrices whose singular value decompositions exhibit very different structure: weight matrices trained with LoRA have new, high-ranking singular vectors, which we call \\emph{intruder dimensions}, while those trained with full fine-tuning do not. Further, we extend the finding that LoRA forgets less than full fine-tuning and find its forgetting is vastly localized to the intruder dimension -- by causally intervening on the intruder dimensions by changing their associated singular values post-fine-tuning, we show that they cause forgetting. Moreover, scaling them down significantly improves modeling of the pre-training distribution with a minimal drop in downstream task performance. Given this, we should expect accumulating intruder dimensions to be harmful and lead to more forgetting. This will be amplified during continual learning because of sequentially fine-tuning, and we show that LoRA models do accumulate intruder dimensions here tend to perform worse in this setting, emphasizing the practicality of our findings.",
+   "year": 2024,
+   "authors": [
+    "Reece Shuttleworth",
+    "Jacob Andreas",
+    "A. Torralba",
+    "Pratyusha Sharma"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2410.21228",
+   "venue": "Neural Information Processing Systems",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2404.13506": {
+   "paper_id": "arxiv:2404.13506",
+   "title": "Parameter Efficient Fine Tuning: A Comprehensive Analysis Across Applications",
+   "abstract": "The rise of deep learning has marked significant progress in fields such as computer vision, natural language processing, and medical imaging, primarily through the adaptation of pre-trained models for specific tasks. Traditional fine-tuning methods, involving adjustments to all parameters, face challenges due to high computational and memory demands. This has led to the development of Parameter Efficient Fine-Tuning (PEFT) techniques, which selectively update parameters to balance computational efficiency with performance. This review examines PEFT approaches, offering a detailed comparison of various strategies highlighting applications across different domains, including text generation, medical imaging, protein modeling, and speech synthesis. By assessing the effectiveness of PEFT methods in reducing computational load, speeding up training, and lowering memory usage, this paper contributes to making deep learning more accessible and adaptable, facilitating its wider application and encouraging innovation in model optimization. Ultimately, the paper aims to contribute towards insights into PEFT's evolving landscape, guiding researchers and practitioners in overcoming the limitations of conventional fine-tuning approaches.",
+   "year": 2024,
+   "authors": [
+    "Charith Chandra Sai Balne",
+    "Sreyoshi Bhaduri",
+    "Tamoghna Roy",
+    "Vinija Jain",
+    "Aman Chadha"
+   ],
+   "url": "https://arxiv.org/abs/2404.13506",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2404.04316": {
+   "paper_id": "arxiv:2404.04316",
+   "title": "Parameter Efficient Quasi-Orthogonal Fine-Tuning via Givens Rotation",
+   "abstract": "With the increasingly powerful performances and enormous scales of pretrained models, promoting parameter efficiency in fine-tuning has become a crucial need for effective and efficient adaptation to various downstream tasks. One representative line of fine-tuning methods is Orthogonal Fine-tuning (OFT), which rigorously preserves the angular distances within the parameter space to preserve the pretrained knowledge. Despite the empirical effectiveness, OFT still suffers low parameter efficiency at $\\mathcal{O}(d^2)$ and limited capability of downstream adaptation. Inspired by Givens rotation, in this paper, we proposed quasi-Givens Orthogonal Fine-Tuning (qGOFT) to address the problems. We first use $\\mathcal{O}(d)$ Givens rotations to accomplish arbitrary orthogonal transformation in $SO(d)$ with provable equivalence, reducing parameter complexity from $\\mathcal{O}(d^2)$ to $\\mathcal{O}(d)$. Then we introduce flexible norm and relative angular adjustments under soft orthogonality regularization to enhance the adaptation capability of downstream semantic deviations. Extensive experiments on various tasks and pretrained models validate the effectiveness of our methods.",
+   "year": 2024,
+   "authors": [
+    "Xinyu Ma",
+    "Xu Chu",
+    "Zhibang Yang",
+    "Yang Lin",
+    "Xin Gao",
+    "Junfeng Zhao"
+   ],
+   "url": "https://arxiv.org/abs/2404.04316",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2504.13822": {
+   "paper_id": "arxiv:2504.13822",
+   "title": "Parameter-Efficient Continual Fine-Tuning: A Survey",
+   "abstract": "The emergence of large pre-trained networks has revolutionized the AI field, unlocking new possibilities and achieving unprecedented performance. However, these models inherit a fundamental limitation from traditional Machine Learning approaches: their strong dependence on the \\textit{i.i.d.} assumption hinders their adaptability to dynamic learning scenarios. We believe the next breakthrough in AI lies in enabling efficient adaptation to evolving environments -- such as the real world -- where new data and tasks arrive sequentially. This challenge defines the field of Continual Learning (CL), a Machine Learning paradigm focused on developing lifelong learning neural models. One alternative to efficiently adapt these large-scale models is known Parameter-Efficient Fine-Tuning (PEFT). These methods tackle the issue of adapting the model to a particular data or scenario by performing small and efficient modifications, achieving similar performance to full fine-tuning. However, these techniques still lack the ability to adjust the model to multiple tasks continually, as they suffer from the issue of Catastrophic Forgetting. In this survey, we first provide an overview of CL algorithms and PEFT methods before reviewing the state-of-the-art on Parameter-Efficient Continual Fine-Tuning (PECFT). We examine various approaches, discuss evaluation metrics, and explore potential future research directions. Our goal is to highlight the synergy between CL and Parameter-Efficient Fine-Tuning, guide researchers in this field, and pave the way for novel future research directions.",
+   "year": 2025,
+   "authors": [
+    "Eric Nuertey Coleman",
+    "Luigi Quarantiello",
+    "Ziyue Liu",
+    "Qinwen Yang",
+    "Samrat Mukherjee",
+    "Julio Hurtado",
+    "Vincenzo Lomonaco"
+   ],
+   "url": "https://arxiv.org/abs/2504.13822",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:f161d62536253f16592be30227f5a338e15c42d1": {
+   "paper_id": "s2:f161d62536253f16592be30227f5a338e15c42d1",
+   "title": "Parameter Efficient Fine-Tuning for Multi-modal Generative Vision Models with Möbius-Inspired Transformation",
+   "abstract": "The rapid development of multimodal generative vision models has drawn scientific curiosity. Notable advancements, such as OpenAI’s ChatGPT and Stable Diffusion, demonstrate the potential of combining multimodal data for generative content. Nonetheless, customising these models to specific domains or tasks is challenging due to computational costs and data requirements. Conventional fine-tuning methods take redundant processing resources, motivating the development of parameter-efficient fine-tuning technologies such as adapter module, low-rank factorization and orthogonal fine-tuning. These solutions selectively change a subset of model parameters, reducing learning needs while maintaining high-quality results. Orthogonal fine-tuning, regarded as a reliable technique, preserves semantic linkages in weight space but has limitations in its expressive powers. To better overcome these constraints, we provide a simple but innovative and effective transformation method inspired by Möbius geometry, which replaces conventional orthogonal transformations in parameter-efficient fine-tuning. This strategy improved fine-tuning’s adaptability and expressiveness, allowing it to capture more data patterns. Our strategy, which is supported by theoretical understanding and empirical validation, outperforms existing approaches, demonstrating competitive improvements in generation quality for key generative tasks.",
+   "year": 2025,
+   "authors": [
+    "Hao-Ran Duan",
+    "Shuai Shao",
+    "Bing Zhai",
+    "Tejal Shah",
+    "Jun-Gong Han",
+    "Rajiv Ranjan"
+   ],
+   "url": "https://doi.org/10.1007/s11263-025-02398-3",
+   "venue": "International Journal of Computer Vision",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2308.12043": {
+   "paper_id": "arxiv:2308.12043",
+   "title": "IncreLoRA: Incremental Parameter Allocation Method for Parameter-Efficient Fine-tuning",
+   "abstract": "With the increasing size of pre-trained language models (PLMs), fine-tuning all the parameters in the model is not efficient, especially when there are a large number of downstream tasks, which incur significant training and storage costs. Many parameter-efficient fine-tuning (PEFT) approaches have been proposed, among which, Low-Rank Adaptation (LoRA) is a representative approach that injects trainable rank decomposition matrices into every target module. Yet LoRA ignores the importance of parameters in different modules. To address this problem, many works have been proposed to prune the parameters of LoRA. However, under limited training conditions, the upper bound of the rank of the pruned parameter matrix is still affected by the preset values. We, therefore, propose IncreLoRA, an incremental parameter allocation method that adaptively adds trainable parameters during training based on the importance scores of each module. This approach is different from the pruning method as it is not limited by the initial number of training parameters, and each parameter matrix has a higher rank upper bound for the same training overhead. We conduct extensive experiments on GLUE to demonstrate the effectiveness of IncreLoRA. The results show that our method owns higher parameter efficiency, especially when under the low-resource settings where our method significantly outperforms the baselines. Our code is publicly available.",
+   "year": 2023,
+   "authors": [
+    "Feiyu Zhang",
+    "Liangzhi Li",
+    "Junhao Chen",
+    "Zhouqiang Jiang",
+    "Bowen Wang",
+    "Yiming Qian"
+   ],
+   "url": "https://arxiv.org/abs/2308.12043",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2308.15363": {
+   "paper_id": "arxiv:2308.15363",
+   "title": "Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation",
+   "abstract": "Large language models (LLMs) have emerged as a new paradigm for Text-to-SQL task. However, the absence of a systematical benchmark inhibits the development of designing effective, efficient and economic LLM-based Text-to-SQL solutions. To address this challenge, in this paper, we first conduct a systematical and extensive comparison over existing prompt engineering methods, including question representation, example selection and example organization, and with these experimental results, we elaborate their pros and cons. Based on these findings, we propose a new integrated solution, named DAIL-SQL, which refreshes the Spider leaderboard with 86.6% execution accuracy and sets a new bar. To explore the potential of open-source LLM, we investigate them in various scenarios, and further enhance their performance with supervised fine-tuning. Our explorations highlight open-source LLMs' potential in Text-to-SQL, as well as the advantages and disadvantages of the supervised fine-tuning. Additionally, towards an efficient and economic LLM-based Text-to-SQL solution, we emphasize the token efficiency in prompt engineering and compare the prior studies under this metric. We hope that our work provides a deeper understanding of Text-to-SQL with LLMs, and inspires further investigations and broad applications.",
+   "year": 2023,
+   "authors": [
+    "Dawei Gao",
+    "Haibin Wang",
+    "Yaliang Li",
+    "Xiuyu Sun",
+    "Yichen Qian",
+    "Bolin Ding",
+    "Jingren Zhou"
+   ],
+   "url": "https://arxiv.org/abs/2308.15363",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2501.11498": {
+   "paper_id": "arxiv:2501.11498",
+   "title": "Dialect2SQL: A Novel Text-to-SQL Dataset for Arabic Dialects with a Focus on Moroccan Darija",
+   "abstract": "The task of converting natural language questions (NLQs) into executable SQL queries, known as text-to-SQL, has gained significant interest in recent years, as it enables non-technical users to interact with relational databases. Many benchmarks, such as SPIDER and WikiSQL, have contributed to the development of new models and the evaluation of their performance. In addition, other datasets, like SEDE and BIRD, have introduced more challenges and complexities to better map real-world scenarios. However, these datasets primarily focus on high-resource languages such as English and Chinese. In this work, we introduce Dialect2SQL, the first large-scale, cross-domain text-to-SQL dataset in an Arabic dialect. It consists of 9,428 NLQ-SQL pairs across 69 databases in various domains. Along with SQL-related challenges such as long schemas, dirty values, and complex queries, our dataset also incorporates the complexities of the Moroccan dialect, which is known for its diverse source languages, numerous borrowed words, and unique expressions. This demonstrates that our dataset will be a valuable contribution to both the text-to-SQL community and the development of resources for low-resource languages.",
+   "year": 2025,
+   "authors": [
+    "Salmane Chafik",
+    "Saad Ezzini",
+    "Ismail Berrada"
+   ],
+   "url": "https://arxiv.org/abs/2501.11498",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2505.18929": {
+   "paper_id": "arxiv:2505.18929",
+   "title": "Meta-aware Learning in text-to-SQL Large Language Model",
+   "abstract": "The advancements of Large language models (LLMs) have provided great opportunities to text-to-SQL tasks to overcome the main challenges to understand complex domain information and complex database structures in business applications. In this paper, we propose a meta-aware learning framework to integrate domain knowledge, database schema, chain-of-thought reasoning processes, and metadata relationships to improve the SQL generation quality. The proposed framework includes four learning strategies: schema-based learning, Chain-of-Thought (CoT) learning, knowledge-enhanced learning, and key information tokenization. This approach provides a comprehensive understanding of database structure and metadata information towards LLM through fine-tuning to improve its performance on SQL generation within business domains. Through two experimental studies, we have demonstrated the superiority of the proposed methods in execution accuracy, multi-task SQL generation capability, and reduction of catastrophic forgetting.",
+   "year": 2025,
+   "authors": [
+    "Wenda Zhang"
+   ],
+   "url": "https://arxiv.org/abs/2505.18929",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2402.10462": {
+   "paper_id": "arxiv:2402.10462",
+   "title": "QDyLoRA: Quantized Dynamic Low-Rank Adaptation for Efficient Large Language Model Tuning",
+   "abstract": "Finetuning large language models requires huge GPU memory, restricting the choice to acquire Larger models. While the quantized version of the Low-Rank Adaptation technique, named QLoRA, significantly alleviates this issue, finding the efficient LoRA rank is still challenging. Moreover, QLoRA is trained on a pre-defined rank and, therefore, cannot be reconfigured for its lower ranks without requiring further fine-tuning steps. This paper proposes QDyLoRA -Quantized Dynamic Low-Rank Adaptation-, as an efficient quantization approach for dynamic low-rank adaptation. Motivated by Dynamic LoRA, QDyLoRA is able to efficiently finetune LLMs on a set of pre-defined LoRA ranks. QDyLoRA enables fine-tuning Falcon-40b for ranks 1 to 64 on a single 32 GB V100-GPU through one round of fine-tuning. Experimental results show that QDyLoRA is competitive to QLoRA and outperforms when employing its optimal rank.",
+   "year": 2024,
+   "authors": [
+    "Hossein Rajabzadeh",
+    "Mojtaba Valipour",
+    "Tianshu Zhu",
+    "Marzieh Tahaei",
+    "Hyock Ju Kwon",
+    "Ali Ghodsi",
+    "Boxing Chen",
+    "Mehdi Rezagholizadeh"
+   ],
+   "url": "https://arxiv.org/abs/2402.10462",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2406.13046": {
+   "paper_id": "arxiv:2406.13046",
+   "title": "Bayesian-LoRA: LoRA based Parameter Efficient Fine-Tuning using Optimal Quantization levels and Rank Values trough Differentiable Bayesian Gates",
+   "abstract": "It is a common practice in natural language processing to pre-train a single model on a general domain and then fine-tune it for downstream tasks. However, when it comes to Large Language Models, fine-tuning the entire model can be computationally expensive, resulting in very intensive energy consumption. As a result, several Parameter Efficient Fine-Tuning (PEFT) approaches were recently proposed. One of the most popular approaches is low-rank adaptation (LoRA), where the key insight is decomposing the update weights of the pre-trained model into two low-rank matrices. However, the proposed approaches either use the same rank value across all different weight matrices, which has been shown to be a sub-optimal choice, or do not use any quantization technique, one of the most important factors when it comes to a model's energy consumption. In this work, we propose Bayesian-LoRA which approaches low-rank adaptation and quantization from a Bayesian perspective by employing a prior distribution on both quantization levels and rank values. As a result, B-LoRA is able to fine-tune a pre-trained model on a specific downstream task, finding the optimal rank values and quantization levels for every low-rank matrix. We validate the proposed model by fine-tuning a pre-trained DeBERTaV3 on the GLUE benchmark. Moreover, we compare it to relevant baselines and present both qualitative and quantitative results, showing how the proposed approach is able to learn optimal-rank quantized matrices. B-LoRA performs on par with or better than the baselines while reducing the total number of bit operations by roughly 70% compared to the baseline methods.",
+   "year": 2024,
+   "authors": [
+    "Cristian Meo",
+    "Ksenia Sycheva",
+    "Anirudh Goyal",
+    "Justin Dauwels"
+   ],
+   "url": "https://arxiv.org/abs/2406.13046",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2309.14717": {
+   "paper_id": "arxiv:2309.14717",
+   "title": "QA-LoRA: Quantization-Aware Low-Rank Adaptation of Large Language Models",
+   "abstract": "Recently years have witnessed a rapid development of large language models (LLMs). Despite the strong ability in many language-understanding tasks, the heavy computational burden largely restricts the application of LLMs especially when one needs to deploy them onto edge devices. In this paper, we propose a quantization-aware low-rank adaptation (QA-LoRA) algorithm. The motivation lies in the imbalanced degrees of freedom of quantization and adaptation, and the solution is to use group-wise operators which increase the degree of freedom of quantization meanwhile decreasing that of adaptation. QA-LoRA is easily implemented with a few lines of code, and it equips the original LoRA with two-fold abilities: (i) during fine-tuning, the LLM's weights are quantized (e.g., into INT4) to reduce time and memory usage; (ii) after fine-tuning, the LLM and auxiliary weights are naturally integrated into a quantized model without loss of accuracy. We apply QA-LoRA to the LLaMA and LLaMA2 model families and validate its effectiveness in different fine-tuning datasets and downstream scenarios. Code will be made available at https://github.com/yuhuixu1993/qa-lora.",
+   "year": 2023,
+   "authors": [
+    "Yuhui Xu",
+    "Lingxi Xie",
+    "Xiaotao Gu",
+    "Xin Chen",
+    "Heng Chang",
+    "Hengheng Zhang",
+    "Zhengsu Chen",
+    "Xiaopeng Zhang",
+    "Qi Tian"
+   ],
+   "url": "https://arxiv.org/abs/2309.14717",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2105.01867": {
+   "paper_id": "arxiv:2105.01867",
+   "title": "A Theoretical-Empirical Approach to Estimating Sample Complexity of DNNs",
+   "abstract": "This paper focuses on understanding how the generalization error scales with the amount of the training data for deep neural networks (DNNs). Existing techniques in statistical learning require computation of capacity measures, such as VC dimension, to provably bound this error. It is however unclear how to extend these measures to DNNs and therefore the existing analyses are applicable to simple neural networks, which are not used in practice, e.g., linear or shallow ones or otherwise multi-layer perceptrons. Moreover, many theoretical error bounds are not empirically verifiable. We derive estimates of the generalization error that hold for deep networks and do not rely on unattainable capacity measures. The enabling technique in our approach hinges on two major assumptions: i) the network achieves zero training error, ii) the probability of making an error on a test point is proportional to the distance between this point and its nearest training point in the feature space and at a certain maximal distance (that we call radius) it saturates. Based on these assumptions we estimate the generalization error of DNNs. The obtained estimate scales as O(1/(δN^{1/d})), where N is the size of the training data and is parameterized by two quantities, the effective dimensionality of the data as perceived by the network (d) and the aforementioned radius (δ), both of which we find empirically. We show that our estimates match with the experimentally obtained behavior of the error on multiple learning tasks using benchmark data-sets and realistic models. Estimating training data requirements is essential for deployment of safety critical applications such as autonomous driving etc. Furthermore, collecting and annotating training data requires a huge amount of financial, computational and human resources. Our empirical estimates will help to efficiently allocate resources.",
+   "year": 2021,
+   "authors": [
+    "Devansh Bisla",
+    "Apoorva Nandini Saridena",
+    "Anna Choromanska"
+   ],
+   "url": "https://arxiv.org/abs/2105.01867",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:1508.01549": {
+   "paper_id": "arxiv:1508.01549",
+   "title": "Theoretical and Empirical Analysis of a Parallel Boosting Algorithm",
+   "abstract": "Many real-world problems involve massive amounts of data. Under these circumstances learning algorithms often become prohibitively expensive, making scalability a pressing issue to be addressed. A common approach is to perform sampling to reduce the size of the dataset and enable efficient learning. Alternatively, one customizes learning algorithms to achieve scalability. In either case, the key challenge is to obtain algorithmic efficiency without compromising the quality of the results. In this paper we discuss a meta-learning algorithm (PSBML) which combines features of parallel algorithms with concepts from ensemble and boosting methodologies to achieve the desired scalability property. We present both theoretical and empirical analyses which show that PSBML preserves a critical property of boosting, specifically, convergence to a distribution centered around the margin. We then present additional empirical analyses showing that this meta-level algorithm provides a general and effective framework that can be used in combination with a variety of learning classifiers. We perform extensive experiments to investigate the tradeoff achieved between scalability and accuracy, and robustness to noise, on both synthetic and real-world data. These empirical results corroborate our theoretical analysis, and demonstrate the potential of PSBML in achieving scalability without sacrificing accuracy.",
+   "year": 2015,
+   "authors": [
+    "Uday Kamath",
+    "Carlotta Domeniconi",
+    "Kenneth De Jong"
+   ],
+   "url": "https://arxiv.org/abs/1508.01549",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2506.15078": {
+   "paper_id": "arxiv:2506.15078",
+   "title": "Enhancing Vector Quantization with Distributional Matching: A Theoretical and Empirical Study",
+   "abstract": "The success of autoregressive models largely depends on the effectiveness of vector quantization, a technique that discretizes continuous features by mapping them to the nearest code vectors within a learnable codebook. Two critical issues in existing vector quantization methods are training instability and codebook collapse. Training instability arises from the gradient discrepancy introduced by the straight-through estimator, especially in the presence of significant quantization errors, while codebook collapse occurs when only a small subset of code vectors are utilized during training. A closer examination of these issues reveals that they are primarily driven by a mismatch between the distributions of the features and code vectors, leading to unrepresentative code vectors and significant data information loss during compression. To address this, we employ the Wasserstein distance to align these two distributions, achieving near 100\\% codebook utilization and significantly reducing the quantization error. Both empirical and theoretical analyses validate the effectiveness of the proposed approach.",
+   "year": 2025,
+   "authors": [
+    "Xianghong Fang",
+    "Litao Guo",
+    "Hengchao Chen",
+    "Yuxuan Zhang",
+    "XiaofanXia",
+    "Dingjie Song",
+    "Yexin Liu",
+    "Hao Wang",
+    "Harry Yang",
+    "Yuan Yuan",
+    "Qiang Sun"
+   ],
+   "url": "https://arxiv.org/abs/2506.15078",
+   "venue": "arXiv",
+   "source": "arxiv"
+  }
+ },
+ "question_id": "Q04",
+ "area": "ML",
+ "replayed_from": "eval/stress/runs_v2/Q04.json"
+}

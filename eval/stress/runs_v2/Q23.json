@@ -1,0 +1,906 @@
+{
+ "question": "How do mixture-of-experts architectures scale language models efficiently?",
+ "mode": "verilit",
+ "config": {
+  "verify": true,
+  "retriever": "semantic",
+  "papers_per_question": 5,
+  "max_sub_questions": 4,
+  "max_claims": 2,
+  "max_retries": 2,
+  "threshold": 0.7,
+  "evidence": "passages",
+  "detail_check": true,
+  "generator_style": "loose",
+  "verifier_path": "/home/user/verilit/models/verifier"
+ },
+ "llm": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "sub_questions": [
+  {
+   "sq_id": "S1",
+   "question": "What routing mechanisms and architectural designs are used in mixture-of-experts language models?",
+   "search_query": "mixture of experts routing mechanisms architecture",
+   "paper_ids": [
+    "s2:164473b6c7777ad00778afca5c83592957789578",
+    "arxiv:2601.14050",
+    "arxiv:2605.04446",
+    "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+    "arxiv:2603.11114"
+   ]
+  },
+  {
+   "sq_id": "S2",
+   "question": "How do mixture-of-experts models improve computational efficiency and training scaling compared to dense models?",
+   "search_query": "efficient scaling mixture of experts language models",
+   "paper_ids": [
+    "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5",
+    "arxiv:2601.15021",
+    "s2:81c8ef664f6fb914963403aa370f321f2010f8f1",
+    "s2:fe100060a35c19a6c538e0453cdf3662ec015199",
+    "s2:c69a7ba7af70d689689b58c78b712887d9c65e0a"
+   ]
+  },
+  {
+   "sq_id": "S3",
+   "question": "What datasets, benchmarks, and evaluation metrics are commonly used to assess scaled mixture-of-experts models?",
+   "search_query": "benchmarks datasets mixture of experts evaluation",
+   "paper_ids": [
+    "s2:35e9a8209b20fd122afde04e92988b1f02732eda",
+    "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+    "arxiv:2603.26734",
+    "arxiv:2211.08253",
+    "arxiv:1806.01531"
+   ]
+  },
+  {
+   "sq_id": "S4",
+   "question": "What are the primary limitations, such as communication overhead and routing instability, in scaling mixture-of-experts models?",
+   "search_query": "limitations communication overhead mixture of experts",
+   "paper_ids": [
+    "s2:4dbfffe3a18177b7dab1ba50257cd0c452a16509",
+    "s2:aeeb0ffcd74bf5df314008f699b026a1e7398b69",
+    "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+    "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6",
+    "arxiv:2505.13345"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "sub_question": "S1",
+   "original": {
+    "text": "Mixture-of-Experts (MoE) language models utilize dynamic routing mechanisms and gating networks to selectively activate specialized subnetworks, enabling efficient scaling, computational efficiency, and task-conditioned conditional computation without proportionally increasing active parameter counts.",
+    "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Mixture-of-Experts (MoE) language models utilize dynamic routing mechanisms and gating networks to selectively activate specialized subnetworks, enabling efficient scaling, computational efficiency, and task-conditioned conditional computation without proportionally increasing active parameter counts.",
+     "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.9143,
+     "p_supported": 0.0599,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.0318
+    },
+    {
+     "action": "re-retrieve",
+     "text": "Mixture-of-Experts (MoE) language models utilize dynamic routing mechanisms and gating networks to selectively activate specialized subnetworks, enabling efficient scaling, computational efficiency, and task-conditioned conditional computation without proportionally increasing active parameter counts.",
+     "paper_id": "arxiv:2410.17954",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.7449,
+     "p_supported": 0.1872,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.1587
+    },
+    {
+     "action": "revise",
+     "text": "The Mixture of Experts (MoE) architecture employs multiple specialized experts and dynamic routing mechanisms to achieve computational efficiency while maintaining performance.",
+     "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9134,
+     "p_supported": 0.9134,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9434
+    }
+   ],
+   "final": {
+    "text": "The Mixture of Experts (MoE) architecture employs multiple specialized experts and dynamic routing mechanisms to achieve computational efficiency while maintaining performance.",
+    "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+    "label": "SUPPORTED",
+    "confidence": 0.9134
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C2",
+   "sub_question": "S1",
+   "original": {
+    "text": "In sparse Mixture-of-Experts transformers such as OLMoE-1B-7B-0125-Instruct, expert routing exhibits highly structured, task-conditioned behavior where prompts from the same task category yield within-category routing signature similarities of 0.8435 compared to 0.6225 across categories, allowing a logistic regression classifier to achieve 92.5% cross-validated accuracy in four-way task classification.",
+    "paper_id": "arxiv:2603.11114"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "In sparse Mixture-of-Experts transformers such as OLMoE-1B-7B-0125-Instruct, expert routing exhibits highly structured, task-conditioned behavior where prompts from the same task category yield within-category routing signature similarities of 0.8435 compared to 0.6225 across categories, allowing a logistic regression classifier to achieve 92.5% cross-validated accuracy in four-way task classification.",
+     "paper_id": "arxiv:2603.11114",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8997,
+     "p_supported": 0.8997,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.6187
+    }
+   ],
+   "final": {
+    "text": "In sparse Mixture-of-Experts transformers such as OLMoE-1B-7B-0125-Instruct, expert routing exhibits highly structured, task-conditioned behavior where prompts from the same task category yield within-category routing signature similarities of 0.8435 compared to 0.6225 across categories, allowing a logistic regression classifier to achieve 92.5% cross-validated accuracy in four-way task classification.",
+    "paper_id": "arxiv:2603.11114",
+    "label": "SUPPORTED",
+    "confidence": 0.8997
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C3",
+   "sub_question": "S2",
+   "original": {
+    "text": "Mixture-of-Experts (MoE) models achieve computational efficiency by decoupling total parameter count from active computational cost through conditional routing. Systematic large-scale empirical studies demonstrate that the computational advantage of MoE over dense models—quantified by Efficiency Leverage (EL)—is primarily driven by the expert activation ratio and total compute budget following predictable power laws, alongside an optimal expert granularity range. For instance, a pilot MoE model with only 0.85B active parameters matched the performance of a 6.1B dense model when trained on an identical 1T token dataset, consuming over 7x fewer computational resources.",
+    "paper_id": "s2:fe100060a35c19a6c538e0453cdf3662ec015199"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Mixture-of-Experts (MoE) models achieve computational efficiency by decoupling total parameter count from active computational cost through conditional routing. Systematic large-scale empirical studies demonstrate that the computational advantage of MoE over dense models—quantified by Efficiency Leverage (EL)—is primarily driven by the expert activation ratio and total compute budget following predictable power laws, alongside an optimal expert granularity range. For instance, a pilot MoE model with only 0.85B active parameters matched the performance of a 6.1B dense model when trained on an identical 1T token dataset, consuming over 7x fewer computational resources.",
+     "paper_id": "s2:fe100060a35c19a6c538e0453cdf3662ec015199",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8743,
+     "p_supported": 0.8743,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9139
+    }
+   ],
+   "final": {
+    "text": "Mixture-of-Experts (MoE) models achieve computational efficiency by decoupling total parameter count from active computational cost through conditional routing. Systematic large-scale empirical studies demonstrate that the computational advantage of MoE over dense models—quantified by Efficiency Leverage (EL)—is primarily driven by the expert activation ratio and total compute budget following predictable power laws, alongside an optimal expert granularity range. For instance, a pilot MoE model with only 0.85B active parameters matched the performance of a 6.1B dense model when trained on an identical 1T token dataset, consuming over 7x fewer computational resources.",
+    "paper_id": "s2:fe100060a35c19a6c538e0453cdf3662ec015199",
+    "label": "SUPPORTED",
+    "confidence": 0.8743
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C4",
+   "sub_question": "S2",
+   "original": {
+    "text": "Pretraining large language models efficiently can be addressed by upcycling smaller dense models into Mixture-of-Experts (MoE) architectures to bypass the massive resource demands of training from scratch. Empirical scaling laws reveal that while upcycling dataset size and model configurations improves performance, a novel interaction term between the dense and upcycled training datasets constrains scaling efficiency at large computational budgets, providing actionable guidance for outperforming from-scratch training under strict resource constraints.",
+    "paper_id": "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Pretraining large language models efficiently can be addressed by upcycling smaller dense models into Mixture-of-Experts (MoE) architectures to bypass the massive resource demands of training from scratch. Empirical scaling laws reveal that while upcycling dataset size and model configurations improves performance, a novel interaction term between the dense and upcycled training datasets constrains scaling efficiency at large computational budgets, providing actionable guidance for outperforming from-scratch training under strict resource constraints.",
+     "paper_id": "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8747,
+     "p_supported": 0.8747,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9147
+    }
+   ],
+   "final": {
+    "text": "Pretraining large language models efficiently can be addressed by upcycling smaller dense models into Mixture-of-Experts (MoE) architectures to bypass the massive resource demands of training from scratch. Empirical scaling laws reveal that while upcycling dataset size and model configurations improves performance, a novel interaction term between the dense and upcycled training datasets constrains scaling efficiency at large computational budgets, providing actionable guidance for outperforming from-scratch training under strict resource constraints.",
+    "paper_id": "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5",
+    "label": "SUPPORTED",
+    "confidence": 0.8747
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C5",
+   "sub_question": "S3",
+   "original": {
+    "text": "To assess scaled mixture-of-experts language models such as the Mixtral 8x7B, evaluations commonly utilize token generation throughput measured in tokens per second alongside perplexity metrics evaluated on standard language modeling datasets including WikiText2, PTB, and C4.",
+    "paper_id": "s2:35e9a8209b20fd122afde04e92988b1f02732eda"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "To assess scaled mixture-of-experts language models such as the Mixtral 8x7B, evaluations commonly utilize token generation throughput measured in tokens per second alongside perplexity metrics evaluated on standard language modeling datasets including WikiText2, PTB, and C4.",
+     "paper_id": "s2:35e9a8209b20fd122afde04e92988b1f02732eda",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8677,
+     "p_supported": 0.8677,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9077
+    }
+   ],
+   "final": {
+    "text": "To assess scaled mixture-of-experts language models such as the Mixtral 8x7B, evaluations commonly utilize token generation throughput measured in tokens per second alongside perplexity metrics evaluated on standard language modeling datasets including WikiText2, PTB, and C4.",
+    "paper_id": "s2:35e9a8209b20fd122afde04e92988b1f02732eda",
+    "label": "SUPPORTED",
+    "confidence": 0.8677
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C6",
+   "sub_question": "S3",
+   "original": {
+    "text": "To evaluate mixture-of-experts approaches in dense information retrieval tasks, researchers employ a combination of in-domain evaluations across seven IR benchmarks and zero-shot generalizability assessments across thirteen datasets from the BEIR collection.",
+    "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "To evaluate mixture-of-experts approaches in dense information retrieval tasks, researchers employ a combination of in-domain evaluations across seven IR benchmarks and zero-shot generalizability assessments across thirteen datasets from the BEIR collection.",
+     "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+     "label": "INSUFFICIENT",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.8882,
+     "p_supported": 0.8882,
+     "nli_accepted": true,
+     "detail_supported": false,
+     "detail_issue": "abstract says three IR tasks instead of seven",
+     "accepted": false,
+     "alt_p_supported": 0.5312
+    },
+    {
+     "action": "revise",
+     "text": "SB-MoE is evaluated using in-domain evaluations across seven IR benchmarks and zero-shot generalizability assessments across thirteen datasets from the BEIR collection.",
+     "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.887,
+     "p_supported": 0.887,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.8845
+    }
+   ],
+   "final": {
+    "text": "SB-MoE is evaluated using in-domain evaluations across seven IR benchmarks and zero-shot generalizability assessments across thirteen datasets from the BEIR collection.",
+    "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+    "label": "SUPPORTED",
+    "confidence": 0.887
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C7",
+   "sub_question": "S4",
+   "original": {
+    "text": "Mixture-of-Experts (MoE) models face primary scaling limitations due to high communication overhead from all-to-all operations, which can occupy up to 47% of the total execution time in popular distributed frameworks and significantly degrade GPU utilization due to synchronous communication constraints.",
+    "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "Mixture-of-Experts (MoE) models face primary scaling limitations due to high communication overhead from all-to-all operations, which can occupy up to 47% of the total execution time in popular distributed frameworks and significantly degrade GPU utilization due to synchronous communication constraints.",
+     "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.6267,
+     "p_supported": 0.3398,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.3218
+    },
+    {
+     "action": "re-retrieve",
+     "text": "Mixture-of-Experts (MoE) models face primary scaling limitations due to high communication overhead from all-to-all operations, which can occupy up to 47% of the total execution time in popular distributed frameworks and significantly degrade GPU utilization due to synchronous communication constraints.",
+     "paper_id": "arxiv:2505.03804",
+     "label": "INSUFFICIENT",
+     "raw_label": "INSUFFICIENT",
+     "confidence": 0.6716,
+     "p_supported": 0.2289,
+     "nli_accepted": false,
+     "detail_supported": null,
+     "detail_issue": null,
+     "accepted": false,
+     "alt_p_supported": 0.129
+    },
+    {
+     "action": "revise",
+     "text": "In distributed large mixture-of-experts models, the inter-device communication of a MoE layer can occupy 47% of the time of the entire model execution.",
+     "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.9159,
+     "p_supported": 0.9159,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.9417
+    }
+   ],
+   "final": {
+    "text": "In distributed large mixture-of-experts models, the inter-device communication of a MoE layer can occupy 47% of the time of the entire model execution.",
+    "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+    "label": "SUPPORTED",
+    "confidence": 0.9159
+   },
+   "status": "verified"
+  },
+  {
+   "id": "C8",
+   "sub_question": "S4",
+   "original": {
+    "text": "The sparsely activated architecture of MoE models shifts feed-forward networks from compute-intensive to memory-intensive during inference, causing low GPU utilization and substantial data transmission overhead such as token dispatch and collaborative communication across distributed expert parallelism.",
+    "paper_id": "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6"
+   },
+   "attempts": [
+    {
+     "action": "initial",
+     "text": "The sparsely activated architecture of MoE models shifts feed-forward networks from compute-intensive to memory-intensive during inference, causing low GPU utilization and substantial data transmission overhead such as token dispatch and collaborative communication across distributed expert parallelism.",
+     "paper_id": "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6",
+     "label": "SUPPORTED",
+     "raw_label": "SUPPORTED",
+     "confidence": 0.7139,
+     "p_supported": 0.7139,
+     "nli_accepted": true,
+     "detail_supported": true,
+     "detail_issue": "",
+     "accepted": true,
+     "alt_p_supported": 0.6871
+    }
+   ],
+   "final": {
+    "text": "The sparsely activated architecture of MoE models shifts feed-forward networks from compute-intensive to memory-intensive during inference, causing low GPU utilization and substantial data transmission overhead such as token dispatch and collaborative communication across distributed expert parallelism.",
+    "paper_id": "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6",
+    "label": "SUPPORTED",
+    "confidence": 0.7139
+   },
+   "status": "verified"
+  }
+ ],
+ "references": [
+  {
+   "n": 1,
+   "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+   "citation": "Vasudev Daruvuri (2025). Understanding Mixture of Experts (MoE): A Deep Dive into Scalable AI Architecture. International Journal of Scientific Research in Computer Science Engineering and Information Technology. https://doi.org/10.32628/cseit251112164"
+  },
+  {
+   "n": 2,
+   "paper_id": "arxiv:2603.11114",
+   "citation": "Mynampati Sri Ranganadha Avinash (2026). Task-Conditioned Routing Signatures in Sparse Mixture-of-Experts Transformers. arXiv. https://arxiv.org/abs/2603.11114"
+  },
+  {
+   "n": 3,
+   "paper_id": "s2:fe100060a35c19a6c538e0453cdf3662ec015199",
+   "citation": "Chang-Xin Tian, Kun-Long Chen, Jia Liu et al. (2025). Towards Greater Leverage: Scaling Laws for Efficient Mixture-of-Experts Language Models. International Conference on Learning Representations. https://doi.org/10.48550/arXiv.2507.17702"
+  },
+  {
+   "n": 4,
+   "paper_id": "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5",
+   "citation": "Seng Pei Liew, Takuya Kato, Sho Takase (2025). Scaling Laws for Upcycling Mixture-of-Experts Language Models. International Conference on Machine Learning. https://doi.org/10.48550/arXiv.2502.03009"
+  },
+  {
+   "n": 5,
+   "paper_id": "s2:35e9a8209b20fd122afde04e92988b1f02732eda",
+   "citation": "Hamidreza Imani, Abdolah Amirany, T. El-Ghazawi (2024). Mixture of Experts with Mixture of Precisions for Tuning Quality of Service. International Conference on Rebooting Computing. https://doi.org/10.1109/ICRC64395.2024.10937027"
+  },
+  {
+   "n": 6,
+   "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+   "citation": "Effrosyni Sokli, Pranav Kasela, Georgios Peikos et al. (2025). Mixture of Experts Approaches in Dense Retrieval Tasks. 2025 IEEE/WIC International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT). https://doi.org/10.1109/WI-IAT67162.2025.00044"
+  },
+  {
+   "n": 7,
+   "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+   "citation": "Shu-Lai Zhang, Ning-Xin Zheng, Hai-Bin Lin et al. (2025). Comet: Fine-grained Computation-communication Overlapping for Mixture-of-Experts. Conference on Machine Learning and Systems. https://doi.org/10.48550/arXiv.2502.19811"
+  },
+  {
+   "n": 8,
+   "paper_id": "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6",
+   "citation": "Rui Zhu, Zi-Heng Jiang, Chao Jin et al. (2025). MegaScale-Infer: Efficient Mixture-of-Experts Model Serving with Disaggregated Expert Parallelism. Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication. https://doi.org/10.1145/3718958.3750506"
+  }
+ ],
+ "evidence_gaps": [],
+ "review": "The Mixture of Experts (MoE) architecture leverages multiple specialized experts and dynamic routing mechanisms to maintain high performance while achieving computational efficiency [1]. In sparse MoE transformers like OLMoE-1B-7B-0125-Instruct, expert routing demonstrates task-conditioned behavior; prompts in the same task category show high similarity in their routing signatures (0.8435) compared to cross-category prompts (0.6225), which enables a logistic regression classifier to attain a 92.5% cross-validated accuracy in four-way task classification [2]. \n\nMoE models enhance computational efficiency and training scaling by decoupling the total parameter count from the active computational cost via conditional routing [3]. Systematic studies indicate that MoE's computational advantage over dense models—measured by Efficiency Leverage (EL)—is governed by predictable power laws involving the expert activation ratio, total compute budget, and an optimal expert granularity range [3]. For example, an MoE pilot model with 0.85B active parameters matched a 6.1B dense model's performance on a 1T token dataset while using over 7x fewer resources [3]. Alternatively, efficient pretraining can be achieved by upcycling smaller dense models into MoEs to avoid the high costs of training from scratch, though scaling efficiency at large budgets is constrained by an interaction term between dense and upcycled training datasets [4]. \n\nAssessments of scaled MoE models, such as Mixtral 8x7B, commonly rely on token generation throughput (tokens per second) and perplexity metrics on datasets like WikiText2, PTB, and C4 [5]. Additionally, SB-MoE is evaluated using in-domain tests across seven IR benchmarks and zero-shot generalizability across thirteen BEIR collection datasets [6]. \n\nDespite these advantages, scaling MoEs introduces primary limitations, including severe communication overhead and routing instability [7, 8]. Inter-device communication within an MoE layer can consume up to 47% of the entire model's execution time in distributed large models [7]. Furthermore, the sparsely activated architecture shifts feed-forward networks from compute-intensive to memory-intensive operations during inference, leading to low GPU utilization and significant data transmission overheads related to token dispatch and collaborative communication across distributed expert parallelism [8].",
+ "stats": {
+  "claims": 8,
+  "verified": 8,
+  "unverified": 0,
+  "unchecked": 0,
+  "verified_first_try": 5,
+  "claims_retried": 3,
+  "retry_successes": 3,
+  "total_retries": 5,
+  "sub_questions_covered": 4,
+  "sub_questions": 4,
+  "invalid_citations_in_review": [],
+  "llm_requests": 12,
+  "llm_cache_hits": 1,
+  "search_requests": {
+   "s2": 13,
+   "arxiv": 2
+  },
+  "seconds": 109.0
+ },
+ "papers": {
+  "s2:164473b6c7777ad00778afca5c83592957789578": {
+   "paper_id": "s2:164473b6c7777ad00778afca5c83592957789578",
+   "title": "Parameter-Efficient Routed Fine-Tuning: Mixture-of-Experts Demands Mixture of Adaptation Modules",
+   "abstract": "Mixture-of-Experts (MoE) benefits from a dynamic routing mechanism among their specialized experts, which existing Parameter- Efficient Fine-Tuning (PEFT) strategies fail to leverage. This motivates us to investigate whether adaptation modules themselves should incorporate routing mechanisms to align with MoE's multi-expert architecture. We analyze dynamics of core components when applying PEFT to MoE language models and examine how different routing strategies affect adaptation effectiveness. Extensive experiments adapting OLMoE-1B-7B and Mixtral-8x7B on various commonsense and math reasoning tasks validate the performance and efficiency of our routed approach. We identify the optimal configurations for different scenarios and provide empirical analyses with practical insights to facilitate better PEFT and MoE applications.",
+   "year": 2025,
+   "authors": [
+    "Yi-Lun Liu",
+    "Yunpu Ma",
+    "Yuetian Lu",
+    "Shuo Chen",
+    "Zifeng Ding",
+    "Volker Tresp"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2508.02587",
+   "venue": "Conference of the European Chapter of the Association for Computational Linguistics",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2601.14050": {
+   "paper_id": "arxiv:2601.14050",
+   "title": "Understanding Multilingualism in Mixture-of-Experts LLMs: Routing Mechanism, Expert Specialization, and Layerwise Steering",
+   "abstract": "Mixture-of-Experts (MoE) architectures have shown strong multilingual capabilities, yet the internal mechanisms underlying performance gains and cross-language differences remain insufficiently understood. In this work, we conduct a systematic analysis of MoE models, examining routing behavior and expert specialization across languages and network depth. Our analysis reveals that multilingual processing in MoE models is highly structured: routing aligns with linguistic families, expert utilization follows a clear layerwise pattern, and high-resource languages rely on shared experts while low-resource languages depend more on language-exclusive experts despite weaker performance. Layerwise interventions further show that early and late MoE layers support language-specific processing, whereas middle layers serve as language-agnostic capacity hubs. Building on these insights, we propose a routing-guided steering method that adaptively guides routing behavior in middle layers toward shared experts associated with dominant languages at inference time, leading to consistent multilingual performance improvements, particularly for linguistically related language pairs. Our code is available at https://github.com/conctsai/Multilingualism-in-Mixture-of-Experts-LLMs.",
+   "year": 2026,
+   "authors": [
+    "Yuxin Chen",
+    "Zhengzhou Cai",
+    "Xiangtian Ji",
+    "Weixiang Zhao",
+    "An Zhang",
+    "Xiang Wang",
+    "Tat-Seng Chua"
+   ],
+   "url": "https://arxiv.org/abs/2601.14050",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2605.04446": {
+   "paper_id": "arxiv:2605.04446",
+   "title": "Misrouter: Exploiting Routing Mechanisms for Input-Only Attacks on Mixture-of-Experts LLMs",
+   "abstract": "Mixture-of-Experts (MoE) architectures have emerged as a leading paradigm for scaling large language models through sparse, routing-based computation. However, this design introduces a new attack surface: the routing mechanism that determines which experts process each input. Prior work shows that manipulating routing can bypass safety alignment, but existing attacks require model modification and thus apply only to locally deployed models. By contrast, real-world LLM services are remotely hosted and accessible only through input queries. This raises a fundamental question: can MoE routing be exploited through input-only attacks to induce stronger unsafe behaviors in real-world services? Our key insight is to optimize attacks in a white-box setting on open-source surrogate MoE models and transfer the resulting adversarial inputs to public API services within the same model family. This setting presents three main challenges: routing can be influenced only indirectly through input perturbations, routing control and output generation are tightly coupled, and even a successful safety bypass may still produce low-quality responses. To address these challenges, we propose Misrouter, an input-only attack framework that jointly targets routing behavior and expert functionality. Misrouter identifies weakly aligned experts that are willing to produce target harmful content by analyzing expert activations under harmful queries paired with unsafe continuations. It then optimizes adversarial inputs to steer routing toward these experts and away from strongly aligned ones. It further biases routing toward highly capable general-purpose experts identified from benign question-answering tasks. Finally, because routing and output objectives can conflict, Misrouter uses a two-phase optimization strategy that first steers routing and then optimizes harmful outputs while preserving routing stability.",
+   "year": 2026,
+   "authors": [
+    "Zekun Fei",
+    "Zihao Wang",
+    "Weijie Liu",
+    "Ruiqi He",
+    "Jianing Geng",
+    "Zheli Liu",
+    "XiaoFeng Wang"
+   ],
+   "url": "https://arxiv.org/abs/2605.04446",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:eb66e08e81409897d4b82e92eb623a9689b99082": {
+   "paper_id": "s2:eb66e08e81409897d4b82e92eb623a9689b99082",
+   "title": "Understanding Mixture of Experts (MoE): A Deep Dive into Scalable AI Architecture",
+   "abstract": "This comprehensive article delves into the Mixture of Experts (MoE) architecture, a revolutionary approach to building scalable artificial intelligence systems. The article examines how MoE departs from traditional monolithic neural networks by employing multiple specialized experts and dynamic routing mechanisms. Through analysis of various implementations and applications, the article demonstrates MoE's effectiveness in achieving computational efficiency, handling diverse tasks, and maintaining performance while reducing resource requirements. The investigation covers the fundamental architecture, gating mechanisms, technical implementation challenges, and real-world applications across domains including language processing, computer vision, and medical imaging. The article also addresses critical aspects of training complexity, load balancing strategies, and future directions in automated architecture search and efficient training methods.",
+   "year": 2025,
+   "authors": [
+    "Vasudev Daruvuri"
+   ],
+   "url": "https://doi.org/10.32628/cseit251112164",
+   "venue": "International Journal of Scientific Research in Computer Science Engineering and Information Technology",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2603.11114": {
+   "paper_id": "arxiv:2603.11114",
+   "title": "Task-Conditioned Routing Signatures in Sparse Mixture-of-Experts Transformers",
+   "abstract": "Sparse Mixture-of-Experts (MoE) architectures enable efficient scaling of large language models through conditional computation, yet the routing mechanisms responsible for expert selection remain poorly understood. In this work, we introduce routing signatures, a vector representation summarizing expert activation patterns across layers for a given prompt, and use them to study whether MoE routing exhibits task-conditioned structure. Using OLMoE-1B-7B-0125-Instruct as an empirical testbed, we show that prompts from the same task category induce highly similar routing signatures, while prompts from different categories exhibit substantially lower similarity. Within-category routing similarity (0.8435 +/- 0.0879) significantly exceeds across-category similarity (0.6225 +/- 0.1687), corresponding to Cohen's d = 1.44. A logistic regression classifier trained solely on routing signatures achieves 92.5% +/- 6.1% cross-validated accuracy on four-way task classification. To ensure statistical validity, we introduce permutation and load-balancing baselines and show that the observed separation is not explained by sparsity or balancing constraints alone. We further analyze layer-wise signal strength and low-dimensional projections of routing signatures, finding that task structure becomes increasingly apparent in deeper layers. These results suggest that routing in sparse transformers is not merely a balancing mechanism, but a measurable task-sensitive component of conditional computation. We release MOE-XRAY, a lightweight toolkit for routing telemetry and analysis.",
+   "year": 2026,
+   "authors": [
+    "Mynampati Sri Ranganadha Avinash"
+   ],
+   "url": "https://arxiv.org/abs/2603.11114",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5": {
+   "paper_id": "s2:217430d40cb54ddd29b6f5f13e78ad1899865ca5",
+   "title": "Scaling Laws for Upcycling Mixture-of-Experts Language Models",
+   "abstract": "Pretraining large language models (LLMs) is resource-intensive, often requiring months of training time even with high-end GPU clusters. There are two approaches of mitigating such computational demands: reusing smaller models to train larger ones (upcycling), and training computationally efficient models like mixture-of-experts (MoE). In this paper, we study the upcycling of LLMs to MoE models, of which the scaling behavior remains underexplored. Through extensive experiments, we identify empirical scaling laws that describe how performance depends on dataset size and model configuration. Particularly, we show that, while scaling these factors improves performance, there is a novel interaction term between the dense and upcycled training dataset that limits the efficiency of upcycling at large computational budgets. Based on these findings, we provide guidance to scale upcycling, and establish conditions under which upcycling outperforms from-scratch trainings within budget constraints.",
+   "year": 2025,
+   "authors": [
+    "Seng Pei Liew",
+    "Takuya Kato",
+    "Sho Takase"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2502.03009",
+   "venue": "International Conference on Machine Learning",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2601.15021": {
+   "paper_id": "arxiv:2601.15021",
+   "title": "Mixture-of-Experts Models in Vision: Routing, Optimization, and Generalization",
+   "abstract": "Mixture-of-Experts (MoE) architectures enable conditional computation by routing inputs to multiple expert subnetworks and are often motivated as a mechanism for scaling large language models. In this project, we instead study MoE behavior in an image classification setting, focusing on predictive performance, expert utilization, and generalization. We compare dense, SoftMoE, and SparseMoE classifier heads on the CIFAR10 dataset under comparable model capacity. Both MoE variants achieve slightly higher validation accuracy than the dense baseline while maintaining balanced expert utilization through regularization, avoiding expert collapse. To analyze generalization, we compute Hessian-based sharpness metrics at convergence, including the largest eigenvalue and trace of the loss Hessian, evaluated on both training and test data. We find that SoftMoE exhibits higher sharpness by these metrics, while Dense and SparseMoE lie in a similar curvature regime, despite all models achieving comparable generalization performance. Complementary loss surface perturbation analyses reveal qualitative differences in non-local behavior under finite parameter perturbations between dense and MoE models, which help contextualize curvature-based measurements without directly explaining validation accuracy. We further evaluate empirical inference efficiency and show that naively implemented conditional routing does not yield inference speedups on modern hardware at this scale, highlighting the gap between theoretical and realized efficiency in sparse MoE models.",
+   "year": 2026,
+   "authors": [
+    "Adam Rokah",
+    "Daniel Veress",
+    "Caleb Caulk",
+    "Sourav Sharan"
+   ],
+   "url": "https://arxiv.org/abs/2601.15021",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:81c8ef664f6fb914963403aa370f321f2010f8f1": {
+   "paper_id": "s2:81c8ef664f6fb914963403aa370f321f2010f8f1",
+   "title": "Discovering Important Experts for Mixture-of-Experts Models Pruning Through a Theoretical Perspective",
+   "abstract": ". Abstract Mixture-of-Experts (MoE) architectures enable efficient scaling of large language models but face prohibitive memory demands due to massive parameterization. Existing pruning methods rely on heuristic metrics or impractical enumeration of expert subsets, leading to suboptimal performance or scalability. In this paper, we propose Shapley-MoE, an efficient pruning method for MoE models inspired by cooperative game theory. By quantifying each expert’s contribution via Shapley value, our method identifies important experts without exhaustive combination evaluations. To overcome the NP-hard complexity of exact Shapley computation, we introduce a Monte Carlo sampling strategy for efficient approximation that reduces complexity to quadratic time. However, vanilla Monte Carlo sampling still faces issues of insufficient estimation accuracy and low sampling efficiency. To address these issues, we further propose two novel methods to improve sampling accuracy and efficiency: (1) Early Truncation, which early terminates unstable sampling steps caused by overly small expert subsets, and (2) Router-Guided Importance Sampling, which prioritize sampling important expert subsets using gating activation probabilities. Both theoretical and experimental analyses show that both methods can accelerate Shapley value estimation and improve accuracy. Extensive empirical evaluations demonstrate that our pruned MoE models outperform existing expert pruning methods. Notably, when applied to the Qwen2-57B-A14B model, our method reduces the number of experts by 25 % with only a 0.92 increase in perplexity and over 96.4 % of the average zero-shot accuracy is maintained.",
+   "year": 2025,
+   "authors": [
+    "Wei-Zhong Huang",
+    "Yuxin Zhang",
+    "Xia-Wu Zheng",
+    "Fei Chao",
+    "Rongrong Ji",
+    "Liu-Juan Cao"
+   ],
+   "url": "https://doi.org/10.52202/085713-4538",
+   "venue": "Neural Information Processing Systems",
+   "source": "semantic_scholar"
+  },
+  "s2:fe100060a35c19a6c538e0453cdf3662ec015199": {
+   "paper_id": "s2:fe100060a35c19a6c538e0453cdf3662ec015199",
+   "title": "Towards Greater Leverage: Scaling Laws for Efficient Mixture-of-Experts Language Models",
+   "abstract": "Mixture-of-Experts (MoE) has become a dominant architecture for scaling Large Language Models (LLMs) efficiently by decoupling total parameters from computational cost. However, this decoupling creates a critical challenge: predicting the model capacity of a given MoE configurations (e.g., expert activation ratio and granularity) remains an unresolved problem. To address this gap, we introduce Efficiency Leverage (EL), a metric quantifying the computational advantage of an MoE model over a dense equivalent. We conduct a large-scale empirical study, training over 300 models up to 28B parameters, to systematically investigate the relationship between MoE architectural configurations and EL. Our findings reveal that EL is primarily driven by the expert activation ratio and the total compute budget, both following predictable power laws, while expert granularity acts as a non-linear modulator with a clear optimal range. We integrate these discoveries into a unified scaling law that accurately predicts the EL of an MoE architecture based on its configuration. To validate our derived scaling laws, we designed and trained Ling-mini-beta, a pilot model for Ling-2.0 series with only 0.85B active parameters, alongside a 6.1B dense model for comparison. When trained on an identical 1T high-quality token dataset, Ling-mini-beta matched the performance of the 6.1B dense model while consuming over 7x fewer computational resources, thereby confirming the accuracy of our scaling laws. This work provides a principled and empirically-grounded foundation for the scaling of efficient MoE models.",
+   "year": 2025,
+   "authors": [
+    "Chang-Xin Tian",
+    "Kun-Long Chen",
+    "Jia Liu",
+    "Zi-Qi Liu",
+    "Zhiqiang Zhang",
+    "Jun Zhou"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2507.17702",
+   "venue": "International Conference on Learning Representations",
+   "source": "semantic_scholar"
+  },
+  "s2:c69a7ba7af70d689689b58c78b712887d9c65e0a": {
+   "paper_id": "s2:c69a7ba7af70d689689b58c78b712887d9c65e0a",
+   "title": "Every Expert Matters: Towards Effective Knowledge Distillation for Mixture-of-Experts Language Models",
+   "abstract": "With the emergence of Mixture-of-Experts (MoE), the efficient scaling of model size has accelerated the development of large language models in recent years. However, their high memory requirements prevent their use in resource-constrained environments. While knowledge distillation (KD) has been a proven method for model compression, its application to MoE teacher models remains underexplored. Through our investigation, we discover that non-activated experts in MoE models possess valuable knowledge that benefits student models. We further demonstrate that existing KD methods are not optimal for compressing MoE models, as they fail to leverage this knowledge effectively. To address this, we propose two intuitive MoE-specific KD methods for the first time: Knowledge Augmentation (KA) and Student-Aware Router (SAR), both designed to effectively extract knowledge from all experts. Specifically, KA augments knowledge by sampling experts multiple times, while SAR uses all experts and adjusts the expert weights through router training to provide optimal knowledge. Extensive experiments show that our methods outperform conventional KD methods, demonstrating their effectiveness for MoE teacher models.",
+   "year": 2025,
+   "authors": [
+    "Gyeongman Kim",
+    "Gyouk Chu",
+    "Eunho Yang"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2502.12947",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:35e9a8209b20fd122afde04e92988b1f02732eda": {
+   "paper_id": "s2:35e9a8209b20fd122afde04e92988b1f02732eda",
+   "title": "Mixture of Experts with Mixture of Precisions for Tuning Quality of Service",
+   "abstract": "The increasing demand for deploying large Mixture-of-Experts (MoE) models in resource-constrained environments necessitates efficient approaches to address their high memory and computational requirements challenges. Moreover, given that tasks come in different user-defined constraints and the available resources change over time in multi-tenant environments, it is necessary to design an approach which provides a flexible configuration space. This paper presents an adaptive serving approach for the efficient deployment of MoE models, capitalizing on partial quantization of the experts. By dynamically determining the number of quantized experts and their distribution across CPU and GPU, our approach explores the Pareto frontier and offers a fine-grained range of configurations for tuning throughput and model quality. Our evaluation on an NVIDIA A100 GPU using a Mixtral 8x7B MoE model for three language modelling benchmarks demonstrates that the throughput of token generation can be adjusted from 0.63 to 13.00 token per second. This enhancement comes with a marginal perplexity increase of 3.81 to 4.00, 13.59 to 14.17, and 7.24 to 7.40 for WikiText2, PTB, and C4 datasets respectively under maximum quantization. These results highlight the practical applicability of our approach in dynamic and accuracy-sensitive applications where both memory usage and output quality are important.",
+   "year": 2024,
+   "authors": [
+    "Hamidreza Imani",
+    "Abdolah Amirany",
+    "T. El-Ghazawi"
+   ],
+   "url": "https://doi.org/10.1109/ICRC64395.2024.10937027",
+   "venue": "International Conference on Rebooting Computing",
+   "source": "semantic_scholar"
+  },
+  "s2:6a02f6a421f13756733a6e8b9619d458b5babc80": {
+   "paper_id": "s2:6a02f6a421f13756733a6e8b9619d458b5babc80",
+   "title": "Mixture of Experts Approaches in Dense Retrieval Tasks",
+   "abstract": "Dense Retrieval Models (DRMs) are a prominent development in Information Retrieval (IR). A key challenge with these neural Transformer-based models is that they often struggle to generalize beyond the specific tasks and domains they were trained on. To address this challenge, prior research in IR incorporated the Mixture-of-Experts (MoE) framework within each Transformer layer of a DRM, which, though effective, substantially increased the number of additional parameters. In this paper, we propose a more efficient design, which introduces a single MoE block (SB-MoE) after the final Transformer layer. To assess the retrieval effectiveness of SB-MoE, we perform an empirical evaluation across three IR tasks. Our experiments involve two evaluation setups, aiming to assess both in-domain effectiveness and the model's zero-shot generalizability. In the first setup, we fine-tune SB-MoE with four different underlying DRMs on seven IR benchmarks and evaluate them on their respective test sets. In the second setup, we fine-tune SB-MoE on MSMARCO and perform zero-shot evaluation on thirteen BEIR datasets. Additionally, we perform further experiments to analyze the model's dependency on its hyperparameters (i.e., the number of employed and activated experts) and investigate how this variation affects SB-MoE's performance. The obtained results show that SB-MoE is particularly effective for DRMs with lightweight base models, such as TinyBERT and BERT-Small, consistently exceeding standard model fine-tuning across benchmarks. For DRMs with more parameters, such as BERT-Base and Contriever, our model requires a larger number of training samples to achieve improved retrieval performance. Our code is available online at: https://github.com/FaySokli/SB-MoE.",
+   "year": 2025,
+   "authors": [
+    "Effrosyni Sokli",
+    "Pranav Kasela",
+    "Georgios Peikos",
+    "G. Pasi"
+   ],
+   "url": "https://doi.org/10.1109/WI-IAT67162.2025.00044",
+   "venue": "2025 IEEE/WIC International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2603.26734": {
+   "paper_id": "arxiv:2603.26734",
+   "title": "Mixture of Experts with Soft Nearest Neighbor Loss: Resolving Expert Collapse via Representation Disentanglement",
+   "abstract": "The Mixture-of-Experts (MoE) model uses a set of expert networks that specialize on subsets of a dataset under the supervision of a gating network. A common issue in MoE architectures is ``expert collapse'' where overlapping class boundaries in the raw input feature space cause multiple experts to learn redundant representations, thus forcing the gating network into rigid routing to compensate. We propose an enhanced MoE architecture that utilizes a feature extractor network optimized using Soft Nearest Neighbor Loss (SNNL) prior to feeding input features to the gating and expert networks. By pre-conditioning the latent space to minimize distances among class-similar data points, we resolve structural expert collapse which results to experts learning highly orthogonal weights. We employ Expert Specialization Entropy and Pairwise Embedding Similarity to quantify this dynamic. We evaluate our experimental approach across four benchmark image classification datasets (MNIST, FashionMNIST, CIFAR10, and CIFAR100), and we show our SNNL-augmented MoE models demonstrate structurally diverse experts which allow the gating network to adopt a more flexible routing strategy. This paradigm significantly improves classification accuracy on the FashionMNIST, CIFAR10, and CIFAR100 datasets.",
+   "year": 2026,
+   "authors": [
+    "Abien Fred Agarap",
+    "Arnulfo P. Azcarraga"
+   ],
+   "url": "https://arxiv.org/abs/2603.26734",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2211.08253": {
+   "paper_id": "arxiv:2211.08253",
+   "title": "HMOE: Hypernetwork-based Mixture of Experts for Domain Generalization",
+   "abstract": "Due to domain shifts, machine learning systems typically struggle to generalize well to new domains that differ from those of training data, which is what domain generalization (DG) aims to address. Although a variety of DG methods have been proposed, most of them fall short in interpretability and require domain labels, which are not available in many real-world scenarios. This paper presents a novel DG method, called HMOE: Hypernetwork-based Mixture of Experts (MoE), which does not rely on domain labels and is more interpretable. MoE proves effective in identifying heterogeneous patterns in data. For the DG problem, heterogeneity arises exactly from domain shifts. HMOE employs hypernetworks taking vectors as input to generate the weights of experts, which promotes knowledge sharing among experts and enables the exploration of their similarities in a low-dimensional vector space. We benchmark HMOE against other DG methods under a fair evaluation framework -- DomainBed. Our extensive experiments show that HMOE can effectively separate mixed-domain data into distinct clusters that are surprisingly more consistent with human intuition than original domain labels. Using self-learned domain information, HMOE achieves state-of-the-art results on most datasets and significantly surpasses other DG methods in average accuracy across all datasets.",
+   "year": 2022,
+   "authors": [
+    "Jingang Qu",
+    "Thibault Faney",
+    "Ze Wang",
+    "Patrick Gallinari",
+    "Soleiman Yousef",
+    "Jean-Charles de Hemptinne"
+   ],
+   "url": "https://arxiv.org/abs/2211.08253",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:1806.01531": {
+   "paper_id": "arxiv:1806.01531",
+   "title": "Deep Mixture of Experts via Shallow Embedding",
+   "abstract": "Larger networks generally have greater representational power at the cost of increased computational complexity. Sparsifying such networks has been an active area of research but has been generally limited to static regularization or dynamic approaches using reinforcement learning. We explore a mixture of experts (MoE) approach to deep dynamic routing, which activates certain experts in the network on a per-example basis. Our novel DeepMoE architecture increases the representational power of standard convolutional networks by adaptively sparsifying and recalibrating channel-wise features in each convolutional layer. We employ a multi-headed sparse gating network to determine the selection and scaling of channels for each input, leveraging exponential combinations of experts within a single convolutional network. Our proposed architecture is evaluated on four benchmark datasets and tasks, and we show that Deep-MoEs are able to achieve higher accuracy with lower computation than standard convolutional networks.",
+   "year": 2018,
+   "authors": [
+    "Xin Wang",
+    "Fisher Yu",
+    "Lisa Dunlap",
+    "Yi-An Ma",
+    "Ruth Wang",
+    "Azalia Mirhoseini",
+    "Trevor Darrell",
+    "Joseph E. Gonzalez"
+   ],
+   "url": "https://arxiv.org/abs/1806.01531",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "s2:4dbfffe3a18177b7dab1ba50257cd0c452a16509": {
+   "paper_id": "s2:4dbfffe3a18177b7dab1ba50257cd0c452a16509",
+   "title": "Optimizing Mixture-of-Experts Inference Time Combining Model Deployment and Communication Scheduling",
+   "abstract": "As machine learning models scale in size and complexity, their computational requirements become a significant barrier. Mixture-of-Experts (MoE) models alleviate this issue by selectively activating relevant experts. Despite this, MoE models are hindered by high communication overhead from all-to-all operations, low GPU utilization due to the synchronous communication constraint, and complications from heterogeneous GPU environments. This paper presents Aurora, which optimizes both model deployment and all-to-all communication scheduling to address these challenges in MoE inference. Aurora achieves minimal communication times by strategically ordering token transmissions in all-to-all communications. It improves GPU utilization by colocating experts from different models on the same device, avoiding the limitations of synchronous all-to-all communication. We analyze Aurora's optimization strategies theoretically across four common GPU cluster settings: exclusive vs. colocated models on GPUs, and homogeneous vs. heterogeneous GPUs. Aurora provides optimal solutions for three cases, and for the remaining NP-hard scenario, it offers a polynomial-time sub-optimal solution with only a 1.07x degradation from the optimal. Aurora is the first approach to minimize MoE inference time via optimal model deployment and communication scheduling across various scenarios. Evaluations demonstrate that Aurora significantly accelerates inference, achieving speedups of up to 2.38x in homogeneous clusters and 3.54x in heterogeneous environments. Moreover, Aurora enhances GPU utilization by up to 1.5x compared to existing methods.",
+   "year": 2024,
+   "authors": [
+    "Jia-Long Li",
+    "Shreyansh Tripathi",
+    "Lakshay Rastogi",
+    "Yi-Ming Lei",
+    "Rui Pan",
+    "Yi-Ting Xia"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2410.17043",
+   "venue": "arXiv.org",
+   "source": "semantic_scholar"
+  },
+  "s2:aeeb0ffcd74bf5df314008f699b026a1e7398b69": {
+   "paper_id": "s2:aeeb0ffcd74bf5df314008f699b026a1e7398b69",
+   "title": "Optimizing Mixture-of-Experts Inference Time via Model Deployment and Communication Scheduling",
+   "abstract": "As machine learning models scale in size and com plexity, their computational requirements become a significant barrier. Mixture-of-Experts (MoE) models alleviate this issue by selectively activating relevant experts. Despite this, MoE models are hindered by high communication overhead from all-to-all operations, low GPU utilization, and complications from heterogeneous GPU environments. This paper presents Comet, which optimizes both model deployment and all-to-all communication scheduling to address these challenges in MoE inference. Comet achieves minimal communication times by strategically ordering token transmissions in all-to-all communications. It improves GPU utilization by colocating experts from different models on the same device, avoiding the limitations of all-to-all communication. We analyze Comet’s optimization strategies theoretically across four common GPU cluster settings: exclusive vs. colocated models on GPUs, and homogeneous vs. heterogeneous GPUs. Comet provides optimal solutions for three cases, and for the remaining NP-hard scenario, it offers a polynomial-time sub-optimal solution with only a <inline-formula> <tex-math notation=\"LaTeX\">$1.09\\times $ </tex-math></inline-formula> degradation from the optimal, as shown in the simulation results. Comet is the first approach to minimize MoE inference time via optimal model deployment and communication scheduling across various scenarios. Evaluations demonstrate that Comet significantly accelerates inference, achieving speedups of up to <inline-formula> <tex-math notation=\"LaTeX\">$2.63\\times $ </tex-math></inline-formula> in homogeneous clusters and <inline-formula> <tex-math notation=\"LaTeX\">$2.91\\times $ </tex-math></inline-formula> in heterogeneous environments. Moreover, Comet enhances GPU utilization by up to <inline-formula> <tex-math notation=\"LaTeX\">$2.38\\times $ </tex-math></inline-formula> compared to existing methods.",
+   "year": 2026,
+   "authors": [
+    "Jia-Long Li",
+    "Shreyansh Tripathi",
+    "Lakshay Rastogi",
+    "Yi-Ming Lei",
+    "Rui Pan",
+    "Yi-Ting Xia"
+   ],
+   "url": "https://doi.org/10.1109/TON.2025.3645806",
+   "venue": "IEEE Transactions on Networking",
+   "source": "semantic_scholar"
+  },
+  "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae": {
+   "paper_id": "s2:aa2b7484510e3a228814c23a0a5a94c9367e14ae",
+   "title": "Comet: Fine-grained Computation-communication Overlapping for Mixture-of-Experts",
+   "abstract": "Mixture-of-experts (MoE) has been extensively employed to scale large language models to trillion-plus parameters while maintaining a fixed computational cost. The development of large MoE models in the distributed scenario encounters the problem of large communication overhead. The inter-device communication of a MoE layer can occupy 47% time of the entire model execution with popular models and frameworks. Therefore, existing methods suggest the communication in a MoE layer to be pipelined with the computation for overlapping. However, these coarse grained overlapping schemes introduce a notable impairment of computational efficiency and the latency concealing is sub-optimal. To this end, we present COMET, an optimized MoE system with fine-grained communication-computation overlapping. Leveraging data dependency analysis and task rescheduling, COMET achieves precise fine-grained overlapping of communication and computation. Through adaptive workload assignment, COMET effectively eliminates fine-grained communication bottlenecks and enhances its adaptability across various scenarios. Our evaluation shows that COMET accelerates the execution of a single MoE layer by $1.96\\times$ and for end-to-end execution, COMET delivers a $1.71\\times$ speedup on average. COMET has been adopted in the production environment of clusters with ten-thousand-scale of GPUs, achieving savings of millions of GPU hours.",
+   "year": 2025,
+   "authors": [
+    "Shu-Lai Zhang",
+    "Ning-Xin Zheng",
+    "Hai-Bin Lin",
+    "Zi-Heng Jiang",
+    "Wenlei Bao",
+    "Chengquan Jiang",
+    "Qi Hou",
+    "Wei-Hao Cui",
+    "Si-Ze Zheng",
+    "Li-Wen Chang",
+    "Quan Chen",
+    "Xin Liu"
+   ],
+   "url": "https://doi.org/10.48550/arXiv.2502.19811",
+   "venue": "Conference on Machine Learning and Systems",
+   "source": "semantic_scholar"
+  },
+  "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6": {
+   "paper_id": "s2:d5375b189f44a6abbdd75f9236636eb4420bd2d6",
+   "title": "MegaScale-Infer: Efficient Mixture-of-Experts Model Serving with Disaggregated Expert Parallelism",
+   "abstract": "Mixture-of-Experts (MoE) showcases tremendous potential to scale large language models (LLMs) with enhanced performance and reduced computational complexity. However, its sparsely activated architecture shifts feed-forward networks (FFNs) from being compute-intensive to memory-intensive during inference, leading to substantially lower GPU utilization and increased operational costs. We present MegaScale-Infer, an efficient and cost-effective system for serving large-scale MoE models. MegaScale-Infer disaggregates attention and FFN modules within each model layer, enabling independent scaling, tailored parallelism strategies, and heterogeneous deployment for both modules. To fully exploit disaggregation in the presence of MoE's sparsity, MegaScale-Infer introduces ping-pong pipeline parallelism, which partitions a request batch into micro-batches and shuttles them between attention and FFNs for inference. Combined with distinct model parallelism for each module, MegaScale-Infer effectively hides communication overhead and maximizes GPU utilization. To adapt to disaggregated attention and FFN modules and minimize data transmission overhead (e.g., token dispatch), MegaScale-Infer provides a high-performance M2N communication library that eliminates unnecessary GPU-to-CPU data copies, group initialization overhead, and GPU synchronization. Experimental results indicate that MegaScale-Infer achieves up to 1.90× higher per-GPU throughput than state-of-the-art solutions.",
+   "year": 2025,
+   "authors": [
+    "Rui Zhu",
+    "Zi-Heng Jiang",
+    "Chao Jin",
+    "Peng Wu",
+    "Cesar A. Stuardo",
+    "Dong-Yang Wang",
+    "Xin-Lei Zhang",
+    "Hua-Ping Zhou",
+    "Hao-Ran Wei",
+    "Yang Cheng",
+    "Jianzhe Xiao",
+    "Xin-Yi Zhang",
+    "Ling-Jun Liu",
+    "Hai-Bin Lin",
+    "Li-Wen Chang",
+    "Jia-Jun Ye",
+    "Xiao Yu",
+    "Xuazhe Liu",
+    "Xin Jin",
+    "Xin Liu"
+   ],
+   "url": "https://doi.org/10.1145/3718958.3750506",
+   "venue": "Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+   "source": "semantic_scholar"
+  },
+  "arxiv:2505.13345": {
+   "paper_id": "arxiv:2505.13345",
+   "title": "Occult: Optimizing Collaborative Communication across Experts for Accelerated Parallel MoE Training and Inference",
+   "abstract": "Mixture-of-experts (MoE) architectures could achieve impressive computational efficiency with expert parallelism, which relies heavily on all-to-all communication across devices. Unfortunately, such communication overhead typically constitutes a significant portion of the total runtime, hampering the scalability of distributed training and inference for modern MoE models (consuming over $40\\%$ runtime in large-scale training). In this paper, we first define collaborative communication to illustrate this intrinsic limitation, and then propose system- and algorithm-level innovations to reduce communication costs. Specifically, given a pair of experts co-activated by one token, we call them \"collaborated\", which comprises $2$ cases as intra- and inter-collaboration, depending on whether they are kept on the same device. Our pilot investigations reveal that augmenting the proportion of intra-collaboration can accelerate expert parallelism at scale. It motivates us to strategically optimize collaborative communication for accelerated MoE training and inference, dubbed Occult. Our designs are capable of either delivering exact results with reduced communication cost or controllably minimizing the cost with collaboration pruning, materialized by modified fine-tuning. Comprehensive experiments on various MoE-LLMs demonstrate that Occult can be faster than popular state-of-the-art inference or training frameworks (more than $1.5\\times$ speed up across multiple tasks and models) with comparable or superior quality compared to the standard fine-tuning. Code is available at $\\href{https://github.com/UNITES-Lab/Occult}{https://github.com/UNITES-Lab/Occult}$.",
+   "year": 2025,
+   "authors": [
+    "Shuqing Luo",
+    "Pingzhi Li",
+    "Jie Peng",
+    "Hanrui Wang",
+    "Yang",
+    "Zhao",
+    "Yu",
+    "Cao",
+    "Yu Cheng",
+    "Tianlong Chen"
+   ],
+   "url": "https://arxiv.org/abs/2505.13345",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2604.25578": {
+   "paper_id": "arxiv:2604.25578",
+   "title": "Marco-MoE: Open Multilingual Mixture-of-Expert Language Models with Efficient Upcycling",
+   "abstract": "We present Marco-MoE, a suite of fully open multilingual sparse Mixture-of-Experts (MoE) models. Marco-MoE features a highly sparse design in which only around 5\\% of the total parameters are activated per input token. This extreme sparsity, combined with upcycling from dense models, enables efficient pre-training on 5T tokens. Our models surpass similarly-sized competitors on English and multilingual benchmarks, achieving a best-in-class performance-to-compute ratio. We further post-train these models to create Marco-MoE-\\textsc{Instruct} variants, which surpass the performance of competing models possessing $3$--$14\\times$ more activated parameters. Our analysis reveals that Marco-MoE learns structured expert activation patterns shared across related languages, while maintaining highly specialized utilization for linguistically isolated ones. We further show that Marco-MoE allows for scalable language expansion without the interference typical of dense models. To support the community, we disclose our full training datasets, recipes, and model weights.",
+   "year": 2026,
+   "authors": [
+    "Fan Jiang",
+    "Yu Zhao",
+    "Chenyang Lyu",
+    "Tianqi Shi",
+    "Yichao Du",
+    "Feihu Jiang",
+    "Longyue Wang",
+    "Weihua Luo"
+   ],
+   "url": "https://arxiv.org/abs/2604.25578",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2610.19232": {
+   "paper_id": "arxiv:2610.19232",
+   "title": "Spectral-MoE: Heterogeneous Per-Layer Expert Utilization in Dense-to-MoE Conversion",
+   "abstract": "Large language models impose substantial memory demands and arithmetic costs during inference. Dense-to-mixture-of-experts (MoE) conversion is a model optimization technique that aims to reduce these arithmetic costs. Dense-to-MoE conversion partitions pretrained feed-forward network (FFN) neurons into experts and selects a subset for each token. Leading methods fall into two categories: analytic methods produce a converted model quickly using heuristics, while learning methods produce a model much more slowly by optimizing via gradients. Both approaches, however, fix the same active expert count, or \"utilization,\" at every layer. We introduce Spectral-MoE, which learns to allocate a utilization budget heterogeneously across layers. Its name draws a metaphor between separating a dense FFN into experts and separating a light beam into its spectrum. Spectral-MoE consists of two distinct approaches: a static approach that uses a single per-layer scalar which is shared across tokens, and a dynamic approach which emits a per-token schedule. We demonstrate that both allocators improve performance over uniform on both the analytic-based and learning-based SOTA dense-to-MoE methods. At 25% FFN utilization, dynamic allocation reduces WikiText-2 perplexity relative to uniform by 1.04, 2.96, and 2.71 points on the learned base for Llama-2-7B, Llama-3-8B, and Qwen2.5-7B, respectively. The corresponding reductions on the analytic base are 2.45, 6.26, and 2.17 points. On the learned base, dynamic allocation improves six-task mean accuracy over uniform by an average of 1.5, 4.2, and 3.6 percentage points across the three models at FFN utilizations of 12.5%, 25%, and 50%, respectively. These results establish per-layer expert utilization as a novel optimization axis in dense-to-MoE conversion.",
+   "year": 2026,
+   "authors": [
+    "Zachary Broveak",
+    "Christian Kubicka",
+    "Thierry Tambe"
+   ],
+   "url": "https://arxiv.org/abs/2610.19232",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2410.17954": {
+   "paper_id": "arxiv:2410.17954",
+   "title": "ExpertFlow: Efficient Mixture-of-Experts Inference via Predictive Expert Caching and Token Scheduling",
+   "abstract": "Sparse Mixture-of-Experts (MoE) models can outperform dense large language models at similar computation by activating only a small set of experts per token. However, stacking many expert modules introduces substantial parameter memory, which makes MoE models difficult to deploy in memory-constrained environments such as single-GPU devices. Offloading alleviates this issue by storing inactive experts in CPU memory and loading them on demand, but existing methods remain limited: static caches disregard input-dependent routing, and methods that train separate models to predict expert usage ahead of time are often inaccurate or require significant training cost. We propose ExpertFlow, a lightweight MoE inference system that addresses this routing dependency through three coordinated components: 1) a transformer-based routing path predictor that estimates expert usage across all MoE layers in a single forward pass, 2) a token scheduler that groups tokens with similar predicted routes to improve expert utilization, and 3) a predictive expert cache that loads only the required experts while correcting mispredictions at runtime. Together, these components enable efficient expert loading and execution, reducing GPU memory usage by up to 93.72% and improving inference throughput by up to 10x over strong offloading baselines on a single GPU.",
+   "year": 2024,
+   "authors": [
+    "Xin He",
+    "Shunkang Zhang",
+    "Kaijie Tang",
+    "Shaohuai Shi",
+    "Yuxin Wang",
+    "Zihao Zeng",
+    "Zhenheng Tang",
+    "Xiaowen Chu",
+    "Haiyan Yin",
+    "Ivor W. Tsang",
+    "Yew Soon Ong"
+   ],
+   "url": "https://arxiv.org/abs/2410.17954",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2509.25041": {
+   "paper_id": "arxiv:2509.25041",
+   "title": "GRACE-MoE: Grouping and Replication with Locality-Aware Routing for Efficient Distributed MoE Inference",
+   "abstract": "Sparse Mixture of Experts (SMoE) enables scalable parameter growth in large language models (LLMs) by selectively activating a subset of experts, and its large parameter count necessitates distributed deployment for inference. However, distributed inference faces a critical dilemma: although communication overhead constitutes the primary bottleneck, reducing it often exacerbates computational load imbalance, leading to resource waste. In this paper, we present GRACE-MoE, which stands for Grouping and Replication with Locality-Aware Routing for SMoE inference. GRACE-MoE is a lossless co-optimization framework that integrates expert grouping to reduce communication and dynamic replication to correct load skew, together with locality-aware routing to resolve replica selection. To underpin this coordinated optimization in multi-node settings, GRACE-MoE adopts a hierarchical sparse communication design that reduces cross-node traffic while implicitly aligning execution across nodes, thereby mitigating synchronization overhead. Experiments on diverse models and multi-node, multi-GPU environments demonstrate that GRACE-MoE efficiently reduces end-to-end inference latency, achieving up to 4.66x speedup over existing systems, and the code will be released upon acceptance.",
+   "year": 2025,
+   "authors": [
+    "Yu Han",
+    "Lehan Pan",
+    "Jie Peng",
+    "Ziyang Tao",
+    "Hanqi Zhu",
+    "Wuyang Zhang",
+    "Yanyong Zhang"
+   ],
+   "url": "https://arxiv.org/abs/2509.25041",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2505.03804": {
+   "paper_id": "arxiv:2505.03804",
+   "title": "MoEQuant: Enhancing Quantization for Mixture-of-Experts Large Language Models via Expert-Balanced Sampling and Affinity Guidance",
+   "abstract": "Mixture-of-Experts (MoE) large language models (LLMs), which leverage dynamic routing and sparse activation to enhance efficiency and scalability, have achieved higher performance while reducing computational costs. However, these models face significant memory overheads, limiting their practical deployment and broader adoption. Post-training quantization (PTQ), a widely used method for compressing LLMs, encounters severe accuracy degradation and diminished generalization performance when applied to MoE models. This paper investigates the impact of MoE's sparse and dynamic characteristics on quantization and identifies two primary challenges: (1) Inter-expert imbalance, referring to the uneven distribution of samples across experts, which leads to insufficient and biased calibration for less frequently utilized experts; (2) Intra-expert imbalance, arising from MoE's unique aggregation mechanism, which leads to varying degrees of correlation between different samples and their assigned experts. To address these challenges, we propose MoEQuant, a novel quantization framework tailored for MoE LLMs. MoE-Quant includes two novel techniques: 1) Expert-Balanced Self-Sampling (EBSS) is an efficient sampling method that efficiently constructs a calibration set with balanced expert distributions by leveraging the cumulative probabilities of tokens and expert balance metrics as guiding factors. 2) Affinity-Guided Quantization (AGQ), which incorporates affinities between experts and samples into the quantization process, thereby accurately assessing the impact of individual samples on different experts within the MoE layer. Experiments demonstrate that MoEQuant achieves substantial performance gains (more than 10 points accuracy gain in the HumanEval for DeepSeekMoE-16B under 4-bit quantization) and boosts efficiency.",
+   "year": 2025,
+   "authors": [
+    "Xing Hu",
+    "Zhixuan Chen",
+    "Dawei Yang",
+    "Zukang Xu",
+    "Chen Xu",
+    "Zhihang Yuan",
+    "Sifan Zhou",
+    "Jiangyong Yu"
+   ],
+   "url": "https://arxiv.org/abs/2505.03804",
+   "venue": "arXiv",
+   "source": "arxiv"
+  },
+  "arxiv:2403.03994": {
+   "paper_id": "arxiv:2403.03994",
+   "title": "Video Relationship Detection Using Mixture of Experts",
+   "abstract": "Machine comprehension of visual information from images and videos by neural networks faces two primary challenges. Firstly, there exists a computational and inference gap in connecting vision and language, making it difficult to accurately determine which object a given agent acts on and represent it through language. Secondly, classifiers trained by a single, monolithic neural network often lack stability and generalization. To overcome these challenges, we introduce MoE-VRD, a novel approach to visual relationship detection utilizing a mixture of experts. MoE-VRD identifies language triplets in the form of < subject, predicate, object> tuples to extract relationships from visual processing. Leveraging recent advancements in visual relationship detection, MoE-VRD addresses the requirement for action recognition in establishing relationships between subjects (acting) and objects (being acted upon). In contrast to single monolithic networks, MoE-VRD employs multiple small models as experts, whose outputs are aggregated. Each expert in MoE-VRD specializes in visual relationship learning and object tagging. By utilizing a sparsely-gated mixture of experts, MoE-VRD enables conditional computation and significantly enhances neural network capacity without increasing computational complexity. Our experimental results demonstrate that the conditional computation capabilities and scalability of the mixture-of-experts approach lead to superior performance in visual relationship detection compared to state-of-the-art methods.",
+   "year": 2024,
+   "authors": [
+    "Ala Shaabana",
+    "Zahra Gharaee",
+    "Paul Fieguth"
+   ],
+   "url": "https://arxiv.org/abs/2403.03994",
+   "venue": "arXiv",
+   "source": "arxiv"
+  }
+ },
+ "question_id": "Q23",
+ "area": "AI"
+}
