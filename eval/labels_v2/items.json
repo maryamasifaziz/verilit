@@ -1,0 +1,56 @@
+{
+ "annotators": [
+  "maryam",
+  "nimra"
+ ],
+ "items": [
+  {
+   "item_id": "Q08-C8-v2",
+   "qid": "Q08",
+   "claim_id": "C8",
+   "kind": "final_v2",
+   "text": "Vision transformers have high computational complexity and memory demands that pose significant challenges for deployment on resource-constrained edge devices.",
+   "paper_id": "s2:62cc58a2e14266a5af85b47f1517c28132679729",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q10-C5-v2",
+   "qid": "Q10",
+   "claim_id": "C5",
+   "kind": "final_v2",
+   "text": "Graph neural networks face limitations regarding compound representation and model interpretability in compound property and activity prediction.",
+   "paper_id": "arxiv:2304.06253",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q18-C5-v2",
+   "qid": "Q18",
+   "claim_id": "C5",
+   "kind": "final_v2",
+   "text": "Supervised learning models are evaluated using the CIC-MalMem-2022 dataset to examine malware detection benchmark performance.",
+   "paper_id": "s2:b1f83b3e7a63de22acf7d1b0888f08bb696738a0",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  },
+  {
+   "item_id": "Q22-C2-v2",
+   "qid": "Q22",
+   "claim_id": "C2",
+   "kind": "final_v2",
+   "text": "ML-Doctor establishes a threat model taxonomy for membership inference, model inversion, attribute inference, and model stealing attacks.",
+   "paper_id": "s2:9bb14ee43eb7607e0bf95bde3fa62882a676eb5d",
+   "annotators": [
+    "maryam",
+    "nimra"
+   ]
+  }
+ ]
+}

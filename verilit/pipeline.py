@@ -1,11 +1,17 @@
 """The VeriLit pipeline: question → Planner → Retriever → Claim Generator → Verifier → Synthesizer.
 
-Claims the Verifier does not accept go through the feedback loop, up to
-max_retries times:
-  * INSUFFICIENT (no support in the cited abstract) → re-retrieve: search for
-    the claim itself and check it against the best new papers;
-  * CONTRADICTED, or still insufficient after re-retrieval → revise: the LLM
-    rewrites the claim to say only what the abstract states.
+Verification has two stages: the fine-tuned NLI Verifier, then (with
+detail_check on) an LLM check that every detail of an NLI-accepted claim is
+stated in the abstract. A claim is accepted only if it passes both.
+
+Claims that are not accepted go through the feedback loop, up to max_retries
+times:
+  * INSUFFICIENT per the NLI model (no support in the cited abstract) →
+    re-retrieve: search for the claim itself and check it against the best new
+    papers; the claim moves to a new paper only if it passes both stages there;
+  * CONTRADICTED, a detail the detail check found unstated, or still
+    insufficient after re-retrieval → revise: the LLM rewrites the claim to say
+    only what the abstract states (told which detail was unstated, if any).
 A claim still not accepted after the limit is marked unverified: it is listed
 in the report but not used in the review.
 
@@ -24,7 +30,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from verilit.agents import (
-    INSUFFICIENT, ClaimGenerator, Planner, Retriever, SubQuestion, Synthesizer, Verdict, Verifier,
+    INSUFFICIENT, SUPPORTED, ClaimGenerator, DetailChecker, DetailVerdict, Planner, Retriever, SubQuestion,
+    Synthesizer, Verdict, Verifier,
 )
 from verilit.llm import LLM
 from verilit.sources import Paper, PaperSearch
@@ -41,20 +48,39 @@ class Config:
     max_claims: int = 3  # per sub-question
     max_retries: int = 2  # feedback-loop attempts per claim
     threshold: float = 0.7  # accept a claim when calibrated P(SUPPORTED) >= threshold
-    evidence: str = "abstract"  # Verifier scores the full abstract, or "passages" (best 3-sentence window)
+    evidence: str = "passages"  # Verifier scores the best 3-sentence window ("passages") or the full abstract
+    detail_check: bool = True  # second stage: the LLM checks every detail of NLI-accepted claims
+    generator_style: str = "strict"  # "loose" only for the stress test (eval/STRESS_TEST.md)
     verifier_path: str = str(ROOT / "models" / "verifier")
 
 
-def _attempt(action: str, text: str | None, paper_id: str, v: Verdict | None) -> dict:
+def _accepted(v: Verdict | None, d: DetailVerdict | None) -> bool:
+    """Accepted = the NLI Verifier accepts and, if it ran, the detail check agrees."""
+    return bool(v and v.accepted and (d is None or d.supported))
+
+
+def _label(v: Verdict | None, d: DetailVerdict | None) -> str | None:
+    if v is None:
+        return None
+    if v.accepted and d is not None and not d.supported:
+        return INSUFFICIENT  # the NLI model accepted it, but a detail is not stated
+    return SUPPORTED if _accepted(v, d) else v.label
+
+
+def _attempt(action: str, text: str | None, paper_id: str, v: Verdict | None,
+             d: DetailVerdict | None = None) -> dict:
     return {
         "action": action,
         "text": text,
         "paper_id": paper_id,
-        "label": v.label if v else None,
+        "label": _label(v, d),
         "raw_label": v.raw_label if v else None,
         "confidence": round(v.confidence, 4) if v else None,
         "p_supported": round(v.p_supported, 4) if v else None,
-        "accepted": v.accepted if v else False,
+        "nli_accepted": v.accepted if v else False,
+        "detail_supported": d.supported if d else None,
+        "detail_issue": d.issue if d else None,
+        "accepted": _accepted(v, d),
         "alt_p_supported": round(v.alt_p_supported, 4) if v and v.alt_p_supported is not None else None,
     }
 
@@ -70,8 +96,9 @@ class VeriLit:
         c = self.config
         self.planner = Planner(self.llm, c.max_sub_questions)
         self.retriever = Retriever(self.search, c.retriever, c.papers_per_question)
-        self.generator = ClaimGenerator(self.llm, c.max_claims)
+        self.generator = ClaimGenerator(self.llm, c.max_claims, c.generator_style)
         self.verifier = Verifier(c.verifier_path, c.threshold, c.evidence) if c.verify else None
+        self.detail = DetailChecker(self.llm) if c.verify and c.detail_check else None
         self.synthesizer = Synthesizer(self.llm)
 
     def reconfigure(self, config: Config) -> None:
@@ -86,6 +113,7 @@ class VeriLit:
         if self.verifier is not None:
             self.verifier.threshold = config.threshold
             self.verifier.set_evidence(config.evidence)
+            self.detail = DetailChecker(self.llm) if config.detail_check else None
 
     def log(self, msg: str) -> None:
         if self.verbose:
@@ -123,10 +151,49 @@ class VeriLit:
                     "status": "unchecked",
                 })
 
+        return self._finish(question, sub_questions, sq_records, claims, papers,
+                            start, llm_before, hits_before, search_before)
+
+    def replay(self, record: dict) -> dict:
+        """Re-run verification and synthesis on a saved run's sub-questions, papers and original claims.
+
+        Planning, retrieval and claim generation are taken from the record unchanged, so a change to
+        the verification stage can be compared on exactly the same claims (the feedback loop's
+        re-retrieval still searches, through the cache).
+        """
+        start = time.time()
+        llm_before, hits_before = self.llm.requests, self.llm.cache_hits
+        search_before = dict(self.search.requests)
+        papers = {pid: Paper.from_dict(d) for pid, d in record["papers"].items()}
+        sub_questions = [SubQuestion(sq["sq_id"], sq["question"], sq["search_query"]) for sq in record["sub_questions"]]
+        sq_records = [dict(sq) for sq in record["sub_questions"]]
+        claims = [{
+            "id": c["id"], "sub_question": c["sub_question"], "original": dict(c["original"]), "attempts": [],
+            "final": {**c["original"], "label": None, "confidence": None}, "status": "unchecked",
+        } for c in record["claims"]]
+        self.log(f"Replaying {len(claims)} claims from the saved run ...")
+        return self._finish(record["question"], sub_questions, sq_records, claims, papers,
+                            start, llm_before, hits_before, search_before)
+
+    def _finish(self, question, sub_questions, sq_records, claims, papers,
+                start, llm_before, hits_before, search_before) -> dict:
+        by_id = {sq.sq_id: sq for sq in sub_questions}
         if self.verifier is not None:
             self.log("Verifier: checking claims ...")
-            for rec in claims:
-                self._verify(rec, by_id[rec["sub_question"]], papers)
+            first = [self.verifier.run(r["original"]["text"], papers[r["original"]["paper_id"]]) for r in claims]
+            details: list[DetailVerdict | None] = [None] * len(claims)
+            if self.detail is not None:
+                todo = [i for i, v in enumerate(first) if v.accepted]
+                if todo:
+                    self.log(f"Detail check: {len(todo)} claims the NLI model accepted ...")
+                    items = []
+                    for i in todo:
+                        p = papers[claims[i]["original"]["paper_id"]]
+                        items.append((claims[i]["original"]["text"], p.title, p.abstract))
+                    for i, d in zip(todo, self.detail.run_many(items)):
+                        details[i] = d
+            for rec, v, d in zip(claims, first, details):
+                self._verify(rec, by_id[rec["sub_question"]], papers, v, d)
                 f = rec["final"]
                 self.log(f"  {rec['id']} {rec['status']:<10} {f['label'] or '':<12} "
                          f"(retries: {len(rec['attempts']) - 1}) {f['text'][:70]}")
@@ -180,36 +247,46 @@ class VeriLit:
 
     # -- the feedback loop ---------------------------------------------------
 
-    def _verify(self, rec: dict, sq: SubQuestion, papers: dict[str, Paper]) -> None:
+    def _check(self, text: str, paper: Paper) -> tuple[Verdict, DetailVerdict | None]:
+        v = self.verifier.run(text, paper)
+        d = self.detail.run(text, paper) if self.detail is not None and v.accepted else None
+        return v, d
+
+    def _verify(self, rec: dict, sq: SubQuestion, papers: dict[str, Paper],
+                v: Verdict, d: DetailVerdict | None) -> None:
+        """Feedback loop for one claim, starting from its first verdict (v, d)."""
         text, pid = rec["original"]["text"], rec["original"]["paper_id"]
-        v = self.verifier.run(text, papers[pid])
-        rec["attempts"].append(_attempt("initial", text, pid, v))
+        rec["attempts"].append(_attempt("initial", text, pid, v, d))
         re_retrieved = False
         retries = 0
-        while not v.accepted and retries < self.config.max_retries:
+        while not _accepted(v, d) and retries < self.config.max_retries:
             retries += 1
-            if v.label == INSUFFICIENT and not re_retrieved:
+            detail_failed = v.accepted and d is not None and not d.supported
+            if v.label == INSUFFICIENT and not detail_failed and not re_retrieved:
                 re_retrieved = True
                 candidates = self.retriever.find_evidence(text, exclude={pid})
                 if candidates:
                     papers.update({p.paper_id: p for p in candidates})
                     verdicts = self.verifier.run_many(text, candidates)
                     best = max(range(len(candidates)), key=lambda i: verdicts[i].p_supported)
-                    rec["attempts"].append(_attempt("re-retrieve", text, candidates[best].paper_id, verdicts[best]))
-                    # Switch to the new paper only if it supports the claim better than the current one;
-                    # otherwise keep the current paper for the revision step.
-                    if verdicts[best].p_supported > v.p_supported:
-                        pid, v = candidates[best].paper_id, verdicts[best]
+                    bv = verdicts[best]
+                    bd = self.detail.run(text, candidates[best]) if self.detail is not None and bv.accepted else None
+                    rec["attempts"].append(_attempt("re-retrieve", text, candidates[best].paper_id, bv, bd))
+                    # A claim moves to a new paper only if it passes every check there; otherwise
+                    # it stays with the paper it was written from and is revised against that.
+                    if _accepted(bv, bd):
+                        pid, v, d = candidates[best].paper_id, bv, bd
                     continue
-            new_text = self.generator.revise(sq, text, papers[pid], v.label)
+            new_text = self.generator.revise(sq, text, papers[pid], _label(v, d),
+                                             d.issue if detail_failed else None)
             if not new_text:
                 rec["attempts"].append(_attempt("revise", None, pid, None))
                 break
             text = new_text
-            v = self.verifier.run(text, papers[pid])
-            rec["attempts"].append(_attempt("revise", text, pid, v))
-        rec["final"] = {"text": text, "paper_id": pid, "label": v.label, "confidence": round(v.confidence, 4)}
-        rec["status"] = "verified" if v.accepted else "unverified"
+            v, d = self._check(text, papers[pid])
+            rec["attempts"].append(_attempt("revise", text, pid, v, d))
+        rec["final"] = {"text": text, "paper_id": pid, "label": _label(v, d), "confidence": round(v.confidence, 4)}
+        rec["status"] = "verified" if _accepted(v, d) else "unverified"
 
 
 # -- report ------------------------------------------------------------------

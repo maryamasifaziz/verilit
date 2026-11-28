@@ -94,7 +94,7 @@ function settings() {
   return {
     threshold: $("#threshold").value, max_retries: $("#retries").value, papers: $("#papers").value,
     max_claims: $("#claims").value, retriever: $("#retriever").value, evidence: $("#evidence").value,
-    compare: $("#compare").checked,
+    detail_check: $("#detail").checked, compare: $("#compare").checked,
   };
 }
 
@@ -273,7 +273,8 @@ function notChecked(threshold) {
       h("span", { class: "tick" })));
 }
 
-function timeline(c, papers, maxRetries) {
+function timeline(c, papers, maxRetries, evidence) {
+  const altName = evidence === "passages" ? "Full abstract" : "Best 3-sentence passage";
   const items = c.attempts.map((a) => {
     if (a.text === null) {
       return h("li", { class: "bad" }, `${ACTION[a.action] || a.action}: the abstract says nothing relevant, so the claim was dropped.`);
@@ -283,7 +284,9 @@ function timeline(c, papers, maxRetries) {
     return h("li", { class: ok ? "ok" : "bad" },
       ACTION[a.action] || a.action, h("span", { class: "arrow" }, "→"),
       h("span", { class: `o ${ok ? "ok" : "bad"}` }, `${(a.label || "").toLowerCase()} (P ${a.p_supported.toFixed(2)})`),
-      a.alt_p_supported != null ? h("span", { class: "paper-line" }, `Best 3-sentence passage: P ${a.alt_p_supported.toFixed(2)}`) : null,
+      a.alt_p_supported != null ? h("span", { class: "paper-line" }, `${altName}: P ${a.alt_p_supported.toFixed(2)}`) : null,
+      a.detail_supported === false ? h("span", { class: "paper-line" }, `Detail check: ${a.detail_issue || "a detail is not stated in the abstract"}`) : null,
+      a.detail_supported === true ? h("span", { class: "paper-line" }, "Detail check: every detail is in the abstract") : null,
       a.action === "revise" ? h("em", {}, `“${a.text}”`) : null,
       a.action === "re-retrieve" && paper ? h("span", { class: "paper-line" }, `Paper: ${paper.title}`) : null);
   });
@@ -309,7 +312,7 @@ function claimCard(c, rec, refOf) {
     const open = c.status === "unverified";
     const btn = h("button", { type: "button", class: "how", "aria-expanded": String(open), "aria-controls": panelId },
       icon("i-chev"), `How it was verified · ${retries ? `${retries} ${retries === 1 ? "retry" : "retries"}` : "no retries"}`);
-    const panel = h("div", { class: "how-panel", id: panelId, hidden: !open }, timeline(c, rec.papers, rec.config.max_retries));
+    const panel = h("div", { class: "how-panel", id: panelId, hidden: !open }, timeline(c, rec.papers, rec.config.max_retries, rec.config.evidence || "abstract"));
     toggle(btn, panel);
     how = [btn, panel];
   }

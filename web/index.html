@@ -90,8 +90,12 @@
             </div>
             <div class="field">
               <label class="lbl" for="evidence">Verifier evidence</label>
-              <select id="evidence"><option value="abstract" selected>Full abstract</option><option value="passages">Best 3-sentence passage</option></select>
+              <select id="evidence"><option value="passages" selected>Best 3-sentence passage</option><option value="abstract">Full abstract</option></select>
             </div>
+            <label class="check" for="detail">
+              <input type="checkbox" id="detail" checked>
+              <span>Detail check<small>After the NLI Verifier, the LLM checks that every number, name and condition in an accepted claim is in the abstract. About one extra LLM request per 6 claims.</small></span>
+            </label>
             <label class="check" for="compare">
               <input type="checkbox" id="compare" checked>
               <span>Also run the baseline without verification<small>Same question, papers and claims with no checking, for side-by-side comparison. About one extra LLM request.</small></span>

@@ -1,0 +1,53 @@
+{
+ "split": "dev",
+ "pairs": 340,
+ "threshold": 0.7,
+ "llm": "gemini-3.5-flash-lite",
+ "accept_vs_supported": {
+  "nli_abstract": {
+   "precision": 0.863,
+   "recall": 0.638,
+   "f1": 0.733,
+   "accepted": 102,
+   "false_accepts": 14,
+   "false_rejects": 50
+  },
+  "nli_passages": {
+   "precision": 0.829,
+   "recall": 0.739,
+   "f1": 0.782,
+   "accepted": 123,
+   "false_accepts": 21,
+   "false_rejects": 36
+  },
+  "detail_check_only": {
+   "precision": 0.911,
+   "recall": 0.812,
+   "f1": 0.858,
+   "accepted": 123,
+   "false_accepts": 11,
+   "false_rejects": 26
+  },
+  "nli_abstract+detail": {
+   "precision": 0.937,
+   "recall": 0.536,
+   "f1": 0.682,
+   "accepted": 79,
+   "false_accepts": 5,
+   "false_rejects": 64
+  },
+  "nli_passages+detail": {
+   "precision": 0.944,
+   "recall": 0.609,
+   "f1": 0.74,
+   "accepted": 89,
+   "false_accepts": 5,
+   "false_rejects": 54
+  }
+ },
+ "detail_supported_rate_by_gold": {
+  "INSUFFICIENT": 0.05343511450381679,
+  "SUPPORTED": 0.8115942028985508,
+  "CONTRADICTED": 0.056338028169014086
+ }
+}
