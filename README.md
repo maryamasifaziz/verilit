@@ -238,6 +238,8 @@ VeriLit with 2 claims per sub-question, then labeled by hand.
 ```bash
 python scripts/run_eval_set.py    # runs every question (resumes if stopped), then builds the labeling sheets
 python scripts/score_eval.py      # once the sheets are labeled
+python scripts/replay_eval_set.py # re-run verification on the same claims with the current settings
+python scripts/run_stress_test.py # the stress test (eval/STRESS_TEST.md)
 ```
 
 1. **Run.** `run_eval_set.py` saves `eval/runs/Q01.json` … `Q25.json` (+ `.md` reports). If the
@@ -282,8 +284,12 @@ scripts/
   run_pipeline.py     run VeriLit on one question
   run_eval_set.py     run the custom test set and build the labeling sheets
   score_eval.py       score the custom test set from the hand labels
+  replay_eval_set.py  re-run verification on the saved test-set claims (VeriLit v2)
+  run_stress_test.py  the stress test with a less careful Claim Generator
+  eval_detail_check.py  the LLM detail check on SciFact
 app.py                the demo server (python app.py); the page itself is in web/
-eval/                 questions.csv, LABELING.md, runs/ (one record per question), labels/
+eval/                 questions.csv, LABELING.md, runs/ (one record per question), labels/;
+                      runs_v2/ + labels_v2/ (v2 replay); stress/ (stress test); STRESS_TEST.md
 results/              metrics, training log, calibration, retrieval (predictions.jsonl is git-ignored)
 data/, models/        git-ignored; re-create with the scripts above
 runs/, cache/         git-ignored; pipeline outputs and cached API responses
@@ -323,6 +329,23 @@ rejected 9 supported ones; the feedback loop verified 5 of those 9, but re-retri
 papers that do not support them. Against the hand labels, accept-vs-Supported F1 is 0.962 with
 the full abstract and 0.978 with the best passage (which would have avoided 7 of the 9 false
 rejections). See [the report](docs/REPORT.md), Section 7.
+
+**VeriLit v2** (the current defaults) accepts a claim on the best 3-sentence passage, then runs an
+LLM detail check that every number, name and condition in it is in the abstract, and moves a claim
+to a new paper only if it passes every check there. Both changes were chosen on SciFact validation
+(`scripts/eval_detail_check.py`): on dev, precision of the accept decision rises from 0.863 to 0.944
+and false accepts fall from 14 to 5. Use `--evidence abstract --no-detail-check` for v1's behaviour.
+
+**Stress test** (`eval/STRESS_TEST.md`, planned before running; `results/stress_v*.json`): 10 questions
+with a less careful Claim Generator, 74 claims, labeled jointly by both annotators.
+
+| | claims presented | unsupported | citation correctness | evidence coverage |
+|---|---:|---:|---:|---:|
+| No-verification baseline | 74 | 33.8% (25) | 66.2% | 81.6% |
+| VeriLit v1 | 70 | 22.9% (16) | 77.1% | 92.1% |
+| VeriLit v2 | 74 | 20.3% (15) | 79.7% | 92.1% |
+
+v2 fixed 10 of the baseline's unsupported claims and made none worse (exact McNemar p = 0.002).
 
 ## Data sources
 

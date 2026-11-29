@@ -6,7 +6,7 @@ Project report · Maryam Asif (23k-0505), Nimra Ashraf (23k-0867) · Nov 28, 202
 
 LLM research assistants often state claims their cited papers do not support. VeriLit is a five-agent research assistant that checks every generated claim against the abstract of the paper it cites before the claim reaches the literature review. A Planner splits the question into sub-questions, a Retriever finds papers on Semantic Scholar and arXiv, a Claim Generator writes atomic claims with one citation each, a Verifier labels each claim Supported, Contradicted or Insufficient Evidence with a calibrated confidence, and a Synthesizer writes the review from verified claims only. Unsupported claims go through a feedback loop of re-retrieval or revision, up to two retries.
 
-The Verifier is a DeBERTa-v3-small NLI model fine-tuned on SciFact. On the SciFact dev split it raises macro-F1 from 0.431 (off the shelf) to 0.738, and temperature scaling lowers its expected calibration error from 0.161 to 0.062. For retrieval, semantic search finds 86.6% of gold evidence abstracts in the top 5, against 82.8% for BM25. The full system is compared with a no-verification baseline on 25 research questions across AI, ML, NLP and cybersecurity, with 195 claims labeled by two annotators (Cohen's kappa 1.0 on 30 shared items). The generated claims were already faithful (97.4% supported), and verification did not reduce unsupported claims: VeriLit presented 4.3% unsupported against the baseline's 2.6%. The Verifier accepted all 5 unsupported claims, and its 9 false rejections sent supported claims into a feedback loop that moved 3 of them to papers that do not support them. We report this negative result and what it implies for verification stages.
+The Verifier is a DeBERTa-v3-small NLI model fine-tuned on SciFact. On the SciFact dev split it raises macro-F1 from 0.431 (off the shelf) to 0.738, and temperature scaling lowers its expected calibration error from 0.161 to 0.062. For retrieval, semantic search finds 86.6% of gold evidence abstracts in the top 5, against 82.8% for BM25. The full system is compared with a no-verification baseline on 25 research questions across AI, ML, NLP and cybersecurity, with 195 claims labeled by two annotators (Cohen's kappa 1.0 on 30 shared items). The generated claims were already faithful (97.4% supported), and the first version of VeriLit did not reduce unsupported claims (4.3% against the baseline's 2.6%): the Verifier accepted all 5 unsupported claims, and its false rejections sent supported claims into a feedback loop that moved some of them to the wrong paper. A second version, with its changes chosen on SciFact, accepts on the best 3-sentence passage, adds an LLM detail check and moves a claim to a new paper only if it passes every check there. In a stress test planned in advance, with a less careful claim generator, the baseline presents 33.8% unsupported claims and VeriLit v2 20.3%, fixing 10 of the baseline's errors and introducing none (p = 0.002).
 
 ## 1. Introduction
 
@@ -42,10 +42,10 @@ VeriLit runs five agents in order, with a feedback loop between the Verifier and
 - **Planner** (LLM). Splits the question into 3 to 4 sub-questions, for example methods, reported results, benchmarks and limitations, each with a short keyword search query.
 - **Retriever.** Searches Semantic Scholar (20 results) and arXiv (10 results) with the query, removes duplicates and papers without an abstract, and ranks the rest against the sub-question by cosine similarity of BGE embeddings (bge-small-en-v1.5). The top 5 papers go to the Claim Generator.
 - **Claim Generator** (LLM). Writes up to 3 claims per sub-question (2 in the evaluation). Each claim is one self-contained, checkable statement that cites exactly one of the retrieved papers and is stated in its abstract.
-- **Verifier.** The fine-tuned NLI model (Section 5) scores the claim (hypothesis) against the cited paper's title and abstract (premise). A claim is accepted when its calibrated probability of Supported is at least 0.7.
+- **Verifier.** The fine-tuned NLI model (Section 5) scores the claim (hypothesis) against the cited paper's title and abstract (premise). A claim is accepted when its calibrated probability of Supported is at least 0.7. In VeriLit v2 the score is taken on the best 3-sentence passage, and an accepted claim must also pass a detail check: the LLM confirms that every number, name and condition in the claim is in the abstract (Section 5).
 - **Synthesizer** (LLM). Writes a 250 to 400 word review from the accepted claims only and names the sub-questions left without evidence.
 
-**Feedback loop.** A claim that is not accepted is retried up to 2 times. If the cited abstract gives insufficient evidence, the Retriever searches with the claim itself and the Verifier checks it against the top 3 new papers; VeriLit switches to a new paper only if it supports the claim better. Otherwise, or if re-retrieval did not help, the Claim Generator rewrites the claim to state only what the abstract says. A claim still not accepted after the limit is listed as unverified and left out of the review.
+**Feedback loop.** A claim that is not accepted is retried up to 2 times. If the cited abstract gives insufficient evidence, the Retriever searches with the claim itself and the Verifier checks it against the top 3 new papers; in v1 VeriLit switches to a new paper if it scores higher; in v2 only if the claim passes every check there. Otherwise, or if re-retrieval did not help, the Claim Generator rewrites the claim to state only what the abstract says (in v2 it is told which detail the detail check found unstated). A claim still not accepted after the limit is listed as unverified and left out of the review.
 
 **Design choices.**
 
@@ -99,6 +99,17 @@ Fine-tuning raises the Verifier's macro-F1 on SciFact dev from 0.431 to 0.738, a
 
 **Full abstract or best passage.** On a long abstract the evidence for a claim can be one sentence among many. We tested an alternative that scores the claim against every window of 3 consecutive sentences (plus the full abstract) and keeps the window with the lowest Insufficient probability. We chose between the two on validation before looking at dev: macro-F1 0.791 for the full abstract against 0.781 for passages, so the full abstract is the default, and dev agrees (table above). Passages find more Supported claims (recall 0.812 against 0.768 on dev) but also accept more that are not. VeriLit records both scores for every claim, so Section 7 compares them on AI-domain papers too.
 
+**Accept decision and the detail check (VeriLit v2).** VeriLit uses the Verifier for a yes/no decision, accepting at P(Supported) ≥ 0.7, but the evidence mode above was chosen on 3-label macro-F1. Chosen on the accept decision itself, best-passage scoring is better on validation (F1 0.747 against 0.684) and on dev (0.782 against 0.733). The second change is a detail check: Gemini 3.5 Flash-Lite sees each NLI-accepted claim with its abstract and says whether every number, name, condition and scope in the claim is stated there (the prompt is `DETAIL_PROMPT` in `verilit/agents.py`; 6 claims per request). Both changes were made after the error analysis in Section 7 and chosen on SciFact validation, without the test labels:
+
+| Accept decision (SciFact) | Val precision | Val recall | Dev precision | Dev recall | Dev false accepts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NLI, full abstract (v1) | 0.844 | 0.574 | 0.863 | 0.638 | 14 |
+| NLI, best passage | 0.773 | 0.723 | 0.829 | 0.739 | 21 |
+| Detail check alone | 0.795 | 0.660 | 0.911 | 0.812 | 11 |
+| NLI best passage, then detail check (v2) | 0.926 | 0.532 | 0.944 | 0.609 | 5 |
+
+v2 trades recall for precision, which suits VeriLit: a falsely rejected claim is retried, while a falsely accepted one reaches the review. On dev, the detail check alone has the highest F1 (0.858 against 0.782 for the best NLI setting), so an LLM judge is a strong baseline for the fine-tuned Verifier; on validation the order is reversed (0.721 against 0.747). Results are in `results/detail_check_val.json` and `results/detail_check_dev.json`.
+
 **Reproducibility.** A second training run with the same code on a Colab T4 GPU (about 50 seconds per epoch) reached dev accuracy 0.744, macro-F1 0.721 and calibrated ECE 0.067 (T = 1.983), again with epoch 5 best. Two runs therefore differ by about 0.02 macro-F1. All other results in this report use the first run's model.
 
 ## 6. Retrieval evaluation
@@ -149,17 +160,36 @@ The Verifier made two kinds of error:
 
 **What this means.** With a generator constrained to abstract-stated claims, unsupported claims are rare (2.6%) and subtle, and the fine-tuned Verifier is not precise enough to catch them: its errors fall on supported claims (false rejections), which the feedback loop then sometimes "repairs" into unsupported ones. Verification would need a much more precise Verifier to pay off here; Sections 8 and 10 discuss how.
 
+**VeriLit v2 on the same claims.** Replayed on the same 190 claims (`eval/runs_v2/`), v2 presents 184. Passage scoring cut false rejections, so 7 claims were retried instead of 9 and only 1 claim moved to a paper that does not support it (against 3 for v1). 6 of the 180 presented claims labeled so far are unsupported, all 5 unsupported originals among them: the detail check caught none. The 4 claims v2 rewrote are still being labeled (`eval/labels_v2/`).
+
+### Stress test: a less careful generator
+
+The main test cannot show what verification adds, because its generator makes almost no errors. We planned a second test before running it (`eval/STRESS_TEST.md`, committed before any of its claims were generated). It uses 10 of the 25 questions, drawn with a fixed seed and stratified by area, and a looser Claim Generator prompt of the kind a typical assistant uses: informative claims that may add the model's own knowledge. Everything else is unchanged, and the baseline, VeriLit v1 and VeriLit v2 run on the same 74 generated claims. The two annotators labeled the 101 resulting items (74 original claims and 27 final forms) together, agreeing on one label per item, so this round has no agreement score. Results are in `results/stress_v1.json` and `results/stress_v2.json`.
+
+| System (74 claims, 38 sub-questions) | Claims presented | Unsupported-claim rate | Citation correctness | Evidence coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 74 | 33.8% (25) | 66.2% | 81.6% |
+| VeriLit v1 | 70 | 22.9% (16) | 77.1% | 92.1% |
+| VeriLit v2 | 74 | 20.3% (15) | 79.7% | 92.1% |
+
+- **Verification removes 40% of unsupported claims.** v2 presents 15 unsupported claims against the baseline's 25. Claim by claim, v2 fixed 10 claims the baseline got wrong and made none worse (exact McNemar test, p = 0.002). No claim was contradicted; every error is a claim that goes beyond its abstract.
+- **The feedback loop does the work.** v2 rejected 11 of the 25 unsupported claims and repaired 10 of them, by revision or by finding a paper that does support them. It also rejected 9 supported claims, and all 9 ended verified and still supported. All 20 retried claims ended verified, and the labels confirm 19 (95%). v1 dropped 4 claims and turned 2 supported claims into unsupported ones.
+- **The detail check added little.** Against the labels, the accept decision's precision is 0.738 with passage scoring alone and 0.741 with the detail check, and 14 of the 25 unsupported claims passed both stages. These claims attach plausible background knowledge to a correct core, which neither the NLI model nor the LLM that wrote them flags.
+
+**Taken together.** When the generator is careful, there is little for verification to catch, and a Verifier's false rejections can do more harm than its catches do good (v1 on the main test). When the generator is less careful, verification with a repair loop removes 40% of the unsupported claims without losing coverage. The remaining errors are claims that add unstated details, the case Section 10 targets.
+
 ## 8. Discussion and limitations
 
 The Verifier is the component VeriLit depends on most, and its main risk is domain shift: it is trained on biomedical claims and applied to AI, ML, NLP and cybersecurity papers. An early example shows the failure mode. A claim stated word for word in a long AI abstract ("applying DPO to a Qwen2.5-0.5B generator reduces its hallucination rate from 85.5% to 37.7%") scored P(Supported) = 0.36 against the full abstract, below the threshold, but 0.89 against its best 3-sentence passage. On SciFact, passage scoring did not help overall (Section 5), but on the AI test set it would have avoided 7 of the 9 false rejections with no loss of precision (Section 7). Domain shift shows up in a second way too: the unsupported claims on AI papers are near-paraphrases that differ in one detail, which the Verifier accepted with high confidence.
 
 Limitations:
 
-- **Verifier precision.** The Verifier caught none of the 5 unsupported claims, so on this test set verification acted as a filter on good claims rather than bad ones. A claim-level check that compares specific details (numbers, conditions, names) would be needed.
-- **Re-retrieval trusts the Verifier.** The feedback loop moves a claim to whichever paper scores highest, so a Verifier error becomes a wrong citation. Re-retrieval should require a clearly higher score, or be dropped in favour of revision.
+- **Verifier precision.** Neither stage catches claims that add one plausible detail: all 5 such claims on the main test and 14 of 25 on the stress test passed. The detail check uses the same LLM that wrote the claims; a different, stronger judge model was not usable on the free tier (requests timed out).
+- **Choices made after seeing the test set.** v2 was designed after the main test's error analysis. Its settings were chosen on SciFact, not on the test labels, but its main-test numbers are not an unbiased estimate. The stress test was planned before it ran, and v1 and v2 are both reported.
+- **Stress-test labels.** The stress test was labeled jointly by both annotators rather than independently, so it has no agreement score, and it has only 74 claims from 10 questions.
 - **Abstracts only.** Claims are checked against abstracts, so a claim correctly taken from a paper's body is marked Insufficient.
 - **Faithfulness, not truth.** VeriLit checks that a claim matches its source, not that the paper's findings are correct.
-- **Generator already constrained.** The Claim Generator is told to write only claims stated in an abstract, which lowers the baseline's error rate and therefore the visible gain from verification. This is a fair comparison, since both systems use the same prompt, but it means verification acts mainly as a safety net.
+- **Generator already constrained.** The Claim Generator is told to write only claims stated in an abstract, which lowers the baseline's error rate and therefore the visible gain from verification. This is a fair comparison, since both systems use the same prompt, but it means verification acts mainly as a safety net; the stress test measures the gain when the generator is less careful.
 - **Small evaluation.** The validation set has only 47 Supported pairs, the custom test set has 195 labeled claims with only 9 unsupported ones (so the difference between systems rests on a few claims), the 30 shared items included only one non-Supported item, and the Verifier was trained with one seed (a second run differed by 0.02 macro-F1).
 - **Free-tier limits.** Semantic Scholar's rate limits meant 24 of the 96 sub-questions were searched on arXiv only, so the paper pool varies between sub-questions. Gemini's free tier allows a few hundred requests a day, enough for about 70 questions.
 - **LLM variation.** The LLM runs at temperature 0 and every reply is cached, so results are reproducible from the cache, but a fresh run with a newer model version could produce different claims.
@@ -174,17 +204,20 @@ The system matches the proposed design; these details changed:
 | Retriever: semantic search, keyword search as a comparison | Both implemented; semantic is the default | Semantic search had higher Recall@k at every cutoff (Section 6) |
 | Verifier checks claims against evidence passages | Full abstract by default; best-passage scoring evaluated and recorded | Full abstract scored higher on validation and dev (Section 5) |
 | LLM not specified | Gemini 3.5 Flash-Lite (free tier), Groq as fallback | No paid API available |
+| Verifier: the fine-tuned NLI model | v1: the NLI model alone; v2: best-passage NLI scoring plus an LLM detail check, both reported | v1 missed every unsupported claim on the main test (Section 7); v2's choices made on SciFact (Section 5) |
+| One custom test set | Plus a stress test with a less careful generator, planned before it ran | The main test had too few errors to measure what verification adds |
 
 As the proposal stated, no numeric targets were set before measuring the baselines, and all results are reported.
 
 ## 10. Conclusion and future work
 
-VeriLit shows that a small fine-tuned NLI model can act as a verification stage for an LLM research assistant: fine-tuning on SciFact lifts macro-F1 from 0.431 to 0.738, and calibration makes its confidence meaningful (ECE 0.062). On a hand-labeled AI test set, however, verification did not reduce unsupported claims (4.3% against 2.6% without it): generation was already faithful, the Verifier missed the few subtle errors, and the feedback loop turned some false rejections into wrong citations. The result shows where a verification stage has to improve before it pays off. Because reference numbers come from code and every claim cites one paper, each statement in the review can be traced to a checked source.
+VeriLit shows that a small fine-tuned NLI model can act as a verification stage for an LLM research assistant: fine-tuning on SciFact lifts macro-F1 from 0.431 to 0.738, and calibration makes its confidence meaningful (ECE 0.062). On a hand-labeled AI test set with a careful generator, the first version did not reduce unsupported claims (4.3% against 2.6% without it): generation was already faithful, the Verifier missed the few subtle errors, and the feedback loop turned some false rejections into wrong citations. With a less careful generator, VeriLit v2 lowered the unsupported-claim rate from 33.8% to 20.3% and raised evidence coverage from 81.6% to 92.1%. Verification pays off in proportion to how often the generator errs, and its false rejections must be repaired, not dropped or re-cited blindly. Because reference numbers come from code and every claim cites one paper, each statement in the review can be traced to a checked source.
 
 Future work:
 
 - Fine-tune the Verifier on claims from AI and computer-science papers, including near-miss negatives (dropped conditions, swapped methods or numbers) like the ones it missed here, using the hand-labeled test set as a start.
-- Use passage scoring on long abstracts, and only switch papers in the feedback loop when the new paper scores clearly higher.
+- Use a different, stronger model than the generator for the detail check, and compare the fine-tuned Verifier with an LLM judge on a larger labeled set.
+- Label the stress test independently by two annotators to measure agreement on the harder claims.
 - Verify against full text (open-access PDFs) rather than abstracts only.
 - Larger evaluations with more questions, several training seeds and a third annotator.
 - Let the Synthesizer's own sentences be verified too, not only the claims it is given.
@@ -246,4 +279,7 @@ Code and data: [github.com/maryamasifaziz/verilit](https://github.com/maryamasif
 3. `python scripts/finetune_verifier.py`, then `python scripts/calibrate_verifier.py`, train and calibrate the Verifier.
 4. `python scripts/eval_retrieval.py` produces the Recall@k results.
 5. `python scripts/run_eval_set.py` runs the custom test set; `python scripts/score_eval.py` scores it from the labels.
-6. `python app.py` opens the demo.
+6. `python scripts/eval_detail_check.py --split val` (and `--split dev`) evaluates the detail check on SciFact.
+7. `python scripts/replay_eval_set.py` re-runs verification on the test set with v2; `python scripts/score_eval.py --runs eval/runs_v2 --extra-labels eval/labels_v2 --out custom_eval_v2.json` scores it.
+8. `python scripts/run_stress_test.py` runs the stress test; `python scripts/score_eval.py --labels eval/stress/labels --runs eval/stress/runs_v2 --out stress_v2.json` (and `runs_v1`) scores it.
+9. `python app.py` opens the demo.
