@@ -160,7 +160,7 @@ The Verifier made two kinds of error:
 
 **What this means.** With a generator constrained to abstract-stated claims, unsupported claims are rare (2.6%) and subtle, and the fine-tuned Verifier is not precise enough to catch them: its errors fall on supported claims (false rejections), which the feedback loop then sometimes "repairs" into unsupported ones. Verification would need a much more precise Verifier to pay off here; Sections 8 and 10 discuss how.
 
-**VeriLit v2 on the same claims.** Replayed on the same 190 claims (`eval/runs_v2/`), v2 presents 184. Passage scoring cut false rejections, so 7 claims were retried instead of 9 and only 1 claim moved to a paper that does not support it (against 3 for v1). 6 of the 180 presented claims labeled so far are unsupported, all 5 unsupported originals among them: the detail check caught none. The 4 claims v2 rewrote are still being labeled (`eval/labels_v2/`).
+**VeriLit v2 on the same claims.** Replayed on the same 190 claims (`eval/runs_v2/`, `results/custom_eval_v2.json`), v2 presents 188 claims, of which 3.2% (6) are unsupported, against the baseline's 2.6% (5), with full evidence coverage. Passage scoring cut false rejections, so 7 claims were retried instead of 9 and 2 were dropped instead of 4; 5 retried claims ended verified and the labels confirm 4 of them. Only 1 claim moved to a paper that does not support it (against 3 for v1). The 5 unsupported originals all passed: the detail check caught none. v2 thus undoes most of v1's harm on this test set but, with so few errors to catch, cannot improve on the baseline.
 
 ### Stress test: a less careful generator
 

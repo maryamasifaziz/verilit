@@ -321,7 +321,8 @@ weakest label (F1 0.623 vs. 0.79–0.80 for the other two); `--balanced` is wort
 | | claims presented | unsupported | citation correctness | evidence coverage |
 |---|---:|---:|---:|---:|
 | No-verification baseline | 190 | 2.6% (5) | 97.4% | 100% |
-| VeriLit | 186 | 4.3% (8) | 95.7% | 99.0% |
+| VeriLit v1 | 186 | 4.3% (8) | 95.7% | 99.0% |
+| VeriLit v2 (replayed on the same claims) | 188 | 3.2% (6) | 96.8% | 100% |
 
 The generated claims were already faithful, and verification did not reduce unsupported claims.
 The Verifier accepted all 5 unsupported originals (near-paraphrases differing in one detail) and
