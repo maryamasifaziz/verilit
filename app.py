@@ -135,7 +135,7 @@ def get_run(folder: str, stem: str):
 def ask(question: str = Query(..., min_length=5, max_length=500),
         threshold: float = Query(0.7, ge=0.5, le=0.95), max_retries: int = Query(2, ge=0, le=3),
         papers: int = Query(5, ge=3, le=8), max_claims: int = Query(3, ge=1, le=4),
-        retriever: str = Query("semantic", pattern="^(semantic|bm25)$"),
+        retriever: str = Query("semantic", pattern="^(semantic|bm25|hybrid)$"),
         evidence: str = Query("passages", pattern="^(abstract|passages)$"), detail_check: bool = True,
         compare: bool = True):
     """Run a question; progress and results stream back as server-sent events."""

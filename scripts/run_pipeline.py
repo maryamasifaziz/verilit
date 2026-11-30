@@ -32,7 +32,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("question")
     parser.add_argument("--no-verify", action="store_true", help="baseline: skip the Verifier and feedback loop")
-    parser.add_argument("--retriever", default="semantic", choices=["semantic", "bm25"])
+    parser.add_argument("--retriever", default="semantic", choices=["semantic", "bm25", "hybrid"])
     parser.add_argument("--papers", type=int, default=5, help="papers per sub-question")
     parser.add_argument("--max-claims", type=int, default=3, help="claims per sub-question")
     parser.add_argument("--max-retries", type=int, default=2)

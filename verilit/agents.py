@@ -95,10 +95,12 @@ class Retriever:
     def rank(self, query: str, papers: list[Paper], k: int) -> list[Paper]:
         if not papers:
             return []
+        if self.method in ("semantic", "hybrid") and self._semantic is None:
+            self._semantic = make_ranker("semantic", model_name=self.embedding_model)
         if self.method == "semantic":
-            if self._semantic is None:
-                self._semantic = make_ranker("semantic", model_name=self.embedding_model)
             ranker = self._semantic
+        elif self.method == "hybrid":
+            ranker = make_ranker("hybrid", semantic=self._semantic)
         else:
             ranker = make_ranker("bm25")
         ranker.fit([p.text() for p in papers])

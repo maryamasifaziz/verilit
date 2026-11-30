@@ -1,4 +1,4 @@
-"""Evaluate retrieval on SciFact: semantic search vs. keyword (BM25) search.
+"""Evaluate retrieval on SciFact: semantic search, keyword (BM25) search and hybrid (RRF of both).
 
 For every SciFact claim that has evidence, both rankers search all 5,183 SciFact
 abstracts with the claim as the query. Recall@k is the share of gold evidence
@@ -32,7 +32,8 @@ KS = [1, 3, 5, 10, 20]
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", default="dev", choices=["train", "dev"], help="which SciFact claims to use")
-    parser.add_argument("--methods", nargs="+", default=["bm25", "semantic"], choices=["bm25", "semantic"])
+    parser.add_argument("--methods", nargs="+", default=["bm25", "semantic", "hybrid"],
+                        choices=["bm25", "semantic", "hybrid"])
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
     parser.add_argument("--raw", type=Path, default=ROOT / "data" / "raw" / "scifact")
     parser.add_argument("--results", type=Path, default=ROOT / "results")
@@ -50,15 +51,21 @@ def main() -> None:
     n_gold = sum(len(g) for g in gold)
     print(f"{len(corpus)} abstracts, {len(claims)} {args.split} claims with evidence, {n_gold} gold abstracts")
 
+    semantic = None  # embed the corpus once and share it with the hybrid ranker
     results = {"split": args.split, "claims": len(claims), "gold_abstracts": n_gold, "corpus": len(corpus), "methods": {}}
     for method in args.methods:
         start = time.time()
-        kwargs = {"model_name": args.embedding_model} if method == "semantic" else {}
-        ranker = make_ranker(method, **kwargs)
-        if method == "semantic":
-            ranker.fit(texts, show_progress=True)
+        if method == "bm25":
+            ranker = make_ranker("bm25").fit(texts)
         else:
-            ranker.fit(texts)
+            if semantic is None:
+                semantic = make_ranker("semantic", model_name=args.embedding_model).fit(texts, show_progress=True)
+            if method == "semantic":
+                ranker = semantic
+            else:  # hybrid: reuse the corpus embeddings, add BM25 and fuse
+                ranker = make_ranker("hybrid", semantic=semantic)
+                ranker.bm25.fit(texts)
+                ranker._n = len(texts)
         hits = ranker.search(queries, k=max(KS))
         retrieved = [[doc_ids[i] for i, _ in h] for h in hits]
 
@@ -69,7 +76,7 @@ def main() -> None:
             scores[f"recall@{k}"] = found / n_gold
             scores[f"hit@{k}"] = any_found / len(claims)
         scores["seconds"] = round(time.time() - start, 1)
-        if method == "semantic":
+        if method != "bm25":
             scores["embedding_model"] = args.embedding_model
         results["methods"][method] = scores
 

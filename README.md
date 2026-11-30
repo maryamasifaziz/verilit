@@ -12,7 +12,7 @@ question → Planner → Retriever → Claim Generator → Verifier ─┬─ su
 
 Team: Maryam Asif (23k-0505), Nimra Ashraf (23k-0867)
 
-**Project report:** [docs/REPORT.md](docs/REPORT.md) ([PDF](docs/VeriLit_Report.pdf)) · **Demo video:** [docs/VeriLit_Demo.mp4](docs/VeriLit_Demo.mp4)
+**Project report:** [docs/REPORT.md](docs/REPORT.md) ([PDF, 3 pages](docs/VeriLit_Report.pdf); [extended version](docs/REPORT_extended.md)) · **Demo video:** [docs/VeriLit_Demo.mp4](docs/VeriLit_Demo.mp4)
 
 ## Setup
 
@@ -143,9 +143,9 @@ evaluation uses.
 python scripts/eval_retrieval.py
 ```
 
-`verilit/retrieval.py` has two rankers with the same interface: `SemanticRanker` (embedding
-search with `BAAI/bge-small-en-v1.5`, cosine similarity) and `BM25Ranker` (keyword search,
-the baseline). The Retriever agent uses them to pick the most relevant abstracts for each
+`verilit/retrieval.py` has three rankers with the same interface: `SemanticRanker` (embedding
+search with `BAAI/bge-small-en-v1.5`, cosine similarity), `BM25Ranker` (keyword search,
+the baseline) and `HybridRanker` (both rankings combined with reciprocal rank fusion, k = 60). The Retriever agent uses them to pick the most relevant abstracts for each
 sub-question from the candidates Semantic Scholar and arXiv return.
 
 The evaluation searches all 5,183 SciFact abstracts with each dev claim that has evidence
@@ -155,7 +155,11 @@ k; Hit@k is the share of claims with at least one in the top k.
 | SciFact dev | R@1 | R@3 | R@5 | R@10 | R@20 | Hit@5 | Hit@10 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Keyword (BM25) | 0.656 | 0.785 | 0.828 | 0.909 | 0.923 | 0.883 | 0.952 |
-| Semantic (bge-small-en-v1.5) | **0.699** | **0.833** | **0.866** | **0.943** | **0.967** | **0.910** | **0.968** |
+| Semantic (bge-small-en-v1.5) | **0.699** | **0.833** | 0.866 | **0.943** | **0.967** | 0.910 | **0.968** |
+| Hybrid (RRF of both) | 0.670 | 0.828 | **0.880** | 0.938 | **0.967** | **0.931** | **0.968** |
+
+Hybrid search is best at k = 5, the pipeline's cutoff, but worse at k = 1. This split is also
+the test set, so semantic stays the default; use `--retriever hybrid` to try the other.
 
 On a 4-core CPU, BM25 takes about 3 s and semantic search about 6 minutes (almost all of it
 embedding the 5,183 abstracts once). In the pipeline it only embeds a few dozen candidates
@@ -188,7 +192,7 @@ Verifier in `models/verifier/` (with `calibration.json`), except with `--no-veri
 | `VERILIT_LLM=groq` + `GROQ_API_KEY` | use Groq instead of Gemini (e.g. when Gemini's daily quota runs out) |
 | `VERILIT_LLM_MODEL` | override the model (default `gemini-3.5-flash-lite`, Groq `llama-3.1-8b-instant`) |
 | `S2_API_KEY` | your Semantic Scholar key; without it Semantic Scholar often refuses (429) and VeriLit uses arXiv only for 10 minutes at a time |
-| `--retriever bm25` | keyword ranking instead of semantic |
+| `--retriever bm25` | keyword ranking instead of semantic (`hybrid` combines both) |
 | `--threshold 0.7` | accept a claim when its calibrated P(SUPPORTED) is at least this |
 | `--max-retries 2`, `--papers 5`, `--max-claims 3` | feedback-loop attempts per claim, papers per sub-question, claims per sub-question |
 
@@ -267,7 +271,7 @@ verilit/              Python package
   labels.py           the three verdict labels and their mappings (shared by everything)
   nli.py              NLIVerifier: loads any NLI model, returns probabilities in label order
   metrics.py          accuracy, macro P/R/F1, confusion matrix, calibration error (ECE)
-  retrieval.py        SemanticRanker and BM25Ranker
+  retrieval.py        SemanticRanker, BM25Ranker and HybridRanker
   scifact.py          reading the SciFact files
   llm.py              LLM client (Gemini / Groq presets, rate limiting, retries, caching)
   sources.py          Semantic Scholar and arXiv search

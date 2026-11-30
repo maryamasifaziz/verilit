@@ -1,11 +1,11 @@
-"""Ranking papers for a query: semantic (embedding) search and keyword (BM25) search.
+"""Ranking papers for a query: semantic (embedding), keyword (BM25) and hybrid search.
 
 The Retriever agent gets candidate papers from Semantic Scholar and arXiv and
 uses a ranker to pick the abstracts most relevant to each sub-question.
-scripts/eval_retrieval.py compares the two rankers on SciFact.
+scripts/eval_retrieval.py compares the rankers on SciFact.
 
-Both rankers work the same way:
-    ranker = make_ranker("semantic")          # or "bm25"
+All rankers work the same way:
+    ranker = make_ranker("semantic")          # or "bm25", or "hybrid"
     ranker.fit(list_of_abstracts)
     hits = ranker.search(["query 1", "query 2"], k=5)
     # hits[i] = [(doc_index, score), ...], best first, for query i
@@ -91,9 +91,47 @@ class SemanticRanker:
         return [_top_k(row, k) for row in scores]
 
 
-def make_ranker(method: str, **kwargs) -> BM25Ranker | SemanticRanker:
+class HybridRanker:
+    """Semantic and BM25 rankings combined with reciprocal rank fusion (RRF).
+
+    Each document scores sum(1 / (rrf_k + rank)) over the two rankings (rank 1 = best),
+    so a paper that both rankers place high wins, and exact keyword matches (model or
+    dataset names) can lift a paper the embedding alone ranks lower. rrf_k = 60 is the
+    usual constant (Cormack et al., 2009); `depth` is how far down each ranking is read.
+    """
+
+    name = "hybrid"
+
+    def __init__(self, semantic: SemanticRanker | None = None, rrf_k: int = 60, depth: int = 100, **kwargs):
+        self.semantic = semantic or SemanticRanker(**kwargs)
+        self.bm25 = BM25Ranker()
+        self.rrf_k = rrf_k
+        self.depth = depth
+        self._n = 0
+
+    def fit(self, docs: list[str], show_progress: bool = False) -> "HybridRanker":
+        self.semantic.fit(docs, show_progress=show_progress)
+        self.bm25.fit(docs)
+        self._n = len(docs)
+        return self
+
+    def search(self, queries: list[str], k: int) -> Hits:
+        depth = min(self._n, max(self.depth, k))
+        out = []
+        for sem, kw in zip(self.semantic.search(queries, depth), self.bm25.search(queries, depth)):
+            fused: dict[int, float] = {}
+            for ranking in (sem, kw):
+                for rank, (i, _) in enumerate(ranking, start=1):
+                    fused[i] = fused.get(i, 0.0) + 1.0 / (self.rrf_k + rank)
+            out.append(sorted(fused.items(), key=lambda x: -x[1])[:k])
+        return out
+
+
+def make_ranker(method: str, **kwargs) -> BM25Ranker | SemanticRanker | HybridRanker:
     if method == "bm25":
         return BM25Ranker()
     if method == "semantic":
         return SemanticRanker(**kwargs)
-    raise ValueError(f"unknown retrieval method {method!r}; use 'semantic' or 'bm25'")
+    if method == "hybrid":
+        return HybridRanker(**kwargs)
+    raise ValueError(f"unknown retrieval method {method!r}; use 'semantic', 'bm25' or 'hybrid'")

@@ -20,3 +20,4 @@ results/**/predictions.jsonl
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+docs/tools/report.html
