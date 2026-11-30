@@ -194,9 +194,11 @@ async function loadRuns() {
 function runTags(r) {
   return [
     h("span", { class: `tag ${r.mode === "verilit" ? "v" : ""}` }, r.mode === "verilit" ? "VeriLit" : "Baseline"),
-    h("span", { class: "tag" }, r.folder === "eval" ? `test set · ${r.stem}${r.area ? " · " + r.area : ""}` : "asked here"),
+    h("span", { class: "tag" }, RUN_SOURCE[r.folder] ? `${RUN_SOURCE[r.folder]} · ${r.stem}${r.area ? " · " + r.area : ""}` : "asked here"),
   ];
 }
+
+const RUN_SOURCE = { eval_v2: "test set (v2)", eval: "test set (v1)", stress: "stress test (v2)" };
 
 function renderRuns() {
   const q = $("#filter").value.trim().toLowerCase();

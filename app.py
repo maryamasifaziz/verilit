@@ -30,7 +30,12 @@ from verilit.pipeline import ROOT, Config, VeriLit, to_markdown
 from verilit.sources import PaperSearch
 
 WEB = ROOT / "web"
-RUN_DIRS = {"eval": ROOT / "eval" / "runs", "runs": ROOT / "runs"}
+RUN_DIRS = {
+    "eval_v2": ROOT / "eval" / "runs_v2",  # test set, VeriLit v2 (replayed on the same claims)
+    "eval": ROOT / "eval" / "runs",  # test set, VeriLit v1 (the labeled run)
+    "stress": ROOT / "eval" / "stress" / "runs_v2",  # stress test, VeriLit v2
+    "runs": ROOT / "runs",  # questions asked in the demo
+}
 SAFE_STEM = re.compile(r"^[A-Za-z0-9._-]+$")
 
 app = FastAPI(title="VeriLit", docs_url=None, redoc_url=None)

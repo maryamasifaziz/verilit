@@ -1,6 +1,6 @@
 # VeriLit: Self-Verifying Multi-Agent Research Assistant
 
-Project report · Maryam Asif (23k-0505), Nimra Ashraf (23k-0867) · Nov 28, 2026
+Project report · Maryam Asif (23k-0505), Nimra Ashraf (23k-0867) · Nov 30, 2026
 
 ## Abstract
 
