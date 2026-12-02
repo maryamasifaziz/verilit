@@ -230,10 +230,10 @@ class ClaimGenerator:
 class Verifier:
     """The fine-tuned NLI model with calibrated confidence and an acceptance threshold.
 
-    evidence="abstract" (default, chosen on SciFact val) scores the claim against the
-    full title + abstract; "passages" uses the best 3-sentence window. The other mode's
-    P(SUPPORTED) is also recorded (alt_p_supported) so the two can be compared against
-    human labels on the custom test set.
+    evidence="passages" (VeriLit v2's default, set in pipeline.Config) scores the claim
+    against the best 3-sentence window; "abstract" (v1) uses the full title + abstract.
+    The other mode's P(SUPPORTED) is also recorded (alt_p_supported) so the two can be
+    compared against the human labels on the custom test set.
     """
 
     MODES = ("abstract", "passages")

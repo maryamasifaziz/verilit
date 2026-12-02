@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @dataclass
 class Config:
     verify: bool = True  # False = the no-verification baseline
-    retriever: str = "semantic"  # or "bm25"
+    retriever: str = "semantic"  # or "bm25" or "hybrid"
     papers_per_question: int = 5
     max_sub_questions: int = 4
     max_claims: int = 3  # per sub-question

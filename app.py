@@ -5,7 +5,7 @@ Run:
 
 Asking a question needs GEMINI_API_KEY (or VERILIT_LLM=groq + GROQ_API_KEY) and, for
 verification, the fine-tuned Verifier in models/verifier. "Saved runs" needs neither: it
-shows earlier results from eval/runs/ and runs/ without calling any API.
+shows the test-set, stress-test and earlier demo runs without calling any API.
 """
 
 from __future__ import annotations
