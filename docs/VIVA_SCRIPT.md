@@ -2,7 +2,7 @@
 
 What to say, what to click and what every line of code does. Read the quoted parts out loud.
 
-1. Project talk (about 5 minutes)  2. Live demo (about 4 minutes)  3. Code tour (about 3 minutes)  4. Code questions  5. Every line of the core files  6. Other files
+1. Project talk (about 5 minutes)  2. Live demo (about 4 minutes)  3. Code tour (about 3 minutes)  4. Code questions  5. Every line of the core files  6. Every line of the evaluation scripts and the demo page
 
 ## 1. The project talk
 
@@ -3765,19 +3765,2918 @@ scripts/score_eval.py reads the hand labels and runs and computes kappa, unsuppo
   78      main()
 ```
 
-## 6. The other files
+## 6. Every line of the evaluation scripts and the demo page (1,976 lines)
 
-| File | What it does |
-|---|---|
-| `verilit/scifact.py` | Helpers for SciFact files: read and write .jsonl (one JSON record per line), build the passage windows for each pair, and join a paper's title and abstract into the evidence text. |
-| `scripts/download_scifact.py` | Downloads the public SciFact release (claims and the 5,183-abstract corpus) into data/raw/scifact. Run once. |
-| `scripts/eval_verifier.py` | Scores any NLI model on a SciFact split and saves metrics.json and predictions.jsonl. We ran it three times: off-the-shelf model (0.431 macro-F1), fine-tuned (0.738), and fine-tuned with calibration (ECE 0.062). Options choose the model, split, calibration and evidence mode. |
-| `scripts/eval_retrieval.py` | For every SciFact test claim with evidence (188), searches all 5,183 abstracts with BM25, semantic and hybrid ranking and computes Recall@k and Hit@k. The semantic embeddings are computed once and shared with hybrid. |
-| `scripts/eval_detail_check.py` | Runs the LLM detail check on SciFact validation or test pairs and compares five accept rules (NLI full abstract, NLI passage, detail check alone, and each NLI mode followed by the detail check). This is how v2's settings were chosen on validation. |
-| `scripts/run_eval_set.py` | Runs the 25 test questions through VeriLit (resumable if the quota runs out), then builds the blind labeling sheets: every original claim plus changed final claims, shuffled, without the Verifier's verdict, with 30 shared rows for the agreement score. |
-| `scripts/replay_eval_set.py` | Re-runs only verification on the saved test-set runs with the current (v2) settings, using pipeline.replay(), so v1 and v2 are compared on exactly the same claims. Lists any newly presented claims that still need labels. |
-| `scripts/run_stress_test.py` | The pre-planned stress test: draws 10 questions with seed 2026 (stratified by area), runs v2 with the loose generator, replays v1's settings on the same claims, and builds one labeling sheet. |
-| `scripts/score_eval.py` | Turns the hand labels into the results: Cohen's kappa on shared rows (and a disagreements file to settle), unsupported-claim rate, citation correctness and coverage for baseline and VeriLit, feedback-loop success, and the Verifier's precision and recall against the labels. |
-| `web/index.html` | The page's structure: top bar with logo and status chips, the Ask form with example chips and the Settings panel (threshold, retries, papers, claims, retrieval, evidence, detail check, compare), the progress stepper and live log, and the Saved runs view. |
-| `web/app.js` | The page's behaviour: reads the settings, opens a server-sent-events connection to /api/ask, moves the stepper and colours the log as events arrive, then draws the result: the review with references, claim cards with a confidence bar against the threshold, the 'How it was checked' timeline, the VeriLit/Baseline toggle and the saved-run cards with a filter. |
-| `web/app.css` | The page's look: colours for light and dark mode, the stepper, claim cards, confidence bars and layout for phones and laptops. |
+### `verilit/scifact.py` (30 lines)
+
+*Helpers for reading and writing SciFact files.*
+
+> Small shared helpers: read and write .jsonl files, build passage windows for each pair, and turn a paper into title plus abstract.
+
+**Lines 1–8.** Docstring and imports.
+
+```python
+   1  """Reading the SciFact files (shared by the data and evaluation scripts)."""
+   2  
+   3  from __future__ import annotations
+   4  
+   5  import json
+   6  from pathlib import Path
+   7  
+   8  
+```
+
+**Lines 9–13.** read_jsonl(): reads a .jsonl file, one JSON record per line, skipping empty lines.
+
+```python
+   9  def read_jsonl(path: Path) -> list[dict]:
+  10      with open(path, encoding="utf-8") as fh:
+  11          return [json.loads(line) for line in fh if line.strip()]
+  12  
+  13  
+```
+
+**Lines 14–19.** write_jsonl(): writes records back, one JSON object per line.
+
+```python
+  14  def write_jsonl(path: Path, rows: list[dict]) -> None:
+  15      with open(path, "w", encoding="utf-8") as fh:
+  16          for row in rows:
+  17              fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+  18  
+  19  
+```
+
+**Lines 20–27.** pair_passages(): for each processed pair, looks up its paper in the SciFact corpus and builds the candidate passages (full abstract plus 3-sentence windows) used by best-passage scoring.
+
+```python
+  20  def pair_passages(pairs: list[dict], raw_dir: Path) -> list[list[str]]:
+  21      """Candidate passages (full abstract + 3-sentence windows) for each processed pair."""
+  22      from verilit.nli import make_passages
+  23  
+  24      corpus = {d["doc_id"]: d for d in read_jsonl(Path(raw_dir) / "corpus.jsonl")}
+  25      return [make_passages(corpus[p["doc_id"]]["title"], corpus[p["doc_id"]]["abstract"]) for p in pairs]
+  26  
+  27  
+```
+
+**Lines 28–30.** evidence_text(): one paper as a single string, title plus all abstract sentences. This is what the Verifier and the rankers read.
+
+```python
+  28  def evidence_text(doc: dict) -> str:
+  29      """A paper as one string: title + full abstract (what the Verifier and retrievers see)."""
+  30      return " ".join([doc["title"].strip(), *[s.strip() for s in doc["abstract"]]])
+```
+
+### `scripts/download_scifact.py` (56 lines)
+
+*Downloads the SciFact dataset.*
+
+> Run once: it downloads the public SciFact release and keeps only the four files we need.
+
+**Lines 1–6.** Docstring: what it downloads and how to run it.
+
+```python
+   1  """Download the SciFact dataset (Wadden et al., 2020) into data/raw/scifact/.
+   2  
+   3  Usage:
+   4      python scripts/download_scifact.py
+   5  """
+   6  
+```
+
+**Lines 7–20.** Imports and constants: the download address, the four files we need (corpus, train, dev and test claims) and the output folder.
+
+```python
+   7  from __future__ import annotations
+   8  
+   9  import argparse
+  10  import shutil
+  11  import tarfile
+  12  import tempfile
+  13  import urllib.request
+  14  from pathlib import Path
+  15  
+  16  URL = "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz"
+  17  FILES = ["corpus.jsonl", "claims_train.jsonl", "claims_dev.jsonl", "claims_test.jsonl"]
+  18  ROOT = Path(__file__).resolve().parents[1]
+  19  
+  20  
+```
+
+**Lines 21–26.** Command-line options: where to save, and --force to download again.
+
+```python
+  21  def main() -> None:
+  22      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  23      parser.add_argument("--out", type=Path, default=ROOT / "data" / "raw" / "scifact")
+  24      parser.add_argument("--force", action="store_true", help="download again even if the files exist")
+  25      args = parser.parse_args()
+  26  
+```
+
+**Lines 27–31.** If all four files are already there, it stops without downloading.
+
+```python
+  27      args.out.mkdir(parents=True, exist_ok=True)
+  28      if not args.force and all((args.out / f).exists() for f in FILES):
+  29          print(f"SciFact already in {args.out} (use --force to download again)")
+  30          return
+  31  
+```
+
+**Lines 32–37.** Downloads the archive into a temporary folder.
+
+```python
+  32      with tempfile.TemporaryDirectory() as tmp:
+  33          archive = Path(tmp) / "scifact.tar.gz"
+  34          print(f"Downloading {URL} ...")
+  35          with urllib.request.urlopen(URL) as resp, open(archive, "wb") as fh:
+  36              shutil.copyfileobj(resp, fh)
+  37  
+```
+
+**Lines 38–48.** Extracts only the four files, by exact name. This is a safety choice: nothing in the archive can write anywhere else on the computer.
+
+```python
+  38          # Copy out only the files we need, by exact name, so nothing in the
+  39          # archive can write anywhere else.
+  40          with tarfile.open(archive, "r:gz") as tar:
+  41              for name in FILES:
+  42                  member = tar.getmember(f"data/{name}")
+  43                  src = tar.extractfile(member)
+  44                  if src is None:
+  45                      raise RuntimeError(f"data/{name} in the archive is not a regular file")
+  46                  with src, open(args.out / name, "wb") as dst:
+  47                      shutil.copyfileobj(src, dst)
+  48  
+```
+
+**Lines 49–54.** Prints how many lines each file has, as a quick check.
+
+```python
+  49      for name in FILES:
+  50          with open(args.out / name, encoding="utf-8") as fh:
+  51              print(f"  {name:<20} {sum(1 for _ in fh):>5} lines")
+  52      print(f"Saved to {args.out}")
+  53  
+  54  
+```
+
+**Lines 55–56.** Runs main().
+
+```python
+  55  if __name__ == "__main__":
+  56      main()
+```
+
+### `scripts/eval_verifier.py` (116 lines)
+
+*Scores a Verifier model on SciFact.*
+
+> This produced our Verifier table: we ran it on the off-the-shelf model, the fine-tuned model, and the fine-tuned model with calibration.
+
+**Lines 1–16.** Docstring: how to evaluate the baseline, the fine-tuned model and the calibrated model, and which metrics it reports.
+
+```python
+   1  """Evaluate an NLI model as the VeriLit Verifier on a SciFact split.
+   2  
+   3  Baseline (step 2 of the training pipeline): an off-the-shelf NLI model, no fine-tuning.
+   4      python scripts/eval_verifier.py
+   5  
+   6  The fine-tuned Verifier uses the same script, pointed at its folder:
+   7      python scripts/eval_verifier.py --model models/verifier --name finetuned
+   8  
+   9  And after calibrate_verifier.py, with the fitted temperature applied:
+  10      python scripts/eval_verifier.py --model models/verifier --calibrated --name calibrated
+  11  
+  12  Writes results/<name>_<split>/metrics.json and predictions.jsonl. Reports
+  13  accuracy, macro precision/recall/F1 over the three labels, per-label scores,
+  14  the confusion matrix and expected calibration error (ECE).
+  15  """
+  16  
+```
+
+**Lines 17–32.** Imports and constants; the default model is the off-the-shelf NLI model, so running it with no options gives the baseline.
+
+```python
+  17  from __future__ import annotations
+  18  
+  19  import argparse
+  20  import json
+  21  import time
+  22  from pathlib import Path
+  23  
+  24  from verilit.labels import LABELS
+  25  from verilit.metrics import classification_metrics, format_metrics
+  26  from verilit.nli import NLIVerifier
+  27  from verilit.scifact import pair_passages
+  28  
+  29  ROOT = Path(__file__).resolve().parents[1]
+  30  DEFAULT_MODEL = "cross-encoder/nli-deberta-v3-small"
+  31  
+  32  
+```
+
+**Lines 33–50.** Command-line options: which model, a name for the results folder, which split (dev by default, our test set), calibration on or off, a manual temperature, the evidence mode, batch size, maximum length and a quick-test limit.
+
+```python
+  33  def main() -> None:
+  34      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  35      parser.add_argument("--model", default=DEFAULT_MODEL, help="Hugging Face model name or local folder")
+  36      parser.add_argument("--name", default="baseline", help="label for the results folder")
+  37      parser.add_argument("--split", default="dev", choices=["train", "val", "dev"])
+  38      parser.add_argument("--data", type=Path, default=ROOT / "data" / "processed" / "scifact")
+  39      parser.add_argument("--results", type=Path, default=ROOT / "results")
+  40      parser.add_argument("--calibrated", action="store_true",
+  41                          help="apply the temperature saved by calibrate_verifier.py in the model folder")
+  42      parser.add_argument("--temperature", type=float, default=None, help="use this temperature instead (overrides)")
+  43      parser.add_argument("--evidence", default="abstract", choices=["abstract", "passages"],
+  44                          help="score the claim against the full abstract, or the best of its 3-sentence passages")
+  45      parser.add_argument("--raw", type=Path, default=ROOT / "data" / "raw" / "scifact")
+  46      parser.add_argument("--batch-size", type=int, default=16)
+  47      parser.add_argument("--max-length", type=int, default=512)
+  48      parser.add_argument("--limit", type=int, default=None, help="only the first N pairs (quick test)")
+  49      args = parser.parse_args()
+  50  
+```
+
+**Lines 51–58.** Loads the (abstract, claim, label) pairs of the chosen split.
+
+```python
+  51      path = args.data / f"{args.split}.jsonl"
+  52      if not path.exists():
+  53          raise SystemExit(f"{path} not found. Run: python scripts/prepare_scifact.py")
+  54      with open(path, encoding="utf-8") as fh:
+  55          pairs = [json.loads(line) for line in fh if line.strip()]
+  56      if args.limit:
+  57          pairs = pairs[: args.limit]
+  58  
+```
+
+**Lines 59–69.** Loads the model, with the calibration temperature if requested, and prints what is being evaluated.
+
+```python
+  59      verifier = NLIVerifier.load(
+  60          args.model, max_length=args.max_length, batch_size=args.batch_size,
+  61          use_calibration=args.calibrated, evidence=args.evidence,
+  62      )
+  63      if args.temperature is not None:
+  64          verifier.temperature = args.temperature
+  65      print(
+  66          f"model: {args.model}   device: {verifier.device}   split: {args.split} ({len(pairs)} pairs)   "
+  67          f"evidence: {args.evidence}   temperature: {verifier.temperature:.3f}"
+  68      )
+  69  
+```
+
+**Lines 70–77.** Predicts probabilities for every pair, using full abstracts or best passages, and times it.
+
+```python
+  70      start = time.time()
+  71      claims = [p["claim"] for p in pairs]
+  72      if args.evidence == "passages":
+  73          probs = verifier.predict_proba_passages(pair_passages(pairs, args.raw), claims)
+  74      else:
+  75          probs = verifier.predict_proba([p["evidence"] for p in pairs], claims)
+  76      seconds = time.time() - start
+  77  
+```
+
+**Lines 78–87.** Computes accuracy, macro-F1, per-label scores, the confusion matrix and ECE, and records the settings with them.
+
+```python
+  78      metrics = classification_metrics([p["label"] for p in pairs], probs)
+  79      metrics.update(
+  80          model=args.model,
+  81          split=args.split,
+  82          evidence=args.evidence,
+  83          temperature=verifier.temperature,
+  84          max_length=args.max_length,
+  85          seconds=round(seconds, 1),
+  86      )
+  87  
+```
+
+**Lines 88–109.** Saves metrics.json and predictions.jsonl (each pair's gold label, predicted label, confidence and all three probabilities). The predictions were reused later to compare accept rules.
+
+```python
+  88      out_dir = args.results / f"{args.name}_{args.split}"
+  89      out_dir.mkdir(parents=True, exist_ok=True)
+  90      with open(out_dir / "metrics.json", "w", encoding="utf-8") as fh:
+  91          json.dump(metrics, fh, indent=2)
+  92      with open(out_dir / "predictions.jsonl", "w", encoding="utf-8") as fh:
+  93          for pair, row in zip(pairs, probs):
+  94              fh.write(
+  95                  json.dumps(
+  96                      {
+  97                          "claim_id": pair["claim_id"],
+  98                          "doc_id": pair["doc_id"],
+  99                          "claim": pair["claim"],
+ 100                          "gold": pair["label"],
+ 101                          "pred": LABELS[int(row.argmax())],
+ 102                          "confidence": float(row.max()),
+ 103                          "probs": {label: float(p) for label, p in zip(LABELS, row)},
+ 104                      },
+ 105                      ensure_ascii=False,
+ 106                  )
+ 107                  + "\n"
+ 108              )
+ 109  
+```
+
+**Lines 110–114.** Prints the metrics table.
+
+```python
+ 110      print()
+ 111      print(format_metrics(metrics))
+ 112      print(f"\n{seconds:.0f}s. Saved to {out_dir}")
+ 113  
+ 114  
+```
+
+**Lines 115–116.** Runs main().
+
+```python
+ 115  if __name__ == "__main__":
+ 116      main()
+```
+
+### `scripts/eval_retrieval.py` (99 lines)
+
+*Compares BM25, semantic and hybrid search on SciFact.*
+
+> This produced our retrieval table: each test claim searches all 5,183 abstracts, and we check how many of the correct abstracts appear in the top k.
+
+**Lines 1–17.** Docstring: what Recall@k and Hit@k mean, why claims without evidence are skipped, and why this is a harder test than the real pipeline.
+
+```python
+   1  """Evaluate retrieval on SciFact: semantic search, keyword (BM25) search and hybrid (RRF of both).
+   2  
+   3  For every SciFact claim that has evidence, both rankers search all 5,183 SciFact
+   4  abstracts with the claim as the query. Recall@k is the share of gold evidence
+   5  abstracts that appear in the top k, i.e. whether the retrieved text contains the
+   6  evidence needed to verify the claim. Hit@k is the share of claims with at least
+   7  one gold abstract in the top k. Claims without evidence (NEI) have no gold
+   8  abstract and are skipped.
+   9  
+  10  In the VeriLit pipeline the ranker only chooses among a few dozen candidates
+  11  from Semantic Scholar / arXiv, so this 5,183-abstract search is the harder test.
+  12  
+  13  Usage:
+  14      python scripts/eval_retrieval.py
+  15      python scripts/eval_retrieval.py --methods bm25          # keyword only (seconds)
+  16  """
+  17  
+```
+
+**Lines 18–31.** Imports and the cutoffs we report: k = 1, 3, 5, 10 and 20.
+
+```python
+  18  from __future__ import annotations
+  19  
+  20  import argparse
+  21  import json
+  22  import time
+  23  from pathlib import Path
+  24  
+  25  from verilit.retrieval import DEFAULT_EMBEDDING_MODEL, make_ranker
+  26  from verilit.scifact import evidence_text, read_jsonl
+  27  
+  28  ROOT = Path(__file__).resolve().parents[1]
+  29  KS = [1, 3, 5, 10, 20]
+  30  
+  31  
+```
+
+**Lines 32–41.** Command-line options: which claims (dev), which rankers, the embedding model and folders.
+
+```python
+  32  def main() -> None:
+  33      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  34      parser.add_argument("--split", default="dev", choices=["train", "dev"], help="which SciFact claims to use")
+  35      parser.add_argument("--methods", nargs="+", default=["bm25", "semantic", "hybrid"],
+  36                          choices=["bm25", "semantic", "hybrid"])
+  37      parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
+  38      parser.add_argument("--raw", type=Path, default=ROOT / "data" / "raw" / "scifact")
+  39      parser.add_argument("--results", type=Path, default=ROOT / "results")
+  40      args = parser.parse_args()
+  41  
+```
+
+**Lines 42–47.** Loads the 5,183 abstracts as title plus abstract text.
+
+```python
+  42      if not (args.raw / "corpus.jsonl").exists():
+  43          raise SystemExit(f"No SciFact data in {args.raw}. Run: python scripts/download_scifact.py")
+  44      corpus = read_jsonl(args.raw / "corpus.jsonl")
+  45      doc_ids = [d["doc_id"] for d in corpus]
+  46      texts = [evidence_text(d) for d in corpus]
+  47  
+```
+
+**Lines 48–53.** Keeps the claims that have evidence (188), uses each claim as a query, and stores its gold abstract ids (209 in total).
+
+```python
+  48      claims = [c for c in read_jsonl(args.raw / f"claims_{args.split}.jsonl") if c["evidence"]]
+  49      queries = [c["claim"] for c in claims]
+  50      gold = [{int(doc_id) for doc_id in c["evidence"]} for c in claims]
+  51      n_gold = sum(len(g) for g in gold)
+  52      print(f"{len(corpus)} abstracts, {len(claims)} {args.split} claims with evidence, {n_gold} gold abstracts")
+  53  
+```
+
+**Lines 54–55.** Prepares the results. semantic will hold the embedded corpus so it is computed only once.
+
+```python
+  54      semantic = None  # embed the corpus once and share it with the hybrid ranker
+  55      results = {"split": args.split, "claims": len(claims), "gold_abstracts": n_gold, "corpus": len(corpus), "methods": {}}
+```
+
+**Lines 56–71.** For each method: BM25 is fitted directly; semantic embeds the corpus once (about 6 minutes on CPU); hybrid reuses those embeddings and adds BM25. Each ranker returns the top 20 abstracts per claim.
+
+```python
+  56      for method in args.methods:
+  57          start = time.time()
+  58          if method == "bm25":
+  59              ranker = make_ranker("bm25").fit(texts)
+  60          else:
+  61              if semantic is None:
+  62                  semantic = make_ranker("semantic", model_name=args.embedding_model).fit(texts, show_progress=True)
+  63              if method == "semantic":
+  64                  ranker = semantic
+  65              else:  # hybrid: reuse the corpus embeddings, add BM25 and fuse
+  66                  ranker = make_ranker("hybrid", semantic=semantic)
+  67                  ranker.bm25.fit(texts)
+  68                  ranker._n = len(texts)
+  69          hits = ranker.search(queries, k=max(KS))
+  70          retrieved = [[doc_ids[i] for i, _ in h] for h in hits]
+  71  
+```
+
+**Lines 72–82.** Recall@k = gold abstracts found in the top k divided by all gold abstracts; Hit@k = share of claims with at least one gold abstract in the top k. It also records the time taken.
+
+```python
+  72          scores = {}
+  73          for k in KS:
+  74              found = sum(len(g & set(r[:k])) for g, r in zip(gold, retrieved))
+  75              any_found = sum(bool(g & set(r[:k])) for g, r in zip(gold, retrieved))
+  76              scores[f"recall@{k}"] = found / n_gold
+  77              scores[f"hit@{k}"] = any_found / len(claims)
+  78          scores["seconds"] = round(time.time() - start, 1)
+  79          if method != "bm25":
+  80              scores["embedding_model"] = args.embedding_model
+  81          results["methods"][method] = scores
+  82  
+```
+
+**Lines 83–90.** Prints the table of all methods and cutoffs.
+
+```python
+  83      print(f"\n{'':<10}" + "".join(f"{'R@' + str(k):>8}" for k in KS) + "".join(f"{'Hit@' + str(k):>9}" for k in KS))
+  84      for method, s in results["methods"].items():
+  85          print(
+  86              f"{method:<10}"
+  87              + "".join(f"{s[f'recall@{k}']:>8.3f}" for k in KS)
+  88              + "".join(f"{s[f'hit@{k}']:>9.3f}" for k in KS)
+  89          )
+  90  
+```
+
+**Lines 91–97.** Saves results/retrieval_dev.json.
+
+```python
+  91      args.results.mkdir(parents=True, exist_ok=True)
+  92      out = args.results / f"retrieval_{args.split}.json"
+  93      with open(out, "w", encoding="utf-8") as fh:
+  94          json.dump(results, fh, indent=2)
+  95      print(f"\nSaved to {out}")
+  96  
+  97  
+```
+
+**Lines 98–99.** Runs main().
+
+```python
+  98  if __name__ == "__main__":
+  99      main()
+```
+
+### `scripts/eval_detail_check.py` (103 lines)
+
+*Tests the LLM detail check on SciFact (how v2 was chosen).*
+
+> This is how we chose v2 without touching our test labels: it compares five accept rules on SciFact validation and test pairs.
+
+**Lines 1–15.** Docstring: what it measures and how to run it.
+
+```python
+   1  """Evaluate the LLM detail check on SciFact, alone and after the NLI Verifier.
+   2  
+   3  The pipeline accepts a claim when the NLI Verifier's calibrated P(SUPPORTED) clears
+   4  the threshold and, with the detail check on, the LLM also finds every detail of the
+   5  claim in the abstract. This script measures that accept decision against the gold
+   6  SciFact labels (SUPPORTED vs. not), for NLI alone, the detail check alone and both.
+   7  
+   8      python scripts/eval_detail_check.py --split val
+   9      python scripts/eval_detail_check.py --split dev
+  10  
+  11  Needs the NLI predictions from eval_verifier.py (--calibrated, both evidence modes)
+  12  and an LLM key (see verilit/llm.py). Replies are cached, so a re-run is free.
+  13  Writes results/detail_check_<split>.json.
+  14  """
+  15  
+```
+
+**Lines 16–28.** Imports: the DetailChecker, the label names and the LLM client.
+
+```python
+  16  from __future__ import annotations
+  17  
+  18  import argparse
+  19  import json
+  20  from pathlib import Path
+  21  
+  22  from verilit.agents import DetailChecker
+  23  from verilit.labels import SUPPORTED
+  24  from verilit.llm import LLM
+  25  
+  26  ROOT = Path(__file__).resolve().parents[1]
+  27  
+  28  
+```
+
+**Lines 29–38.** scores(): precision, recall and F1 of an accept decision against the gold 'is it Supported' answers, plus the counts of false accepts and false rejects.
+
+```python
+  29  def scores(accept: list[bool], gold: list[bool]) -> dict:
+  30      tp = sum(a and g for a, g in zip(accept, gold))
+  31      fp = sum(a and not g for a, g in zip(accept, gold))
+  32      fn = sum(g and not a for a, g in zip(accept, gold))
+  33      p = tp / (tp + fp) if tp + fp else 0.0
+  34      r = tp / (tp + fn) if tp + fn else 0.0
+  35      return {"precision": round(p, 3), "recall": round(r, 3), "f1": round(2 * p * r / (p + r), 3) if p + r else 0.0,
+  36              "accepted": tp + fp, "false_accepts": fp, "false_rejects": fn}
+  37  
+  38  
+```
+
+**Lines 39–49.** Command-line options: which split, where the saved NLI predictions are, the threshold, and an optional different LLM for the check.
+
+```python
+  39  def main() -> None:
+  40      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  41      parser.add_argument("--split", default="val", choices=["val", "dev"])
+  42      parser.add_argument("--data", type=Path, default=ROOT / "data" / "processed" / "scifact")
+  43      parser.add_argument("--abstract-preds", type=Path, help="predictions.jsonl from eval_verifier.py --evidence abstract")
+  44      parser.add_argument("--passage-preds", type=Path, help="predictions.jsonl from eval_verifier.py --evidence passages")
+  45      parser.add_argument("--threshold", type=float, default=0.7)
+  46      parser.add_argument("--model", default=None, help="LLM for the detail check (default: the pipeline's LLM)")
+  47      parser.add_argument("--results", type=Path, default=ROOT / "results")
+  48      args = parser.parse_args()
+  49  
+```
+
+**Lines 50–57.** Finds the NLI predictions saved by eval_verifier.py for both evidence modes, and loads the pairs.
+
+```python
+  50      default = {"dev": ("calibrated_dev", "calibrated_passages_dev"),
+  51                 "val": ("calibrated_val", "calibrated_passages_val")}[args.split]
+  52      a_path = args.abstract_preds or args.results / default[0] / "predictions.jsonl"
+  53      p_path = args.passage_preds or args.results / default[1] / "predictions.jsonl"
+  54  
+  55      with open(args.data / f"{args.split}.jsonl", encoding="utf-8") as fh:
+  56          pairs = [json.loads(line) for line in fh if line.strip()]
+  57  
+```
+
+**Lines 58–65.** Reads P(Supported) for each pair under both modes, and the gold answer (Supported or not).
+
+```python
+  58      def load(path: Path) -> dict:
+  59          with open(path, encoding="utf-8") as fh:
+  60              return {(r["claim_id"], r["doc_id"]): r["probs"][SUPPORTED] for r in map(json.loads, fh)}
+  61  
+  62      p_abs, p_pas = load(a_path), load(p_path)
+  63      keys = [(p["claim_id"], p["doc_id"]) for p in pairs]
+  64      gold = [p["label"] == SUPPORTED for p in pairs]
+  65  
+```
+
+**Lines 66–71.** Runs the detail check on every pair (6 per LLM request), giving it the abstract without the title, and reports how many requests were sent or cached.
+
+```python
+  66      checker = DetailChecker(LLM(model=args.model))
+  67      # SciFact's evidence text is "title abstract"; give the checker the abstract on its own.
+  68      items = [(p["claim"], p["title"], p["evidence"][len(p["title"]):].strip()) for p in pairs]
+  69      detail = checker.run_many(items)
+  70      print(f"{len(pairs)} pairs, {checker.llm.requests} LLM requests ({checker.llm.cache_hits} cached)")
+  71  
+```
+
+**Lines 72–86.** Compares five accept rules: NLI on the full abstract, NLI on the best passage, the detail check alone, and each NLI mode followed by the detail check. Prints precision, recall, F1, false accepts and false rejects.
+
+```python
+  72      t = args.threshold
+  73      nli_abs = [p_abs[k] >= t for k in keys]
+  74      nli_pas = [p_pas[k] >= t for k in keys]
+  75      llm_ok = [d.supported for d in detail]
+  76      rows = {
+  77          "nli_abstract": scores(nli_abs, gold),
+  78          "nli_passages": scores(nli_pas, gold),
+  79          "detail_check_only": scores(llm_ok, gold),
+  80          "nli_abstract+detail": scores([a and b for a, b in zip(nli_abs, llm_ok)], gold),
+  81          "nli_passages+detail": scores([a and b for a, b in zip(nli_pas, llm_ok)], gold),
+  82      }
+  83      for name, m in rows.items():
+  84          print(f"{name:<22} P {m['precision']:.3f}  R {m['recall']:.3f}  F1 {m['f1']:.3f}  "
+  85                f"false accepts {m['false_accepts']:>3}  false rejects {m['false_rejects']:>3}")
+  86  
+```
+
+**Lines 87–92.** Shows how often the detail check said 'supported' for each gold label, a quick sanity check.
+
+```python
+  87      by_label = {}
+  88      for p, ok in zip(pairs, llm_ok):
+  89          by_label.setdefault(p["label"], []).append(ok)
+  90      print("detail check 'supported' rate by gold label:",
+  91            {k: round(sum(v) / len(v), 3) for k, v in by_label.items()})
+  92  
+```
+
+**Lines 93–101.** Saves the results to results/detail_check_<split>.json.
+
+```python
+  93      suffix = f"_{args.model}" if args.model else ""
+  94      out = args.results / f"detail_check_{args.split}{suffix}.json"
+  95      with open(out, "w", encoding="utf-8") as fh:
+  96          json.dump({"split": args.split, "pairs": len(pairs), "threshold": t, "llm": checker.llm.model,
+  97                     "accept_vs_supported": rows,
+  98                     "detail_supported_rate_by_gold": {k: sum(v) / len(v) for k, v in by_label.items()}}, fh, indent=1)
+  99      print(f"Saved {out.relative_to(ROOT)}")
+ 100  
+ 101  
+```
+
+**Lines 102–103.** Runs main().
+
+```python
+ 102  if __name__ == "__main__":
+ 103      main()
+```
+
+### `scripts/run_eval_set.py` (164 lines)
+
+*Runs the 25 test questions and builds the blind labeling sheets.*
+
+> This created our main test: it runs every question, saves each run, and then builds one labeling sheet per annotator.
+
+**Lines 1–23.** Docstring: it is resumable if the quota runs out, what goes in the sheets, the 30 shared rows, and that existing sheets are never overwritten.
+
+```python
+   1  """Run VeriLit on the custom test set and build the blind labeling sheets.
+   2  
+   3  Runs every question in eval/questions.csv and saves eval/runs/<id>.json (+ .md).
+   4  Questions that already have a run are skipped, so if the free LLM quota runs out,
+   5  run the script again later and it continues where it stopped.
+   6  
+   7  When every question has a run, it writes one labeling sheet per annotator to
+   8  eval/labels/labels_<name>.csv. Each row is a claim with the abstract of the
+   9  paper it cites, without the Verifier's verdict. A claim is labeled in its
+  10  original form (that is also the no-verification baseline's claim) and, if the
+  11  feedback loop changed it and VeriLit verified it, in its final form. A shared
+  12  set of rows (default 30) goes to both annotators to measure agreement; the rest
+  13  are split between them. Existing sheets are never overwritten unless you pass
+  14  --force-sheets, so labels can't be lost by re-running.
+  15  
+  16  Usage:
+  17      python scripts/run_eval_set.py
+  18      python scripts/run_eval_set.py --limit 2            # try the first two questions
+  19      python scripts/run_eval_set.py --only-sheets        # just (re)build sheets from existing runs
+  20  Then label (see eval/LABELING.md) and score:
+  21      python scripts/score_eval.py
+  22  """
+  23  
+```
+
+**Lines 24–38.** Imports and the eval folder.
+
+```python
+  24  from __future__ import annotations
+  25  
+  26  import argparse
+  27  import csv
+  28  import json
+  29  import random
+  30  import sys
+  31  from pathlib import Path
+  32  
+  33  from verilit.llm import LLMError
+  34  from verilit.pipeline import ROOT, Config, VeriLit, to_markdown
+  35  
+  36  EVAL = ROOT / "eval"
+  37  
+  38  
+```
+
+**Lines 39–47.** show() prints a path relative to the project. SHEET_COLUMNS are the labeling sheet's columns: item id, label, notes, claim, paper title, abstract, link and question.
+
+```python
+  39  def show(path: Path) -> str:
+  40      """Path relative to the project folder when inside it, else as given."""
+  41      try:
+  42          return str(path.resolve().relative_to(ROOT))
+  43      except ValueError:
+  44          return str(path)
+  45  SHEET_COLUMNS = ["item_id", "label", "notes", "claim", "paper_title", "paper_abstract", "paper_url", "question"]
+  46  
+  47  
+```
+
+**Lines 48–52.** read_questions(): reads eval/questions.csv, skipping empty rows.
+
+```python
+  48  def read_questions(path: Path) -> list[dict]:
+  49      with open(path, encoding="utf-8") as fh:
+  50          return [row for row in csv.DictReader(fh) if row.get("question", "").strip()]
+  51  
+  52  
+```
+
+**Lines 53–67.** build_items(): what needs a label: every original claim (these are also the baseline's claims), plus the final form of any claim the loop changed and verified.
+
+```python
+  53  def build_items(runs: dict[str, dict]) -> list[dict]:
+  54      """Claims to label: every original claim, plus the final form of verified claims the loop changed."""
+  55      items = []
+  56      for qid, rec in runs.items():
+  57          for c in rec["claims"]:
+  58              o = c["original"]
+  59              items.append({"item_id": f"{qid}-{c['id']}-o", "qid": qid, "claim_id": c["id"], "kind": "original",
+  60                            "text": o["text"], "paper_id": o["paper_id"]})
+  61              f = c["final"]
+  62              if c["status"] == "verified" and (f["text"], f["paper_id"]) != (o["text"], o["paper_id"]):
+  63                  items.append({"item_id": f"{qid}-{c['id']}-f", "qid": qid, "claim_id": c["id"], "kind": "final",
+  64                                "text": f["text"], "paper_id": f["paper_id"]})
+  65      return items
+  66  
+  67  
+```
+
+**Lines 68–76.** build_sheets() refuses to overwrite existing sheets unless --force-sheets is given, so labels can't be lost by re-running.
+
+```python
+  68  def build_sheets(runs: dict[str, dict], questions: dict[str, str], annotators: list[str], overlap: int,
+  69                   seed: int, labels_dir: Path, force: bool) -> None:
+  70      sheets = {name: labels_dir / f"labels_{name}.csv" for name in annotators}
+  71      existing = [p for p in sheets.values() if p.exists()]
+  72      if existing and not force:
+  73          print(f"Labeling sheets already exist ({', '.join(p.name for p in existing)}); not overwriting. "
+  74                "Use --force-sheets to rebuild them (this discards their labels).")
+  75          return
+  76  
+```
+
+**Lines 77–87.** Shuffles the items with a fixed seed, puts the first 30 in both sheets (to measure agreement) and splits the rest between the two annotators in turn.
+
+```python
+  77      items = build_items(runs)
+  78      rng = random.Random(seed)
+  79      rng.shuffle(items)
+  80      shared = items[: min(overlap, len(items))]
+  81      rest = items[len(shared):]
+  82      assignment = {it["item_id"]: list(annotators) for it in shared}
+  83      for i, it in enumerate(rest):
+  84          assignment[it["item_id"]] = [annotators[i % len(annotators)]]
+  85      for it in items:
+  86          it["annotators"] = assignment[it["item_id"]]
+  87  
+```
+
+**Lines 88–92.** Saves items.json, which records who labels what.
+
+```python
+  88      labels_dir.mkdir(parents=True, exist_ok=True)
+  89      with open(labels_dir / "items.json", "w", encoding="utf-8") as fh:
+  90          json.dump({"annotators": annotators, "overlap": len(shared), "seed": seed, "items": items}, fh,
+  91                    indent=2, ensure_ascii=False)
+  92  
+```
+
+**Lines 93–109.** Writes one CSV per annotator, in a different random order, with the claim, abstract and link but no Verifier verdict, so the labeling is blind. It uses UTF-8 with a BOM so Excel opens it correctly.
+
+```python
+  93      for name, path in sheets.items():
+  94          mine = [it for it in items if name in it["annotators"]]
+  95          rng.shuffle(mine)  # so the shared rows aren't all at the top
+  96          with open(path, "w", encoding="utf-8-sig", newline="") as fh:  # BOM so Excel reads UTF-8
+  97              writer = csv.DictWriter(fh, fieldnames=SHEET_COLUMNS)
+  98              writer.writeheader()
+  99              for it in mine:
+ 100                  paper = runs[it["qid"]]["papers"][it["paper_id"]]
+ 101                  writer.writerow({
+ 102                      "item_id": it["item_id"], "label": "", "notes": "", "claim": it["text"],
+ 103                      "paper_title": paper["title"], "paper_abstract": paper["abstract"],
+ 104                      "paper_url": paper.get("url") or "", "question": questions[it["qid"]],
+ 105                  })
+ 106          print(f"  {show(path)}: {len(mine)} rows")
+ 107      print(f"{len(items)} claims to label ({len(shared)} shared). Labeling guide: eval/LABELING.md")
+ 108  
+ 109  
+```
+
+**Lines 110–123.** Command-line options, including 2 claims per sub-question to keep labeling to about 200 items.
+
+```python
+ 110  def main() -> None:
+ 111      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ 112      parser.add_argument("--questions", type=Path, default=EVAL / "questions.csv")
+ 113      parser.add_argument("--runs", type=Path, default=EVAL / "runs")
+ 114      parser.add_argument("--labels", type=Path, default=EVAL / "labels")
+ 115      parser.add_argument("--max-claims", type=int, default=2, help="claims per sub-question (2 keeps labeling to ~200)")
+ 116      parser.add_argument("--limit", type=int, default=None, help="only the first N questions")
+ 117      parser.add_argument("--annotators", nargs="+", default=["maryam", "nimra"])
+ 118      parser.add_argument("--overlap", type=int, default=30, help="rows labeled by every annotator")
+ 119      parser.add_argument("--seed", type=int, default=13)
+ 120      parser.add_argument("--only-sheets", action="store_true")
+ 121      parser.add_argument("--force-sheets", action="store_true")
+ 122      args = parser.parse_args()
+ 123  
+```
+
+**Lines 124–128.** Loads the questions (optionally only the first few).
+
+```python
+ 124      questions = read_questions(args.questions)
+ 125      if args.limit:
+ 126          questions = questions[: args.limit]
+ 127      args.runs.mkdir(parents=True, exist_ok=True)
+ 128  
+```
+
+**Lines 129–149.** Runs every question that doesn't have a saved run yet. If the LLM quota runs out it stops cleanly, keeping finished questions, so running it again continues. Each run is saved as JSON and Markdown.
+
+```python
+ 129      if not args.only_sheets:
+ 130          todo = [q for q in questions if not (args.runs / f"{q['id']}.json").exists()]
+ 131          print(f"{len(questions) - len(todo)} of {len(questions)} questions already run; {len(todo)} to go.")
+ 132          pipeline = None
+ 133          for n, q in enumerate(todo, start=1):
+ 134              if pipeline is None:
+ 135                  pipeline = VeriLit(Config(max_claims=args.max_claims))
+ 136              print(f"\n[{n}/{len(todo)}] {q['id']}: {q['question']}")
+ 137              try:
+ 138                  record = pipeline.run(q["question"])
+ 139              except LLMError as e:
+ 140                  sys.exit(f"\nStopped: {e}\nRun this script again later; finished questions are kept.")
+ 141              record["question_id"], record["area"] = q["id"], q.get("area", "")
+ 142              with open(args.runs / f"{q['id']}.json", "w", encoding="utf-8") as fh:
+ 143                  json.dump(record, fh, indent=2, ensure_ascii=False)
+ 144              with open(args.runs / f"{q['id']}.md", "w", encoding="utf-8") as fh:
+ 145                  fh.write(to_markdown(record))
+ 146              s = record["stats"]
+ 147              print(f"  -> {s['claims']} claims, {s['verified']} verified, {s['unverified']} unverified; "
+ 148                    f"{s['llm_requests']} LLM requests, {s['seconds']:.0f} s")
+ 149  
+```
+
+**Lines 150–162.** Once all questions have runs, builds the labeling sheets.
+
+```python
+ 150      runs = {}
+ 151      for q in questions:
+ 152          path = args.runs / f"{q['id']}.json"
+ 153          if path.exists():
+ 154              with open(path, encoding="utf-8") as fh:
+ 155                  runs[q["id"]] = json.load(fh)
+ 156      if len(runs) < len(questions):
+ 157          sys.exit(f"Only {len(runs)} of {len(questions)} questions have runs; not building sheets yet.")
+ 158      print("\nBuilding labeling sheets ...")
+ 159      build_sheets(runs, {q["id"]: q["question"] for q in questions}, args.annotators, args.overlap, args.seed,
+ 160                   args.labels, args.force_sheets)
+ 161  
+ 162  
+```
+
+**Lines 163–164.** Runs main().
+
+```python
+ 163  if __name__ == "__main__":
+ 164      main()
+```
+
+### `scripts/replay_eval_set.py` (118 lines)
+
+*Re-runs only verification with v2 on the saved test-set claims.*
+
+> This gave the fair v1 versus v2 comparison: the same sub-questions, papers and claims, only verification run again.
+
+**Lines 1–17.** Docstring: what it replays, where it saves, and the label sheet for any newly presented claims.
+
+```python
+   1  """Re-run verification on the saved test-set runs with the current pipeline settings.
+   2  
+   3  Takes each eval/runs/<id>.json (the first, labeled run) and replays it: the same
+   4  sub-questions, papers and original claims, so the no-verification baseline is
+   5  unchanged, but verification, the feedback loop and the review are run again with
+   6  the current settings (by default: best-passage scoring plus the detail check).
+   7  Saves eval/runs_v2/<id>.json (+ .md).
+   8  
+   9  Then it lists the claims VeriLit now presents that were never labeled (a claim the
+  10  feedback loop rewrote or moved to another paper) and writes a labeling sheet of
+  11  just those to eval/labels_v2/, the same sheet for every annotator so all of them
+  12  are double-labeled. Existing sheets are never overwritten.
+  13  
+  14      python scripts/replay_eval_set.py
+  15      python scripts/replay_eval_set.py --evidence abstract --no-detail-check   # reproduces the first run
+  16  """
+  17  
+```
+
+**Lines 18–31.** Imports and constants.
+
+```python
+  18  from __future__ import annotations
+  19  
+  20  import argparse
+  21  import csv
+  22  import json
+  23  import random
+  24  from pathlib import Path
+  25  
+  26  from verilit.pipeline import ROOT, Config, VeriLit, to_markdown
+  27  
+  28  EVAL = ROOT / "eval"
+  29  SHEET_COLUMNS = ["item_id", "label", "notes", "claim", "paper_title", "paper_abstract", "paper_url", "question"]
+  30  
+  31  
+```
+
+**Lines 32–43.** labeled_claims(): every (claim text, paper) that already has a label, from the first round and any earlier extra round.
+
+```python
+  32  def labeled_claims(labels_dir: Path) -> dict[tuple[str, str], str]:
+  33      """(claim text, paper id) -> item id, for every item already in a labeling round."""
+  34      out = {}
+  35      for d in [labels_dir.parent / "labels", labels_dir]:
+  36          path = d / "items.json"
+  37          if path.exists():
+  38              with open(path, encoding="utf-8") as fh:
+  39                  for it in json.load(fh)["items"]:
+  40                      out[(it["text"].strip(), it["paper_id"])] = it["item_id"]
+  41      return out
+  42  
+  43  
+```
+
+**Lines 44–54.** Command-line options: input and output folders, evidence mode and detail check (v2 by default; v1's settings can be reproduced).
+
+```python
+  44  def main() -> None:
+  45      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  46      parser.add_argument("--runs", type=Path, default=EVAL / "runs")
+  47      parser.add_argument("--out", type=Path, default=EVAL / "runs_v2")
+  48      parser.add_argument("--labels", type=Path, default=EVAL / "labels_v2")
+  49      parser.add_argument("--evidence", default="passages", choices=["abstract", "passages"])
+  50      parser.add_argument("--no-detail-check", action="store_true")
+  51      parser.add_argument("--annotators", nargs="+", default=["maryam", "nimra"])
+  52      parser.add_argument("--seed", type=int, default=13)
+  53      args = parser.parse_args()
+  54  
+```
+
+**Lines 55–77.** For each saved run without a replay yet: builds the pipeline once with the run's settings and calls replay(), which reuses the original claims and re-runs only verification and the review. Saves JSON and Markdown.
+
+```python
+  55      args.out.mkdir(parents=True, exist_ok=True)
+  56      sources = sorted(args.runs.glob("Q*.json"))
+  57      pipeline = None
+  58      for path in sources:
+  59          target = args.out / path.name
+  60          if target.exists():
+  61              continue
+  62          with open(path, encoding="utf-8") as fh:
+  63              old = json.load(fh)
+  64          if pipeline is None:
+  65              pipeline = VeriLit(Config(max_claims=old["config"]["max_claims"], evidence=args.evidence,
+  66                                        detail_check=not args.no_detail_check))
+  67          print(f"== {path.stem}: {old['question']}")
+  68          rec = pipeline.replay(old)
+  69          rec["question_id"], rec["area"] = old.get("question_id", path.stem), old.get("area")
+  70          rec["replayed_from"] = str(path.relative_to(ROOT))
+  71          with open(target, "w", encoding="utf-8") as fh:
+  72              json.dump(rec, fh, indent=1, ensure_ascii=False)
+  73          with open(target.with_suffix(".md"), "w", encoding="utf-8") as fh:
+  74              fh.write(to_markdown(rec))
+  75          print(f"   {rec['stats']['verified']}/{rec['stats']['claims']} verified, "
+  76                f"{rec['stats']['llm_requests']} LLM requests")
+  77  
+```
+
+**Lines 78–93.** Finds claims the new version presents that were never labeled (rewritten claims, or claims moved to another paper).
+
+```python
+  78      # Claims VeriLit now presents that have no label yet.
+  79      known = labeled_claims(args.labels)
+  80      new, seen = [], set()
+  81      runs = {}
+  82      for path in sorted(args.out.glob("Q*.json")):
+  83          with open(path, encoding="utf-8") as fh:
+  84              runs[path.stem] = rec = json.load(fh)
+  85          for c in rec["claims"]:
+  86              f = c["final"]
+  87              key = (f["text"].strip(), f["paper_id"])
+  88              if c["status"] == "verified" and key not in known and key not in seen:
+  89                  seen.add(key)
+  90                  new.append({"item_id": f"{path.stem}-{c['id']}-v2", "qid": path.stem, "claim_id": c["id"],
+  91                              "kind": "final_v2", "text": f["text"], "paper_id": f["paper_id"],
+  92                              "annotators": args.annotators})
+  93      print(f"\n{len(new)} presented claims need labels.")
+```
+
+**Lines 94–102.** If there are none, stops. It never overwrites an existing sheet; otherwise it saves items.json for the new items.
+
+```python
+  94      if not new:
+  95          return
+  96      args.labels.mkdir(parents=True, exist_ok=True)
+  97      items_path = args.labels / "items.json"
+  98      if items_path.exists():
+  99          print(f"{items_path.relative_to(ROOT)} already exists; not overwriting the sheets.")
+ 100          return
+ 101      with open(items_path, "w", encoding="utf-8") as fh:
+ 102          json.dump({"annotators": args.annotators, "items": new}, fh, indent=1, ensure_ascii=False)
+```
+
+**Lines 103–116.** Writes one sheet per annotator with all the new items, each in its own random order.
+
+```python
+ 103      for name in args.annotators:
+ 104          rows = list(new)
+ 105          random.Random(f"{args.seed}-{name}").shuffle(rows)
+ 106          with open(args.labels / f"labels_{name}.csv", "w", newline="", encoding="utf-8") as fh:
+ 107              w = csv.DictWriter(fh, fieldnames=SHEET_COLUMNS)
+ 108              w.writeheader()
+ 109              for it in rows:
+ 110                  p = runs[it["qid"]]["papers"][it["paper_id"]]
+ 111                  w.writerow({"item_id": it["item_id"], "label": "", "notes": "", "claim": it["text"],
+ 112                              "paper_title": p["title"], "paper_abstract": p["abstract"],
+ 113                              "paper_url": p.get("url") or "", "question": runs[it["qid"]]["question"]})
+ 114          print(f"Wrote {(args.labels / f'labels_{name}.csv').relative_to(ROOT)}")
+ 115  
+ 116  
+```
+
+**Lines 117–118.** Runs main().
+
+```python
+ 117  if __name__ == "__main__":
+ 118      main()
+```
+
+### `scripts/run_stress_test.py` (134 lines)
+
+*The pre-planned stress test.*
+
+> This ran the stress test exactly as written in eval/STRESS_TEST.md before it started.
+
+**Lines 1–16.** Docstring: the four steps, and how to score each version afterwards.
+
+```python
+   1  """Run the stress test planned in eval/STRESS_TEST.md and build its labeling sheet.
+   2  
+   3  1. Draws the 10 questions (seed 2026, stratified by area).
+   4  2. Runs VeriLit v2 with the loose Claim Generator -> eval/stress/runs_v2/.
+   5  3. Replays those runs with the first version's settings -> eval/stress/runs_v1/.
+   6  4. Writes eval/stress/labels/: every original claim plus every presented final claim
+   7     not labeled yet, the same rows for every annotator (in a different order each).
+   8  
+   9  Resumable: finished questions are skipped. Existing sheets are never overwritten.
+  10  
+  11      python scripts/run_stress_test.py
+  12  Then label, and score each version:
+  13      python scripts/score_eval.py --labels eval/stress/labels --runs eval/stress/runs_v1 --out stress_v1.json
+  14      python scripts/score_eval.py --labels eval/stress/labels --runs eval/stress/runs_v2 --out stress_v2.json
+  15  """
+  16  
+```
+
+**Lines 17–32.** Imports and constants: the folders, the sheet columns and the draw: 3 NLP, 3 ML, 2 cybersecurity and 2 AI questions.
+
+```python
+  17  from __future__ import annotations
+  18  
+  19  import argparse
+  20  import csv
+  21  import json
+  22  import random
+  23  from pathlib import Path
+  24  
+  25  from verilit.pipeline import ROOT, Config, VeriLit, to_markdown
+  26  
+  27  EVAL = ROOT / "eval"
+  28  STRESS = EVAL / "stress"
+  29  SHEET_COLUMNS = ["item_id", "label", "notes", "claim", "paper_title", "paper_abstract", "paper_url", "question"]
+  30  DRAW = [("NLP", 3), ("ML", 3), ("Cybersecurity", 2), ("AI", 2)]
+  31  
+  32  
+```
+
+**Lines 33–43.** draw_questions(): picks the questions at random with the fixed seed 2026, stratified by area, so the choice can be repeated exactly.
+
+```python
+  33  def draw_questions(path: Path, seed: int = 2026) -> list[dict]:
+  34      with open(path, encoding="utf-8") as fh:
+  35          rows = [r for r in csv.DictReader(fh) if r.get("question", "").strip()]
+  36      rng = random.Random(seed)
+  37      picked = []
+  38      for area, n in DRAW:
+  39          ids = [r["id"] for r in rows if r["area"] == area]
+  40          picked += sorted(rng.sample(ids, n))
+  41      return [r for r in rows if r["id"] in picked]
+  42  
+  43  
+```
+
+**Lines 44–50.** save(): writes a run as JSON and Markdown.
+
+```python
+  44  def save(rec: dict, path: Path) -> None:
+  45      with open(path, "w", encoding="utf-8") as fh:
+  46          json.dump(rec, fh, indent=1, ensure_ascii=False)
+  47      with open(path.with_suffix(".md"), "w", encoding="utf-8") as fh:
+  48          fh.write(to_markdown(rec))
+  49  
+  50  
+```
+
+**Lines 51–62.** Reads options, draws the questions and creates the v1 and v2 folders.
+
+```python
+  51  def main() -> None:
+  52      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  53      parser.add_argument("--annotators", nargs="+", default=["maryam", "nimra"])
+  54      parser.add_argument("--max-claims", type=int, default=2)
+  55      args = parser.parse_args()
+  56  
+  57      questions = draw_questions(EVAL / "questions.csv")
+  58      print("Questions:", ", ".join(q["id"] for q in questions))
+  59      v2_dir, v1_dir, labels_dir = STRESS / "runs_v2", STRESS / "runs_v1", STRESS / "labels"
+  60      v2_dir.mkdir(parents=True, exist_ok=True)
+  61      v1_dir.mkdir(parents=True, exist_ok=True)
+  62  
+```
+
+**Lines 63–71.** For each question: runs VeriLit v2 with the loose claim generator (the stress condition), unless already done.
+
+```python
+  63      v2 = v1 = None
+  64      for q in questions:
+  65          path = v2_dir / f"{q['id']}.json"
+  66          if not path.exists():
+  67              v2 = v2 or VeriLit(Config(max_claims=args.max_claims, generator_style="loose"))
+  68              print(f"== v2 {q['id']}: {q['question']}")
+  69              rec = v2.run(q["question"])
+  70              rec["question_id"], rec["area"] = q["id"], q["area"]
+  71              save(rec, path)
+```
+
+**Lines 72–83.** Replays the same claims with v1's settings (full abstract, no detail check), so both versions judge exactly the same claims.
+
+```python
+  72          out = v1_dir / f"{q['id']}.json"
+  73          if not out.exists():
+  74              with open(path, encoding="utf-8") as fh:
+  75                  rec = json.load(fh)
+  76              v1 = v1 or VeriLit(Config(max_claims=args.max_claims, generator_style="loose",
+  77                                        evidence="abstract", detail_check=False))
+  78              print(f"== v1 replay {q['id']}")
+  79              old = v1.replay(rec)
+  80              old["question_id"], old["area"] = q["id"], q["area"]
+  81              old["replayed_from"] = str(path.relative_to(ROOT))
+  82              save(old, out)
+  83  
+```
+
+**Lines 84–89.** Loads all runs of both versions.
+
+```python
+  84      runs = {}
+  85      for name, folder in (("v2", v2_dir), ("v1", v1_dir)):
+  86          for q in questions:
+  87              with open(folder / f"{q['id']}.json", encoding="utf-8") as fh:
+  88                  runs[(name, q["id"])] = json.load(fh)
+  89  
+```
+
+**Lines 90–97.** Every original claim becomes an item to label (they are the baseline's claims, the same in both versions).
+
+```python
+  90      items, seen = [], set()
+  91      for q in questions:  # originals (identical in both versions)
+  92          for c in runs[("v2", q["id"])]["claims"]:
+  93              key = (c["original"]["text"].strip(), c["original"]["paper_id"])
+  94              seen.add(key)
+  95              items.append({"item_id": f"{q['id']}-{c['id']}-o", "qid": q["id"], "claim_id": c["id"],
+  96                            "kind": "original", "text": c["original"]["text"], "paper_id": c["original"]["paper_id"],
+  97                            "annotators": args.annotators})
+```
+
+**Lines 98–108.** Adds the final form of every verified claim either version changed, once each, and prints how many rows need labels.
+
+```python
+  98      for (name, qid), rec in runs.items():  # presented final forms that differ
+  99          for c in rec["claims"]:
+ 100              key = (c["final"]["text"].strip(), c["final"]["paper_id"])
+ 101              if c["status"] == "verified" and key not in seen:
+ 102                  seen.add(key)
+ 103                  items.append({"item_id": f"{qid}-{c['id']}-{name}", "qid": qid, "claim_id": c["id"],
+ 104                                "kind": f"final_{name}", "text": c["final"]["text"],
+ 105                                "paper_id": c["final"]["paper_id"], "annotators": args.annotators})
+ 106      n_orig = sum(it["kind"] == "original" for it in items)
+ 107      print(f"\n{len(items)} rows to label: {n_orig} original claims, {len(items) - n_orig} final forms.")
+ 108  
+```
+
+**Lines 109–114.** Never overwrites existing sheets; saves items.json.
+
+```python
+ 109      labels_dir.mkdir(parents=True, exist_ok=True)
+ 110      if (labels_dir / "items.json").exists():
+ 111          print("eval/stress/labels/items.json already exists; not overwriting the sheets.")
+ 112          return
+ 113      with open(labels_dir / "items.json", "w", encoding="utf-8") as fh:
+ 114          json.dump({"annotators": args.annotators, "items": items}, fh, indent=1, ensure_ascii=False)
+```
+
+**Lines 115–118.** Collects every paper from both versions, and the question text by id.
+
+```python
+ 115      papers = {}
+ 116      for rec in runs.values():
+ 117          papers.update(rec["papers"])
+ 118      questions_by_id = {q["id"]: q["question"] for q in questions}
+```
+
+**Lines 119–132.** Writes the same items to each annotator's sheet, each in a different random order.
+
+```python
+ 119      for name in args.annotators:
+ 120          rows = list(items)
+ 121          random.Random(f"stress-{name}").shuffle(rows)
+ 122          with open(labels_dir / f"labels_{name}.csv", "w", newline="", encoding="utf-8") as fh:
+ 123              w = csv.DictWriter(fh, fieldnames=SHEET_COLUMNS)
+ 124              w.writeheader()
+ 125              for it in rows:
+ 126                  p = papers[it["paper_id"]]
+ 127                  w.writerow({"item_id": it["item_id"], "label": "", "notes": "", "claim": it["text"],
+ 128                              "paper_title": p["title"], "paper_abstract": p["abstract"],
+ 129                              "paper_url": p.get("url") or "", "question": questions_by_id[it["qid"]]})
+ 130          print(f"Wrote eval/stress/labels/labels_{name}.csv")
+ 131  
+ 132  
+```
+
+**Lines 133–134.** Runs main().
+
+```python
+ 133  if __name__ == "__main__":
+ 134      main()
+```
+
+### `scripts/score_eval.py` (298 lines)
+
+*Turns the hand labels into our results.*
+
+> Every number in our results table comes from here: agreement, unsupported-claim rate, citation correctness, coverage, the feedback loop and the Verifier against the humans.
+
+**Lines 1–33.** Docstring: everything it reports, how disagreements are settled, and how a second round of labels is added.
+
+```python
+   1  """Score the custom test set from the hand labels (section 4 of the proposal).
+   2  
+   3  Reads eval/labels/items.json, the annotators' sheets (labels_<name>.csv) and the
+   4  runs in eval/runs/, and reports:
+   5  
+   6    * annotator agreement on the shared rows (raw agreement and Cohen's kappa);
+   7    * for VeriLit and the no-verification baseline:
+   8        - unsupported-claim rate: share of presented claims the hand labels mark
+   9          Contradicted or Insufficient (the baseline presents every original
+  10          claim; VeriLit presents only the claims it verified, in final form);
+  11        - citation correctness: share of presented citations whose paper supports
+  12          the claim (each claim cites one paper, so this is 1 - unsupported rate);
+  13        - evidence coverage: share of sub-questions with at least one presented
+  14          claim the hand labels mark Supported (so dropping claims can't score well);
+  15    * the feedback loop: retry success rate (retried claims that end verified, and
+  16      how many of those the hand labels confirm) and average retries per review;
+  17    * the Verifier against the hand labels on the original claims, with full-abstract
+  18      scoring (what VeriLit used) and best-passage scoring (recorded for comparison).
+  19  
+  20  Disagreements on shared rows: the first time, the script writes
+  21  eval/labels/disagreements.csv. Discuss each one, fill in `agreed_label`, and run
+  22  again; until then the first annotator's label is used. Kappa is always computed
+  23  from the sheets as labeled, before adjudication.
+  24  
+  25  A second round of labels (scripts/replay_eval_set.py writes eval/labels_v2/ for
+  26  claims a re-run presents that were never labeled) is added with --extra-labels;
+  27  claims are matched to labels by their text and cited paper.
+  28  
+  29  Usage:
+  30      python scripts/score_eval.py
+  31      python scripts/score_eval.py --runs eval/runs_v2 --extra-labels eval/labels_v2 --out custom_eval_v2.json
+  32  """
+  33  
+```
+
+**Lines 34–48.** Imports: scikit-learn's kappa and F1 functions, our label names and the project folder.
+
+```python
+  34  from __future__ import annotations
+  35  
+  36  import argparse
+  37  import csv
+  38  import json
+  39  from pathlib import Path
+  40  
+  41  from sklearn.metrics import cohen_kappa_score, f1_score, precision_recall_fscore_support
+  42  
+  43  from verilit.labels import CONTRADICTED, INSUFFICIENT, SUPPORTED
+  44  from verilit.pipeline import ROOT
+  45  
+  46  EVAL = ROOT / "eval"
+  47  
+  48  
+```
+
+**Lines 49–57.** show() for printing paths, and LETTER, which turns S, C and I into our label names.
+
+```python
+  49  def show(path: Path) -> str:
+  50      """Path relative to the project folder when inside it, else as given."""
+  51      try:
+  52          return str(path.resolve().relative_to(ROOT))
+  53      except ValueError:
+  54          return str(path)
+  55  LETTER = {"S": SUPPORTED, "C": CONTRADICTED, "I": INSUFFICIENT}
+  56  
+  57  
+```
+
+**Lines 58–62.** norm_label(): reads a label cell, tolerating lowercase or a whole word (it uses the first letter).
+
+```python
+  58  def norm_label(value: str) -> str | None:
+  59      v = (value or "").strip().upper()
+  60      return LETTER.get(v[:1]) if v else None
+  61  
+  62  
+```
+
+**Lines 63–69.** read_sheet(): reads an annotator's CSV into item id to label.
+
+```python
+  63  def read_sheet(path: Path) -> dict[str, str | None]:
+  64      if not path.exists():
+  65          return {}
+  66      with open(path, encoding="utf-8-sig") as fh:
+  67          return {row["item_id"]: norm_label(row.get("label", "")) for row in csv.DictReader(fh)}
+  68  
+  69  
+```
+
+**Lines 70–75.** binary(): accuracy, precision, recall and F1 of a yes/no decision (accept vs labeled Supported).
+
+```python
+  70  def binary(pred: list[bool], gold: list[bool]) -> dict:
+  71      p, r, f, _ = precision_recall_fscore_support(gold, pred, average="binary", zero_division=0)
+  72      acc = sum(a == b for a, b in zip(pred, gold)) / len(gold) if gold else 0.0
+  73      return {"n": len(gold), "accuracy": acc, "precision": float(p), "recall": float(r), "f1": float(f)}
+  74  
+  75  
+```
+
+**Lines 76–83.** rate() is a share of True values; fmt() prints a number or a dash.
+
+```python
+  76  def rate(values: list[bool]) -> float | None:
+  77      return sum(values) / len(values) if values else None
+  78  
+  79  
+  80  def fmt(x) -> str:
+  81      return "  -  " if x is None else f"{x:.3f}"
+  82  
+  83  
+```
+
+**Lines 84–99.** Options, then loads items.json and each annotator's sheet.
+
+```python
+  84  def main() -> None:
+  85      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  86      parser.add_argument("--labels", type=Path, default=EVAL / "labels")
+  87      parser.add_argument("--runs", type=Path, default=EVAL / "runs")
+  88      parser.add_argument("--results", type=Path, default=ROOT / "results")
+  89      parser.add_argument("--extra-labels", type=Path, nargs="*", default=[],
+  90                          help="further label folders (items.json + labels_<name>.csv), matched by claim text and paper")
+  91      parser.add_argument("--out", default="custom_eval.json", help="file name in --results")
+  92      args = parser.parse_args()
+  93  
+  94      with open(args.labels / "items.json", encoding="utf-8") as fh:
+  95          meta = json.load(fh)
+  96      annotators, items = meta["annotators"], meta["items"]
+  97      by_id = {it["item_id"]: it for it in items}
+  98      sheets = {name: read_sheet(args.labels / f"labels_{name}.csv") for name in annotators}
+  99  
+```
+
+**Lines 100–111.** Agreement on the shared rows: raw agreement and Cohen's kappa, computed from the labels as first given.
+
+```python
+ 100      # -- agreement on shared rows ----------------------------------------------
+ 101      shared = [it for it in items if len(it["annotators"]) > 1]
+ 102      a, b = annotators[0], annotators[1] if len(annotators) > 1 else annotators[0]
+ 103      both = [it for it in shared if sheets[a].get(it["item_id"]) and sheets[b].get(it["item_id"])]
+ 104      la = [sheets[a][it["item_id"]] for it in both]
+ 105      lb = [sheets[b][it["item_id"]] for it in both]
+ 106      agreement = {
+ 107          "shared_rows": len(shared), "labeled_by_both": len(both),
+ 108          "raw_agreement": rate([x == y for x, y in zip(la, lb)]),
+ 109          "cohen_kappa": float(cohen_kappa_score(la, lb)) if len(set(la + lb)) > 1 else None,
+ 110      }
+ 111  
+```
+
+**Lines 112–127.** Disagreements: if two annotators disagree on a shared row, the first run writes disagreements.csv for them to settle; later runs read the agreed labels from it.
+
+```python
+ 112      # Adjudication of disagreements.
+ 113      dis_path = args.labels / "disagreements.csv"
+ 114      agreed: dict[str, str | None] = {}
+ 115      if dis_path.exists():
+ 116          with open(dis_path, encoding="utf-8-sig") as fh:
+ 117              agreed = {r["item_id"]: norm_label(r.get("agreed_label", "")) for r in csv.DictReader(fh)}
+ 118      disagreements = [it for it, x, y in zip(both, la, lb) if x != y]
+ 119      if disagreements and not dis_path.exists():
+ 120          with open(dis_path, "w", encoding="utf-8-sig", newline="") as fh:
+ 121              w = csv.DictWriter(fh, fieldnames=["item_id", "agreed_label", a, b, "claim"])
+ 122              w.writeheader()
+ 123              for it in disagreements:
+ 124                  w.writerow({"item_id": it["item_id"], "agreed_label": "", a: sheets[a][it["item_id"]],
+ 125                              b: sheets[b][it["item_id"]], "claim": it["text"]})
+ 126          print(f"Wrote {show(dis_path)} ({len(disagreements)} rows): fill in agreed_label and re-run.")
+ 127  
+```
+
+**Lines 128–141.** human(): the final label of an item (the agreed one if they disagreed). labeled counts how many items have a label.
+
+```python
+ 128      def human(item_id: str) -> str | None:
+ 129          it = by_id.get(item_id)
+ 130          if it is None:
+ 131              return None
+ 132          labels = [sheets[n].get(item_id) for n in it["annotators"]]
+ 133          labels = [x for x in labels if x]
+ 134          if not labels:
+ 135              return None
+ 136          if len(set(labels)) > 1:
+ 137              return agreed.get(item_id) or labels[0]
+ 138          return labels[0]
+ 139  
+ 140      labeled = sum(human(it["item_id"]) is not None for it in items)
+ 141  
+```
+
+**Lines 142–148.** by_key: labels indexed by (claim text, paper), so a claim can be matched however it was produced.
+
+```python
+ 142      # Labels by (claim text, paper): the first round, then any extra rounds.
+ 143      by_key: dict[tuple[str, str], str] = {}
+ 144      for it in items:
+ 145          h = human(it["item_id"])
+ 146          if h:
+ 147              by_key.setdefault((it["text"].strip(), it["paper_id"]), h)
+ 148      extra_agreement = {}
+```
+
+**Lines 149–185.** Extra label rounds (e.g. eval/labels_v2): reads them, measures their agreement, writes their own disagreements file if needed, and adds their labels to by_key.
+
+```python
+ 149      for folder in args.extra_labels:
+ 150          with open(folder / "items.json", encoding="utf-8") as fh:
+ 151              extra = json.load(fh)
+ 152          ex_sheets = {n: read_sheet(folder / f"labels_{n}.csv") for n in extra["annotators"]}
+ 153          ex_agreed = {}
+ 154          if (folder / "disagreements.csv").exists():
+ 155              with open(folder / "disagreements.csv", encoding="utf-8-sig") as fh:
+ 156                  ex_agreed = {r["item_id"]: norm_label(r.get("agreed_label", "")) for r in csv.DictReader(fh)}
+ 157          pairs, ex_dis = [], []
+ 158          for it in extra["items"]:
+ 159              labels = [ex_sheets[n].get(it["item_id"]) for n in it["annotators"]]
+ 160              labels = [x for x in labels if x]
+ 161              if len(labels) >= 2:
+ 162                  pairs.append((labels[0], labels[1]))
+ 163                  if labels[0] != labels[1]:
+ 164                      ex_dis.append((it, labels))
+ 165              if labels:
+ 166                  h = labels[0] if len(set(labels)) == 1 else (ex_agreed.get(it["item_id"]) or labels[0])
+ 167                  by_key.setdefault((it["text"].strip(), it["paper_id"]), h)
+ 168                  labeled += 1
+ 169          xa, xb = [x for x, _ in pairs], [y for _, y in pairs]
+ 170          extra_agreement[show(folder)] = {
+ 171              "items": len(extra["items"]), "labeled_by_both": len(pairs),
+ 172              "raw_agreement": rate([x == y for x, y in pairs]),
+ 173              "cohen_kappa": float(cohen_kappa_score(xa, xb)) if len(set(xa + xb)) > 1 else None,
+ 174          }
+ 175          if ex_dis and not (folder / "disagreements.csv").exists():
+ 176              names = extra["annotators"]
+ 177              with open(folder / "disagreements.csv", "w", encoding="utf-8-sig", newline="") as fh:
+ 178                  w = csv.DictWriter(fh, fieldnames=["item_id", "agreed_label", *names, "claim"])
+ 179                  w.writeheader()
+ 180                  for it, labels in ex_dis:
+ 181                      w.writerow({"item_id": it["item_id"], "agreed_label": "", **dict(zip(names, labels)),
+ 182                                  "claim": it["text"]})
+ 183              print(f"Wrote {show(folder / 'disagreements.csv')} ({len(ex_dis)} rows): fill in agreed_label and re-run.")
+ 184          items = items + extra["items"]
+ 185  
+```
+
+**Lines 186–188.** human_claim(): the label of a claim's text and paper.
+
+```python
+ 186      def human_claim(form: dict) -> str | None:
+ 187          return by_key.get((form["text"].strip(), form["paper_id"]))
+ 188  
+```
+
+**Lines 189–194.** Loads the run for every question.
+
+```python
+ 189      # -- system metrics --------------------------------------------------------
+ 190      runs = {}
+ 191      for qid in sorted({it["qid"] for it in items}):
+ 192          with open(args.runs / f"{qid}.json", encoding="utf-8") as fh:
+ 193              runs[qid] = json.load(fh)
+ 194  
+```
+
+**Lines 195–198.** Accumulators: what each system presents, sub-question coverage, the Verifier's rows, and feedback-loop counts.
+
+```python
+ 195      systems = {"baseline": {"presented": [], "covered": []}, "verilit": {"presented": [], "covered": []}}
+ 196      verifier_rows = []
+ 197      retried, retry_human = 0, []
+ 198      retry_successes, total_retries = 0, 0
+```
+
+**Lines 199–209.** Baseline: presents every original claim, so each original's label counts for it. The Verifier's first attempt on each original is saved to compare with the humans.
+
+```python
+ 199      for qid, rec in runs.items():
+ 200          sq_supported = {"baseline": {sq["sq_id"]: False for sq in rec["sub_questions"]},
+ 201                          "verilit": {sq["sq_id"]: False for sq in rec["sub_questions"]}}
+ 202          for c in rec["claims"]:
+ 203              h_orig = human(f"{qid}-{c['id']}-o")
+ 204              if h_orig:
+ 205                  systems["baseline"]["presented"].append(h_orig)
+ 206                  sq_supported["baseline"][c["sub_question"]] |= h_orig == SUPPORTED
+ 207                  first = c["attempts"][0] if c["attempts"] else None
+ 208                  if first:
+ 209                      verifier_rows.append((first, h_orig))
+```
+
+**Lines 210–216.** VeriLit presents only verified claims, in their final form; their labels count for VeriLit.
+
+```python
+ 210              # The final form has its own label only if the loop changed the claim or its paper.
+ 211              h_final = human_claim(c["final"]) or (h_orig if c["final"]["text"] == c["original"]["text"]
+ 212                                                    and c["final"]["paper_id"] == c["original"]["paper_id"] else None)
+ 213              if c["status"] == "verified":
+ 214                  if h_final:
+ 215                      systems["verilit"]["presented"].append(h_final)
+ 216                      sq_supported["verilit"][c["sub_question"]] |= h_final == SUPPORTED
+```
+
+**Lines 217–226.** Feedback loop: claims retried, extra attempts, retried claims that ended verified, and whether the humans agree; then coverage per sub-question for both systems.
+
+```python
+ 217              if len(c["attempts"]) > 1:
+ 218                  retried += 1
+ 219                  total_retries += len(c["attempts"]) - 1
+ 220                  if c["status"] == "verified":
+ 221                      retry_successes += 1
+ 222                      if h_final:
+ 223                          retry_human.append(h_final == SUPPORTED)
+ 224          for name in systems:
+ 225              systems[name]["covered"] += list(sq_supported[name].values())
+ 226  
+```
+
+**Lines 227–237.** For each system: unsupported-claim rate (Contradicted or Insufficient), contradicted rate, citation correctness (1 minus unsupported, since each claim cites one paper) and evidence coverage.
+
+```python
+ 227      system_metrics = {}
+ 228      for name, s in systems.items():
+ 229          unsupported = rate([h != SUPPORTED for h in s["presented"]])
+ 230          system_metrics[name] = {
+ 231              "presented_claims_labeled": len(s["presented"]),
+ 232              "unsupported_claim_rate": unsupported,
+ 233              "contradicted_rate": rate([h == CONTRADICTED for h in s["presented"]]),
+ 234              "citation_correctness": None if unsupported is None else 1 - unsupported,
+ 235              "evidence_coverage": rate(s["covered"]),
+ 236          }
+ 237  
+```
+
+**Lines 238–244.** Feedback-loop summary: retry success rate, share confirmed by the labels, and retries per question.
+
+```python
+ 238      loop = {
+ 239          "claims_retried": retried,
+ 240          "retry_success_rate": retry_successes / retried if retried else None,
+ 241          "retry_successes_confirmed_by_labels": rate(retry_human),
+ 242          "avg_retries_per_review": total_retries / len(runs) if runs else None,
+ 243      }
+ 244  
+```
+
+**Lines 245–265.** The Verifier against the humans on the original claims: 3-way accuracy and macro-F1, and accept vs labeled Supported for the evidence mode used, with the detail check if it ran, and for the other evidence mode.
+
+```python
+ 245      # -- Verifier vs. hand labels (original claims) ------------------------------
+ 246      gold3 = [h for _, h in verifier_rows]
+ 247      pred3 = [a_["label"] for a_, _ in verifier_rows]
+ 248      gold_s = [h == SUPPORTED for h in gold3]
+ 249      thr = next(iter(runs.values()))["config"]["threshold"] if runs else 0.7
+ 250      evidence_used = next(iter(runs.values()))["config"].get("evidence", "abstract") if runs else "abstract"
+ 251      verifier = {
+ 252          "n": len(verifier_rows),
+ 253          "three_way_accuracy": rate([p == g for p, g in zip(pred3, gold3)]),
+ 254          "three_way_macro_f1": float(f1_score(gold3, pred3, average="macro", zero_division=0)) if gold3 else None,
+ 255          f"accept_vs_supported_{evidence_used}": binary(
+ 256              [a_.get("nli_accepted", a_["accepted"]) for a_, _ in verifier_rows], gold_s),
+ 257      }
+ 258      if any(a_.get("detail_supported") is not None for a_, _ in verifier_rows):
+ 259          verifier["accept_vs_supported_with_detail_check"] = binary([a_["accepted"] for a_, _ in verifier_rows], gold_s)
+ 260      alt_rows = [(a_, h) for a_, h in verifier_rows if a_.get("alt_p_supported") is not None]
+ 261      if alt_rows:
+ 262          other = "passages" if evidence_used == "abstract" else "abstract"
+ 263          verifier[f"accept_vs_supported_{other}"] = binary(
+ 264              [a_["alt_p_supported"] >= thr for a_, _ in alt_rows], [h == SUPPORTED for _, h in alt_rows])
+ 265  
+```
+
+**Lines 266–272.** Saves everything to results/custom_eval.json (or the name given with --out).
+
+```python
+ 266      result = {"runs": show(args.runs), "items": len(items), "items_labeled": labeled, "agreement": agreement,
+ 267                "extra_label_agreement": extra_agreement, "systems": system_metrics,
+ 268                "feedback_loop": loop, "verifier_vs_humans": verifier, "threshold": thr}
+ 269      args.results.mkdir(parents=True, exist_ok=True)
+ 270      with open(args.results / args.out, "w", encoding="utf-8") as fh:
+ 271          json.dump(result, fh, indent=2)
+ 272  
+```
+
+**Lines 273–296.** Prints the agreement, the results table, the feedback loop and the Verifier comparison.
+
+```python
+ 273      # -- print -------------------------------------------------------------------
+ 274      print(f"Labeled {labeled} of {len(items)} claims.")
+ 275      print(f"Agreement on {agreement['labeled_by_both']} shared rows: raw {fmt(agreement['raw_agreement'])}, "
+ 276            f"Cohen's kappa {fmt(agreement['cohen_kappa'])}")
+ 277      for folder, ag in extra_agreement.items():
+ 278          print(f"Agreement on {ag['labeled_by_both']} rows of {folder}: raw {fmt(ag['raw_agreement'])}, "
+ 279                f"Cohen's kappa {fmt(ag['cohen_kappa'])}")
+ 280      print()
+ 281      print(f"{'':<10}{'claims':>8}{'unsupported':>13}{'contradicted':>14}{'citation ok':>13}{'coverage':>10}")
+ 282      for name, m in system_metrics.items():
+ 283          print(f"{name:<10}{m['presented_claims_labeled']:>8}{fmt(m['unsupported_claim_rate']):>13}"
+ 284                f"{fmt(m['contradicted_rate']):>14}{fmt(m['citation_correctness']):>13}{fmt(m['evidence_coverage']):>10}")
+ 285      print(f"\nFeedback loop: {loop['claims_retried']} claims retried, success rate {fmt(loop['retry_success_rate'])} "
+ 286            f"(confirmed by labels: {fmt(loop['retry_successes_confirmed_by_labels'])}), "
+ 287            f"{fmt(loop['avg_retries_per_review'])} retries per review")
+ 288      print(f"\nVerifier vs. hand labels on {verifier['n']} original claims: 3-way accuracy "
+ 289            f"{fmt(verifier['three_way_accuracy'])}, macro-F1 {fmt(verifier['three_way_macro_f1'])}")
+ 290      for key, m in verifier.items():
+ 291          if key.startswith("accept_vs_supported_"):
+ 292              print(f"  accept vs. labeled Supported, {key.removeprefix('accept_vs_supported_'):<17}: "
+ 293                    f"precision {fmt(m['precision'])}  recall {fmt(m['recall'])}  F1 {fmt(m['f1'])}")
+ 294      print(f"\nSaved {show(args.results / args.out)}")
+ 295  
+ 296  
+```
+
+**Lines 297–298.** Runs main().
+
+```python
+ 297  if __name__ == "__main__":
+ 298      main()
+```
+
+### `web/index.html` (152 lines)
+
+*The demo page's structure.*
+
+> The page is plain HTML: a top bar, the Ask form with its settings, the progress stepper, and the Saved runs view. JavaScript fills in the rest.
+
+**Lines 1–10.** The page head: language, character set, mobile scaling, light and dark support, the title, the logo as a small inline SVG icon, and the stylesheet.
+
+```html
+   1  <!DOCTYPE html>
+   2  <html lang="en">
+   3  <head>
+   4  <meta charset="utf-8">
+   5  <meta name="viewport" content="width=device-width, initial-scale=1">
+   6  <meta name="color-scheme" content="light dark">
+   7  <title>VeriLit</title>
+   8  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g transform='translate(2 2) scale(.875)'><circle cx='16' cy='16' r='16' fill='%230e5c61'/><path d='M9.5 11.5h9M9.5 15.5h5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.6'/><path d='M14.5 20.2l3.4 3.4 6.8-8.4' fill='none' stroke='white' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'/></g></svg>">
+   9  <link rel="stylesheet" href="/static/app.css">
+  10  </head>
+```
+
+**Lines 11–25.** An icon sprite: small SVG icons (check, cross, arrow, search…) defined once and reused across the page.
+
+```html
+  11  <body>
+  12  
+  13  <!-- Inline icon sprite (design: Genspark) -->
+  14  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  15    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  16    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  17    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  18    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  19    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  20    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  21    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+  22    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  23    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  24    <symbol id="i-gap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+  25  </svg>
+```
+
+**Lines 26–44.** The top bar: the logo and name, the two tabs (Ask, Saved runs) and an empty #status area that JavaScript fills with the LLM and Verifier status.
+
+```html
+  26  
+  27  <header class="topbar">
+  28    <div class="wrap">
+  29      <div class="brand">
+  30        <svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="VeriLit logo">
+  31          <circle cx="16" cy="16" r="16" fill="var(--accent)"/>
+  32          <path d="M9.5 11.5h9M9.5 15.5h5.5" fill="none" stroke="var(--on-accent)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+  33          <path d="M14.5 20.2l3.4 3.4 6.8-8.4" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  34        </svg>
+  35        <span class="brand-name">VeriLit</span>
+  36        <span class="brand-tag">literature reviews where every claim is checked</span>
+  37      </div>
+  38      <nav class="tabs" aria-label="Views">
+  39        <button type="button" class="tab" data-view="ask" aria-current="page">Ask</button>
+  40        <button type="button" class="tab" data-view="saved">Saved runs</button>
+  41      </nav>
+  42      <div id="status" aria-label="System status"></div>
+  43    </div>
+  44  </header>
+```
+
+**Lines 45–60.** The Ask card: the question box (5 to 500 characters, checked by the browser), the Run button, and an empty area for the example chips.
+
+```html
+  45  
+  46  <main class="wrap">
+  47  
+  48    <!-- Ask -->
+  49    <div id="view-ask" class="view">
+  50      <section class="card ask" aria-labelledby="ask-title">
+  51        <h2 id="ask-title">Ask a research question</h2>
+  52        <p class="lede">VeriLit plans sub-questions, retrieves papers, drafts claims and checks each one against the paper it cites.</p>
+  53        <form id="ask-form" autocomplete="off">
+  54          <label class="lbl" for="question">Research question</label>
+  55          <div class="qrow">
+  56            <input id="question" name="question" type="text" minlength="5" maxlength="500"
+  57                   placeholder="e.g. How does retrieval-augmented generation reduce hallucination?">
+  58            <button id="run" class="btn primary" type="submit">Run VeriLit <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  59          </div>
+  60          <div id="examples" class="chips" role="group" aria-label="Example questions"></div>
+```
+
+**Lines 61–66.** The Settings button, which shows or hides the settings panel; aria-expanded tells screen readers whether it is open.
+
+```html
+  61  
+  62          <div class="settings">
+  63            <button type="button" class="disclosure" data-toggle aria-expanded="false" aria-controls="settings-panel">
+  64              <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg> Settings
+  65            </button>
+  66            <div id="settings-panel" class="settings-grid" hidden>
+```
+
+**Lines 67–86.** Four sliders with their current value: acceptance threshold (0.5 to 0.95, default 0.7), retries (0 to 3), papers per sub-question (3 to 8) and claims per sub-question (1 to 4).
+
+```html
+  67              <div class="field">
+  68                <div class="field-head"><label for="threshold">Accept a claim when P(supported) &ge;</label><output id="threshold-out" for="threshold">0.70</output></div>
+  69                <input type="range" id="threshold" min="0.5" max="0.95" step="0.05" value="0.7">
+  70                <p class="help">Claims scoring below this are retried, then left Unverified.</p>
+  71              </div>
+  72              <div class="field">
+  73                <div class="field-head"><label for="retries">Retries per claim</label><output id="retries-out" for="retries">2</output></div>
+  74                <input type="range" id="retries" min="0" max="3" step="1" value="2">
+  75                <p class="help">Evidence searches and rewrites before giving up.</p>
+  76              </div>
+  77              <div class="field">
+  78                <div class="field-head"><label for="papers">Papers per sub-question</label><output id="papers-out" for="papers">5</output></div>
+  79                <input type="range" id="papers" min="3" max="8" step="1" value="5">
+  80                <p class="help">More papers widen coverage but make each request longer.</p>
+  81              </div>
+  82              <div class="field">
+  83                <div class="field-head"><label for="claims">Claims per sub-question</label><output id="claims-out" for="claims">3</output></div>
+  84                <input type="range" id="claims" min="1" max="4" step="1" value="3">
+  85                <p class="help">Each claim is verified separately.</p>
+  86              </div>
+```
+
+**Lines 87–94.** Two menus: the retrieval method (semantic, BM25 or hybrid) and the Verifier's evidence (best passage or full abstract).
+
+```html
+  87              <div class="field">
+  88                <label class="lbl" for="retriever">Retrieval</label>
+  89                <select id="retriever"><option value="semantic" selected>Semantic (bge-small)</option><option value="bm25">Keyword (BM25)</option><option value="hybrid">Hybrid (semantic + BM25)</option></select>
+  90              </div>
+  91              <div class="field">
+  92                <label class="lbl" for="evidence">Verifier evidence</label>
+  93                <select id="evidence"><option value="passages" selected>Best 3-sentence passage</option><option value="abstract">Full abstract</option></select>
+  94              </div>
+```
+
+**Lines 95–102.** Two checkboxes: the detail check, and running the baseline as well for comparison.
+
+```html
+  95              <label class="check" for="detail">
+  96                <input type="checkbox" id="detail" checked>
+  97                <span>Detail check<small>After the NLI Verifier, the LLM checks that every number, name and condition in an accepted claim is in the abstract. About one extra LLM request per 6 claims.</small></span>
+  98              </label>
+  99              <label class="check" for="compare">
+ 100                <input type="checkbox" id="compare" checked>
+ 101                <span>Also run the baseline without verification<small>Same question, papers and claims with no checking, for side-by-side comparison. About one extra LLM request.</small></span>
+ 102              </label>
+```
+
+**Lines 103–107.** Closes the settings, the form and the Ask card.
+
+```html
+ 103            </div>
+ 104          </div>
+ 105        </form>
+ 106      </section>
+ 107  
+```
+
+**Lines 108–121.** The progress card (hidden until a run starts): status text, elapsed time, the five-step stepper (Planner to Synthesizer) and the live log.
+
+```html
+ 108      <section id="progress" class="card progress" aria-label="Run progress" hidden>
+ 109        <div class="progress-head">
+ 110          <div id="progress-label"><span class="live-dot" aria-hidden="true"></span><span id="progress-text">VeriLit is working</span></div>
+ 111          <div id="progress-time" aria-live="off"></div>
+ 112        </div>
+ 113        <ol id="stepper" class="stepper">
+ 114          <li data-step="planner"><span class="marker">1</span><span>Planner</span><span class="state">Waiting</span></li>
+ 115          <li data-step="retriever"><span class="marker">2</span><span>Retriever</span><span class="state">Waiting</span></li>
+ 116          <li data-step="generator"><span class="marker">3</span><span>Claim Generator</span><span class="state">Waiting</span></li>
+ 117          <li data-step="verifier"><span class="marker">4</span><span>Verifier</span><span class="state">Waiting</span></li>
+ 118          <li data-step="synthesizer"><span class="marker">5</span><span>Synthesizer</span><span class="state">Waiting</span></li>
+ 119        </ol>
+ 120        <div id="log" role="log" tabindex="0" aria-label="Run log"></div>
+ 121      </section>
+```
+
+**Lines 122–128.** The error box (hidden until needed), with a dismiss button; it reminds you saved runs still work.
+
+```html
+ 122  
+ 123      <div id="error" role="alert" hidden>
+ 124        <svg class="ic" style="width:20px;height:20px" aria-hidden="true"><use href="#i-alert"/></svg>
+ 125        <p><span id="error-msg"></span><span id="error-sub">Saved runs can still be opened; they do not call the API.</span></p>
+ 126        <button type="button" class="icon-btn" id="error-dismiss" aria-label="Dismiss error"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+ 127      </div>
+ 128    </div>
+```
+
+**Lines 129–144.** The Saved runs view: heading, hint, a filter box and an empty list that JavaScript fills.
+
+```html
+ 129  
+ 130    <!-- Saved runs -->
+ 131    <div id="view-saved" class="view saved" hidden>
+ 132      <div class="saved-top">
+ 133        <div>
+ 134          <h2>Saved runs</h2>
+ 135          <p class="hintline"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>The test set and every question asked here. Opening a saved run calls no API.</p>
+ 136        </div>
+ 137        <div class="search">
+ 138          <label class="sr-only" for="filter">Filter saved runs</label>
+ 139          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+ 140          <input id="filter" type="search" placeholder="Filter by question or tag">
+ 141        </div>
+ 142      </div>
+ 143      <ul id="runlist"></ul>
+ 144    </div>
+```
+
+**Lines 145–148.** The result area, shared by both views, filled when a run finishes or a saved run is opened.
+
+```html
+ 145  
+ 146    <!-- Result (shared by both views) -->
+ 147    <section id="result" aria-labelledby="result-title" hidden></section>
+ 148  </main>
+```
+
+**Lines 149–152.** Loads app.js and closes the page.
+
+```html
+ 149  
+ 150  <script src="/static/app.js"></script>
+ 151  </body>
+ 152  </html>
+```
+
+### `web/app.js` (426 lines)
+
+*The demo page's behaviour.*
+
+> app.js reads the settings, starts a run, follows its progress live, and draws the review and claim cards. Everything from papers or the LLM is inserted as text, never as HTML, so a paper can't inject code into the page.
+
+**Lines 1–3.** A note that all external text is inserted as text, never HTML (protects against code injection), and strict mode.
+
+```javascript
+   1  // VeriLit demo page. All text from papers and the LLM is inserted as text, never as HTML.
+   2  "use strict";
+   3  
+```
+
+**Lines 4–10.** $ is a shortcut to find an element; EXAMPLES are the three example questions shown as chips.
+
+```javascript
+   4  const $ = (sel) => document.querySelector(sel);
+   5  const SVG = "http://www.w3.org/2000/svg";
+   6  const EXAMPLES = [
+   7    "How does retrieval-augmented generation reduce hallucination in large language models?",
+   8    "How effective are deep learning methods for malware detection?",
+   9    "What are prompt injection attacks on LLM-based applications and how can they be mitigated?",
+  10  ];
+```
+
+**Lines 11–22.** Lookup tables: how each claim status looks (verified, unverified, not checked), the words for each loop action, and the five step names.
+
+```javascript
+  11  const STATUS = {
+  12    verified: { word: "Verified", cls: "ok", icon: "i-check" },
+  13    unverified: { word: "Unverified", cls: "bad", icon: "i-x" },
+  14    unchecked: { word: "Not checked", cls: "grey", icon: "i-minus" },
+  15  };
+  16  const ACTION = {
+  17    initial: "Checked against its cited paper",
+  18    "re-retrieve": "Searched for better evidence",
+  19    revise: "Rewrote the claim to match the abstract",
+  20  };
+  21  const STEPS = ["planner", "retriever", "generator", "verifier", "synthesizer"];
+  22  
+```
+
+**Lines 23–39.** h(): builds page elements from code. Text always becomes a text node, which is what keeps paper titles and LLM output from being treated as HTML.
+
+```javascript
+  23  // Build an element: h("p", {class: "x"}, "text", child, ...). Strings become text nodes.
+  24  function h(tag, attrs = {}, ...children) {
+  25    const el = document.createElement(tag);
+  26    for (const [k, v] of Object.entries(attrs)) {
+  27      if (v === null || v === undefined || v === false) continue;
+  28      if (k === "class") el.className = v;
+  29      else if (k === "style") el.style.cssText = v;
+  30      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+  31      else el.setAttribute(k, v === true ? "" : v);
+  32    }
+  33    for (const c of children.flat(Infinity)) {
+  34      if (c === null || c === undefined || c === false) continue;
+  35      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  36    }
+  37    return el;
+  38  }
+  39  
+```
+
+**Lines 40–50.** icon(): makes an icon from the sprite in index.html.
+
+```javascript
+  40  // An icon from the sprite in index.html.
+  41  function icon(name, extraClass = "") {
+  42    const svg = document.createElementNS(SVG, "svg");
+  43    svg.setAttribute("class", `ic ${extraClass}`.trim());
+  44    svg.setAttribute("aria-hidden", "true");
+  45    const use = document.createElementNS(SVG, "use");
+  46    use.setAttribute("href", `#${name}`);
+  47    svg.append(use);
+  48    return svg;
+  49  }
+  50  
+```
+
+**Lines 51–59.** toggle(): makes a button show or hide a panel and keeps aria-expanded correct.
+
+```javascript
+  51  // A button that shows/hides the element it controls (aria-expanded).
+  52  function toggle(button, panel) {
+  53    button.addEventListener("click", () => {
+  54      const open = button.getAttribute("aria-expanded") === "true";
+  55      button.setAttribute("aria-expanded", String(!open));
+  56      panel.hidden = open;
+  57    });
+  58  }
+  59  
+```
+
+**Lines 60–63.** A counter for unique element ids, and the page state: current results, which view is shown (VeriLit or Baseline), where they came from, and the saved-run list.
+
+```javascript
+  60  let uid = 0;
+  61  const nextId = (p) => `${p}-${++uid}`;
+  62  const state = { results: {}, mode: "verilit", source: null, runs: [] };
+  63  
+```
+
+**Lines 64–77.** loadStatus(): asks the server for /api/status and shows two pills: the LLM provider and model, and whether the Verifier is ready. If there is no key, it shows the error box.
+
+```javascript
+  64  // -- status ---------------------------------------------------------------------------
+  65  async function loadStatus() {
+  66    try {
+  67      const s = await (await fetch("/api/status")).json();
+  68      const pill = (ok, text, title) => h("span", { class: `pill ${ok ? "" : "bad"}`, title },
+  69        h("span", { class: `dot ${ok ? "" : "bad"}` }), text);
+  70      $("#status").replaceChildren(
+  71        pill(s.llm.ready, s.llm.ready ? `${s.llm.provider} · ${s.llm.model}` : "No LLM key", s.llm.message || ""),
+  72        pill(s.verifier, s.verifier ? "Verifier ready" : "Verifier not ready",
+  73          s.verifier ? "" : "Train it with scripts/finetune_verifier.py"));
+  74      if (!s.llm.ready) showError(s.llm.message);
+  75    } catch { /* the page still works for saved runs */ }
+  76  }
+  77  
+```
+
+**Lines 78–91.** showView(): switches between the Ask and Saved runs tabs; showError() fills and shows the error box.
+
+```javascript
+  78  // -- views -----------------------------------------------------------------------------
+  79  function showView(name) {
+  80    document.querySelectorAll(".tab").forEach((t) => {
+  81      if (t.dataset.view === name) t.setAttribute("aria-current", "page");
+  82      else t.removeAttribute("aria-current");
+  83    });
+  84    $("#view-ask").hidden = name !== "ask";
+  85    $("#view-saved").hidden = name !== "saved";
+  86    $("#result").hidden = !(state.source === name && Object.keys(state.results).length);
+  87    if (name === "saved" && state.runs.length === 0) loadRuns();
+  88  }
+  89  
+  90  function showError(msg) { $("#error-msg").textContent = msg; $("#error").hidden = false; }
+  91  
+```
+
+**Lines 92–100.** settings(): reads every slider, menu and checkbox into the request parameters.
+
+```javascript
+  92  // -- asking ----------------------------------------------------------------------------
+  93  function settings() {
+  94    return {
+  95      threshold: $("#threshold").value, max_retries: $("#retries").value, papers: $("#papers").value,
+  96      max_claims: $("#claims").value, retriever: $("#retriever").value, evidence: $("#evidence").value,
+  97      detail_check: $("#detail").checked, compare: $("#compare").checked,
+  98    };
+  99  }
+ 100  
+```
+
+**Lines 101–112.** setStep(): marks steps before the current one Done (with a check), the current one Running, and later ones Waiting.
+
+```javascript
+ 101  function setStep(step, allDone = false) {
+ 102    const idx = allDone ? STEPS.length : STEPS.indexOf(step);
+ 103    document.querySelectorAll("#stepper li").forEach((li, i) => {
+ 104      const done = i < idx, active = i === idx;
+ 105      li.className = done ? "done" : active ? "active" : "waiting";
+ 106      if (active) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+ 107      const marker = li.querySelector(".marker");
+ 108      marker.replaceChildren(done ? icon("i-check") : active ? "" : String(i + 1));
+ 109      li.querySelector(".state").textContent = done ? "Done" : active ? "Running" : "Waiting";
+ 110    });
+ 111  }
+ 112  
+```
+
+**Lines 113–121.** stepFor(): works out which agent a log message is about, so the stepper follows the server's progress.
+
+```javascript
+ 113  function stepFor(message) {
+ 114    if (message.startsWith("Planner")) return "planner";
+ 115    if (/^S\d+:/.test(message) || message.startsWith("Retriever")) return "retriever";
+ 116    if (message.startsWith("Claim Generator")) return "generator";
+ 117    if (message.startsWith("Verifier") || /^C\d+ /.test(message)) return "verifier";
+ 118    if (message.startsWith("Synthesizer")) return "synthesizer";
+ 119    return null;
+ 120  }
+ 121  
+```
+
+**Lines 122–130.** logLine(): one log line with a minutes:seconds time, with SUPPORTED shown in green and CONTRADICTED or INSUFFICIENT in red.
+
+```javascript
+ 122  function logLine(started, message) {
+ 123    const s = Math.round((Date.now() - started) / 1000);
+ 124    const t = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+ 125    const parts = message.split(/\b(SUPPORTED|CONTRADICTED|INSUFFICIENT)\b/);
+ 126    return h("div", {}, h("span", { class: "t" }, t),
+ 127      parts.map((p) => p === "SUPPORTED" ? h("span", { class: "okk" }, p)
+ 128        : (p === "CONTRADICTED" || p === "INSUFFICIENT") ? h("span", { class: "bd" }, p) : p));
+ 129  }
+ 130  
+```
+
+**Lines 131–152.** ask() starts a run: it opens an EventSource on /api/ask (the server-sent events stream), starts the elapsed-time counter, clears old results, shows the progress card and disables the Run button.
+
+```javascript
+ 131  function ask(question) {
+ 132    const params = new URLSearchParams({ question, ...settings() });
+ 133    const es = new EventSource(`/api/ask?${params}`);
+ 134    const started = Date.now();
+ 135    const timer = setInterval(() => {
+ 136      $("#progress-time").textContent = `${Math.round((Date.now() - started) / 1000)} s elapsed`;
+ 137    }, 500);
+ 138    let currentMode = null;
+ 139  
+ 140    state.results = {};
+ 141    state.source = "ask";
+ 142    $("#result").hidden = true;
+ 143    $("#error").hidden = true;
+ 144    $("#progress").hidden = false;
+ 145    $("#progress").classList.remove("finished");
+ 146    $("#progress-text").textContent = "VeriLit is working";
+ 147    $("#log").replaceChildren();
+ 148    $("#run").disabled = true;
+ 149    setStep("planner");
+ 150  
+ 151    const finish = () => { es.close(); clearInterval(timer); $("#run").disabled = false; };
+ 152  
+```
+
+**Lines 153–166.** Each log event: when the server switches from VeriLit to the baseline, it labels the log and resets the stepper; then it moves the stepper and appends the line.
+
+```javascript
+ 153    es.addEventListener("log", (ev) => {
+ 154      const { mode, message } = JSON.parse(ev.data);
+ 155      const log = $("#log");
+ 156      if (mode !== currentMode) {
+ 157        currentMode = mode;
+ 158        $("#progress-text").textContent = mode === "verilit" ? "VeriLit is working" : "Baseline (no verification) is working";
+ 159        log.append(h("div", { class: "mode" }, mode === "verilit" ? "VeriLit" : "Baseline, without verification"));
+ 160        setStep("planner");
+ 161      }
+ 162      const step = stepFor(message);
+ 163      if (step) setStep(step);
+ 164      log.append(logLine(started, message));
+ 165      log.scrollTop = log.scrollHeight;
+ 166    });
+```
+
+**Lines 167–172.** Each result event: stores the result for its mode, shows VeriLit first, and draws it.
+
+```javascript
+ 167    es.addEventListener("result", (ev) => {
+ 168      const data = JSON.parse(ev.data);
+ 169      state.results[data.mode] = data;
+ 170      if (data.mode === "verilit" || !state.results.verilit) state.mode = data.mode;
+ 171      render();
+ 172    });
+```
+
+**Lines 173–186.** A failure shows the error message; done closes the stream and marks every step Done; a lost connection shows a clear message.
+
+```javascript
+ 173    es.addEventListener("failed", (ev) => { showError(JSON.parse(ev.data).message); finish(); });
+ 174    es.addEventListener("done", () => {
+ 175      finish();
+ 176      setStep(null, true);
+ 177      $("#progress").classList.add("finished");
+ 178      $("#progress-text").textContent = "Done";
+ 179      state.runs = []; // refresh the saved list the next time it opens
+ 180    });
+ 181    es.onerror = () => {
+ 182      if (es.readyState === EventSource.CLOSED) return;
+ 183      showError("Lost the connection to the VeriLit server. Is it still running?");
+ 184      finish();
+ 185    };
+ 186  }
+```
+
+**Lines 187–193.** loadRuns(): fetches the list of saved runs from /api/runs.
+
+```javascript
+ 187  
+ 188  // -- saved runs ------------------------------------------------------------------------
+ 189  async function loadRuns() {
+ 190    state.runs = await (await fetch("/api/runs")).json();
+ 191    renderRuns();
+ 192  }
+ 193  
+```
+
+**Lines 194–202.** runTags(): the small tags on a saved-run card (VeriLit or Baseline, and where it came from: test set v1 or v2, stress test, or asked here).
+
+```javascript
+ 194  function runTags(r) {
+ 195    return [
+ 196      h("span", { class: `tag ${r.mode === "verilit" ? "v" : ""}` }, r.mode === "verilit" ? "VeriLit" : "Baseline"),
+ 197      h("span", { class: "tag" }, RUN_SOURCE[r.folder] ? `${RUN_SOURCE[r.folder]} · ${r.stem}${r.area ? " · " + r.area : ""}` : "asked here"),
+ 198    ];
+ 199  }
+ 200  
+ 201  const RUN_SOURCE = { eval_v2: "test set (v2)", eval: "test set (v1)", stress: "stress test (v2)" };
+ 202  
+```
+
+**Lines 203–216.** renderRuns(): filters the saved runs by the text typed (it matches the question, the run id like stress/Q23, the area and the mode) and draws a card for each.
+
+```javascript
+ 203  function renderRuns() {
+ 204    const q = $("#filter").value.trim().toLowerCase();
+ 205    const items = state.runs.filter((r) => !q || `${r.question} ${r.id} ${r.area} ${r.mode}`.toLowerCase().includes(q));
+ 206    $("#runlist").replaceChildren(...items.map((r) => h("li", {},
+ 207      h("button", { type: "button", class: "runcard", onclick: () => openRun(r.id) },
+ 208        h("span", { class: "q" }, r.question),
+ 209        h("span", { class: "tags" }, runTags(r)),
+ 210        h("span", { class: "foot" },
+ 211          r.mode === "verilit"
+ 212            ? [icon("i-check"), h("b", {}, `${r.verified} of ${r.claims}`), " claims verified"]
+ 213            : [icon("i-minus"), h("b", {}, r.claims), " claims · not checked"])))));
+ 214    if (items.length === 0) $("#runlist").append(h("li", { class: "empty" }, "No saved runs match."));
+ 215  }
+ 216  
+```
+
+**Lines 217–225.** openRun(): fetches one saved run and shows it, without calling any API.
+
+```javascript
+ 217  async function openRun(id) {
+ 218    const data = await (await fetch(`/api/runs/${id}`)).json();
+ 219    state.results = { [data.record.mode]: data };
+ 220    state.mode = data.record.mode;
+ 221    state.source = "saved";
+ 222    render();
+ 223    $("#result").scrollIntoView({ block: "start" });
+ 224  }
+ 225  
+```
+
+**Lines 226–233.** download(): saves the report or the full record as a file (the two buttons above a result).
+
+```javascript
+ 226  // -- rendering a result -------------------------------------------------------------------
+ 227  function download(name, text, type) {
+ 228    const url = URL.createObjectURL(new Blob([text], { type }));
+ 229    const a = h("a", { href: url, download: name });
+ 230    document.body.append(a); a.click(); a.remove();
+ 231    setTimeout(() => URL.revokeObjectURL(url), 1000);
+ 232  }
+ 233  
+```
+
+**Lines 234–241.** citeLink(): a clickable [n] that jumps to the reference; a number with no matching reference is shown in red.
+
+```javascript
+ 234  function citeLink(n, ref) {
+ 235    return h("a", {
+ 236      class: `cite ${ref ? "" : "missing"}`, href: `#ref-${n}`,
+ 237      title: ref ? ref.citation : "This reference number does not exist",
+ 238      "aria-label": `Reference ${n}`,
+ 239    }, `[${n}]`);
+ 240  }
+ 241  
+```
+
+**Lines 242–259.** reviewParagraphs(): splits the review into paragraphs and turns every [n] or [1, 3] into citation links, keeping all other text as plain text.
+
+```javascript
+ 242  function reviewParagraphs(text, refs) {
+ 243    const byN = new Map(refs.map((r) => [r.n, r]));
+ 244    return text.split(/\n\s*\n/).filter((p) => p.trim()).map((para) => {
+ 245      const p = h("p");
+ 246      let last = 0;
+ 247      for (const m of para.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)) {
+ 248        p.append(para.slice(last, m.index));
+ 249        m[1].split(",").map((x) => Number(x.trim())).forEach((n, i) => {
+ 250          if (i) p.append(" ");
+ 251          p.append(citeLink(n, byN.get(n)));
+ 252        });
+ 253        last = m.index + m[0].length;
+ 254      }
+ 255      p.append(para.slice(last));
+ 256      return p;
+ 257    });
+ 258  }
+ 259  
+```
+
+**Lines 260–270.** confidence(): the bar under each claim: P(supported) as a filled bar, a tick at the threshold, green if it passed and red if not.
+
+```javascript
+ 260  function confidence(pSupported, threshold) {
+ 261    const pass = pSupported >= threshold;
+ 262    return h("div", { class: "conf" },
+ 263      h("div", { class: "conf-label" }, "P(supported) ", h("b", {}, pSupported.toFixed(2)), ` · accept at ${threshold.toFixed(2)}`),
+ 264      h("div", {
+ 265        class: `bar ${pass ? "" : "bad"}`, role: "img",
+ 266        style: `--p:${Math.round(pSupported * 100)}%;--t:${threshold * 100}%`,
+ 267        "aria-label": `P(supported) ${pSupported.toFixed(2)}, ${pass ? "at or above" : "below"} accept threshold ${threshold.toFixed(2)}`,
+ 268      }, h("span", { class: "fill" }), h("span", { class: "tick" })));
+ 269  }
+ 270  
+```
+
+**Lines 271–277.** notChecked(): an empty bar for claims that were never scored (baseline claims).
+
+```javascript
+ 271  function notChecked(threshold) {
+ 272    return h("div", { class: "conf" },
+ 273      h("div", { class: "conf-label" }, "P(supported) ", h("b", {}, "—"), " · not verified"),
+ 274      h("div", { class: "bar empty", role: "img", style: `--t:${threshold * 100}%`, "aria-label": "Not verified" },
+ 275        h("span", { class: "tick" })));
+ 276  }
+ 277  
+```
+
+**Lines 278–302.** timeline(): the 'How it was checked' list: each attempt (checked, searched for better evidence, rewrote), its result and P(supported), the other evidence mode's score, the detail check's result, the rewritten text or new paper, and for unverified claims why it stopped.
+
+```javascript
+ 278  function timeline(c, papers, maxRetries, evidence) {
+ 279    const altName = evidence === "passages" ? "Full abstract" : "Best 3-sentence passage";
+ 280    const items = c.attempts.map((a) => {
+ 281      if (a.text === null) {
+ 282        return h("li", { class: "bad" }, `${ACTION[a.action] || a.action}: the abstract says nothing relevant, so the claim was dropped.`);
+ 283      }
+ 284      const ok = a.accepted;
+ 285      const paper = papers[a.paper_id];
+ 286      return h("li", { class: ok ? "ok" : "bad" },
+ 287        ACTION[a.action] || a.action, h("span", { class: "arrow" }, "→"),
+ 288        h("span", { class: `o ${ok ? "ok" : "bad"}` }, `${(a.label || "").toLowerCase()} (P ${a.p_supported.toFixed(2)})`),
+ 289        a.alt_p_supported != null ? h("span", { class: "paper-line" }, `${altName}: P ${a.alt_p_supported.toFixed(2)}`) : null,
+ 290        a.detail_supported === false ? h("span", { class: "paper-line" }, `Detail check: ${a.detail_issue || "a detail is not stated in the abstract"}`) : null,
+ 291        a.detail_supported === true ? h("span", { class: "paper-line" }, "Detail check: every detail is in the abstract") : null,
+ 292        a.action === "revise" ? h("em", {}, `“${a.text}”`) : null,
+ 293        a.action === "re-retrieve" && paper ? h("span", { class: "paper-line" }, `Paper: ${paper.title}`) : null);
+ 294    });
+ 295    if (c.status === "unverified") {
+ 296      items.push(h("li", {}, c.attempts.length - 1 >= maxRetries
+ 297        ? "Retry limit reached. The claim stays Unverified and is left out of the review."
+ 298        : "No further retry could help. The claim stays Unverified and is left out of the review."));
+ 299    }
+ 300    return h("ol", { class: "timeline" }, items);
+ 301  }
+ 302  
+```
+
+**Lines 303–321.** claimCard() first works out the claim's status, paper, latest score and number of retries, and builds the 'How it was checked' button and panel (already open for unverified claims).
+
+```javascript
+ 303  function claimCard(c, rec, refOf) {
+ 304    const f = c.final;
+ 305    const st = STATUS[c.status];
+ 306    const paper = rec.papers[f.paper_id];
+ 307    const scored = [...c.attempts].reverse().find((a) => a.p_supported != null);
+ 308    const retries = Math.max(0, c.attempts.length - 1);
+ 309    const ref = refOf.get(f.paper_id);
+ 310  
+ 311    let how = null;
+ 312    if (c.attempts.length) {
+ 313      const panelId = nextId("how");
+ 314      const open = c.status === "unverified";
+ 315      const btn = h("button", { type: "button", class: "how", "aria-expanded": String(open), "aria-controls": panelId },
+ 316        icon("i-chev"), `How it was verified · ${retries ? `${retries} ${retries === 1 ? "retry" : "retries"}` : "no retries"}`);
+ 317      const panel = h("div", { class: "how-panel", id: panelId, hidden: !open }, timeline(c, rec.papers, rec.config.max_retries, rec.config.evidence || "abstract"));
+ 318      toggle(btn, panel);
+ 319      how = [btn, panel];
+ 320    }
+ 321  
+```
+
+**Lines 322–334.** Then it builds the card: claim id and status badge, the claim text, its citation and paper (linked), the confidence bar and the panel.
+
+```javascript
+ 322    return h("article", { class: `claim ${st.cls}` },
+ 323      h("div", { class: "claim-top" }, h("span", { class: "cid" }, c.id),
+ 324        h("span", { class: `badge ${st.cls}` }, icon(st.icon), st.word)),
+ 325      h("p", { class: "claim-text" }, f.text),
+ 326      h("p", { class: "source" },
+ 327        ref ? [citeLink(ref, { citation: rec.references.find((r) => r.n === ref).citation }), " "] : null,
+ 328        paper && paper.url ? h("a", { class: "title", href: paper.url, target: "_blank", rel: "noopener noreferrer" }, paper.title)
+ 329          : (paper ? paper.title : f.paper_id),
+ 330        paper ? ` · ${paper.year || "n.d."}${paper.venue ? " · " + paper.venue : ""}` : ""),
+ 331      scored ? confidence(scored.p_supported, rec.config.threshold) : notChecked(rec.config.threshold),
+ 332      how);
+ 333  }
+ 334  
+```
+
+**Lines 335–338.** stat(): one number box in the summary row.
+
+```javascript
+ 335  function stat(value, label, cls = "") {
+ 336    return h("li", { class: `stat ${cls}` }, h("div", { class: "num" }, value), h("div", { class: "lbl2" }, label));
+ 337  }
+ 338  
+```
+
+**Lines 339–353.** render() starts: picks the result to show and builds the VeriLit/Baseline toggle (disabled if that version wasn't run).
+
+```javascript
+ 339  function render() {
+ 340    const data = state.results[state.mode];
+ 341    if (!data) return;
+ 342    const rec = data.record;
+ 343    const s = rec.stats;
+ 344    const isVeri = rec.mode === "verilit";
+ 345    const refOf = new Map(rec.references.map((r) => [r.paper_id, r.n]));
+ 346  
+ 347    const seg = h("div", { class: "seg", role: "group", "aria-label": "Result variant" },
+ 348      ["verilit", "baseline"].map((m) => h("button", {
+ 349        type: "button", "aria-pressed": String(state.mode === m), disabled: !state.results[m],
+ 350        title: state.results[m] ? "" : (state.source === "saved" ? "Not saved for this run" : "Still running, or not requested"),
+ 351        onclick: () => { state.mode = m; render(); },
+ 352      }, m === "verilit" ? "VeriLit" : "Baseline")));
+ 353  
+```
+
+**Lines 354–360.** The summary numbers: claims, verified, unverified, retries, sub-questions covered and time, with fewer for the baseline.
+
+```javascript
+ 354    const stats = isVeri
+ 355      ? [stat(s.claims, "claims"), stat(s.verified, "verified", "ok"), stat(s.unverified, "unverified", s.unverified ? "bad" : ""),
+ 356         stat(s.total_retries, "retries"), stat(`${s.sub_questions_covered}/${s.sub_questions}`, "sub-questions covered"),
+ 357         stat(`${Math.round(s.seconds)} s`, `${s.llm_requests} LLM requests`)]
+ 358      : [stat(s.claims, "claims, none checked"), stat(`${s.sub_questions_covered}/${s.sub_questions}`, "sub-questions covered"),
+ 359         stat(`${Math.round(s.seconds)} s`, `${s.llm_requests} LLM requests`)];
+ 360  
+```
+
+**Lines 361–371.** The review card: the review with citation links, the evidence gaps if any, and the numbered references.
+
+```javascript
+ 361    const paper = h("article", { class: "card paper", "aria-labelledby": "review-title" },
+ 362      h("span", { class: "kicker" }, isVeri ? "VeriLit · verified synthesis" : "Baseline · no verification"),
+ 363      h("h3", { id: "review-title" }, "Literature review"),
+ 364      h("div", { class: "prose" }, reviewParagraphs(rec.review, rec.references)),
+ 365      rec.evidence_gaps.length ? h("aside", { class: "gaps", "aria-labelledby": "gaps-title" }, icon("i-gap"),
+ 366        h("div", {}, h("h4", { id: "gaps-title" }, "Evidence gaps"),
+ 367          h("ul", {}, rec.evidence_gaps.map((g) => h("li", {}, `No verified claim for: ${g}`))))) : null,
+ 368      h("section", { class: "refs", "aria-labelledby": "refs-title" },
+ 369        h("h4", { id: "refs-title" }, "References"),
+ 370        h("ol", {}, rec.references.map((r) => h("li", { id: `ref-${r.n}` }, r.citation)))));
+ 371  
+```
+
+**Lines 372–386.** Claims grouped by sub-question, each group collapsible, with a short count.
+
+```javascript
+ 372    const groups = rec.sub_questions.map((sq) => {
+ 373      const claims = rec.claims.filter((c) => c.sub_question === sq.sq_id);
+ 374      if (!claims.length) return null;
+ 375      const verified = claims.filter((c) => c.status === "verified").length;
+ 376      const groupId = nextId("group");
+ 377      const btn = h("button", { type: "button", class: "sq-btn", "aria-expanded": "true", "aria-controls": groupId },
+ 378        h("span", { class: "sq-id" }, sq.sq_id), h("span", { class: "txt" }, sq.question), icon("i-chev"));
+ 379      const body = h("div", { id: groupId }, claims.map((c) => claimCard(c, rec, refOf)));
+ 380      toggle(btn, body);
+ 381      return h("section", { class: "group" },
+ 382        h("h4", {}, btn),
+ 383        h("p", { class: "sq-sum" }, isVeri ? `${claims.length} claims · ${verified} verified` : `${claims.length} claims · not checked`),
+ 384        body);
+ 385    });
+ 386  
+```
+
+**Lines 387–394.** The claims column: heading, a legend of the statuses, and a note in Baseline view that nothing was checked.
+
+```javascript
+ 387    const claimsCol = h("div", { class: "claims" },
+ 388      h("div", { class: "claims-head" }, h("h3", {}, "Claims"),
+ 389        h("div", { class: "legend", "aria-label": "Legend" },
+ 390          Object.values(STATUS).map((st) => h("span", { class: `badge ${st.cls}` }, icon(st.icon), st.word)))),
+ 391      isVeri ? null : h("div", { class: "base-note" }, icon("i-info"),
+ 392        h("span", {}, "In the Baseline view the Verifier is skipped, so claims are shown exactly as the generator wrote them.")),
+ 393      groups);
+ 394  
+```
+
+**Lines 395–408.** Puts it all together: the question as the title, model and settings, the toggle, download buttons, the summary and the two columns.
+
+```javascript
+ 395    $("#result").replaceChildren(
+ 396      h("div", { class: "rhead" },
+ 397        h("span", { class: "kicker" }, `Literature review${data.id ? " · " + data.id : ""}`),
+ 398        h("h2", { id: "result-title" }, rec.question),
+ 399        h("p", { class: "meta" }, `${rec.llm.model} · ${rec.config.retriever} retrieval · accept at P(supported) ≥ ${rec.config.threshold}`)),
+ 400      h("div", { class: "toolbar" }, seg,
+ 401        h("div", { class: "btns" },
+ 402          h("button", { type: "button", class: "btn sm", onclick: () => download("verilit-report.md", data.markdown, "text/markdown") }, icon("i-down"), "Report .md"),
+ 403          h("button", { type: "button", class: "btn sm", onclick: () => download("verilit-record.json", JSON.stringify(rec, null, 2), "application/json") }, icon("i-down"), "Record .json"))),
+ 404      h("ul", { class: "stats", "aria-label": "Run summary" }, stats),
+ 405      h("div", { class: "cols" }, paper, claimsCol));
+ 406    $("#result").hidden = false;
+ 407  }
+ 408  
+```
+
+**Lines 409–418.** Wiring: tab clicks, toggle buttons, the example chips (clicking fills the question box), slider values shown as you move them, and the error box's close button.
+
+```javascript
+ 409  // -- wiring ---------------------------------------------------------------------------------
+ 410  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showView(t.dataset.view)));
+ 411  document.querySelectorAll("[data-toggle]").forEach((b) => toggle(b, document.getElementById(b.getAttribute("aria-controls"))));
+ 412  $("#examples").replaceChildren(h("span", { class: "hint" }, "Try:"),
+ 413    ...EXAMPLES.map((q) => h("button", { type: "button", class: "chip", onclick: () => { $("#question").value = q; $("#question").focus(); } }, q)));
+ 414  for (const [id, digits] of [["threshold", 2], ["retries", 0], ["papers", 0], ["claims", 0]]) {
+ 415    const input = $(`#${id}`), out = $(`#${id}-out`);
+ 416    input.addEventListener("input", () => { out.textContent = Number(input.value).toFixed(digits); });
+ 417  }
+ 418  $("#error-dismiss").addEventListener("click", () => { $("#error").hidden = true; });
+```
+
+**Lines 419–426.** The form: an empty box runs the first example; otherwise it trims the question and starts the run. The filter box updates the saved list as you type, and the page loads the status on start.
+
+```javascript
+ 419  $("#ask-form").addEventListener("submit", (e) => {
+ 420    e.preventDefault();
+ 421    const q = $("#question").value.trim() || EXAMPLES[0];
+ 422    $("#question").value = q;
+ 423    ask(q);
+ 424  });
+ 425  $("#filter").addEventListener("input", renderRuns);
+ 426  loadStatus();
+```
+
+### `web/app.css` (280 lines)
+
+*The demo page's look.*
+
+> Plain CSS: colours for light and dark mode, then the style of each part of the page, with layouts for phones.
+
+**Lines 1–2.** A header comment.
+
+```css
+   1  /* VeriLit demo styles. Design: Genspark mockup, adapted for the live app. */
+   2  
+```
+
+**Lines 3–17.** Design tokens for light mode: background and surface colours, text colours, lines, the teal accent, green for verified, red for unverified, grey for not checked, shadows, fonts and corner radius.
+
+```css
+   3  /* ---------- Tokens ---------- */
+   4  :root{
+   5    --bg:#f6f1e7; --surface:#fffdf8; --surface-2:#f1ebde;
+   6    --ink:#1d2125; --ink-2:#464b52; --muted:#666a70;
+   7    --line:#dcd3c1; --line-2:#e9e2d2;
+   8    --accent:#0e5c61; --accent-hover:#0a4a4e; --on-accent:#ffffff; --accent-soft:#dfecea; --accent-ring:rgba(14,92,97,.35);
+   9    --ok:#2b6a3d; --ok-bg:#e4efe1; --ok-line:#2f7d46;
+  10    --bad:#9e2f27; --bad-bg:#f7e4e0; --bad-line:#b23a30;
+  11    --grey:#5f6368; --grey-bg:#ece7dc; --grey-line:#a7a294;
+  12    --shadow:0 1px 2px rgba(60,45,10,.05);
+  13    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Charter,"Book Antiqua",Georgia,"Times New Roman",serif;
+  14    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  15    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  16    --r:12px; --r-lg:14px;
+  17  }
+```
+
+**Lines 18–30.** The same tokens for dark mode, used automatically when the computer is set to dark.
+
+```css
+  18  @media (prefers-color-scheme:dark){
+  19    :root{
+  20      --bg:#16181a; --surface:#1e2124; --surface-2:#262a2e;
+  21      --ink:#ece8df; --ink-2:#c4c0b6; --muted:#9fa09a;
+  22      --line:#343a3f; --line-2:#2b3034;
+  23      --accent:#6cc3c3; --accent-hover:#8bd3d3; --on-accent:#0b1f20; --accent-soft:#1c3435; --accent-ring:rgba(108,195,195,.35);
+  24      --ok:#86cf94; --ok-bg:#1d3023; --ok-line:#4fa264;
+  25      --bad:#f09a90; --bad-bg:#3a2321; --bad-line:#d9574b;
+  26      --grey:#aaa9a2; --grey-bg:#2b2f33; --grey-line:#5c6166;
+  27      --shadow:0 1px 2px rgba(0,0,0,.3);
+  28    }
+  29  }
+  30  
+```
+
+**Lines 31–51.** Base styles: box sizing, smooth scrolling (only if the user allows motion), body font, resets, a visible focus outline for keyboard users, icon size, a screen-reader-only class, page width and spacing.
+
+```css
+  31  /* ---------- Base ---------- */
+  32  *,*::before,*::after{box-sizing:border-box}
+  33  html{-webkit-text-size-adjust:100%}
+  34  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  35  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:hidden}
+  36  h1,h2,h3,h4,p,ul,ol{margin:0}
+  37  button,input,select{font:inherit;color:inherit}
+  38  button{cursor:pointer}
+  39  a{color:var(--accent)}
+  40  [hidden]{display:none !important}
+  41  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  42  .ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  43  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  44  .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+  45  main.wrap{padding-top:32px;padding-bottom:80px}
+  46  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+  47  .kicker{font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  48  section[id],div[id],li[id]{scroll-margin-top:16px}
+  49  #progress,#error{margin-top:24px}
+  50  #result{margin-top:48px;scroll-margin-top:24px}
+  51  
+```
+
+**Lines 52–59.** Buttons: the normal button, the primary (teal) Run button, its disabled look while running, and the small buttons.
+
+```css
+  52  /* ---------- Buttons ---------- */
+  53  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;transition:background .15s,border-color .15s}
+  54  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+  55  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  56  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  57  .btn.primary:disabled{opacity:.6;cursor:progress}
+  58  .btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+  59  
+```
+
+**Lines 60–81.** The top bar: logo and name, the tabs with an underline on the current one, the status pills, and a phone layout that hides the tagline and moves the tabs to their own row.
+
+```css
+  60  /* ---------- Top bar ---------- */
+  61  .topbar{background:var(--surface);border-bottom:1px solid var(--line)}
+  62  .topbar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-top:14px;padding-bottom:14px}
+  63  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  64  .brand-name{font:700 22px/1 var(--serif);letter-spacing:.01em}
+  65  .brand-tag{font-size:13px;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
+  66  .tabs{display:flex;gap:4px;margin-left:8px}
+  67  .tab{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 12px;font-weight:600;font-size:15px;color:var(--ink-2)}
+  68  .tab:hover{color:var(--accent)}
+  69  .tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+  70  #status{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+  71  .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+  72  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok-line);flex:none}
+  73  .dot.bad{background:var(--bad-line)}
+  74  .pill.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-line)}
+  75  @media (max-width:760px){
+  76    .brand-tag{display:none}
+  77    .tabs{margin-left:0;order:3;width:100%;border-top:1px solid var(--line-2);padding-top:4px}
+  78    #status{margin-left:0;order:2}
+  79    .topbar .wrap{justify-content:space-between}
+  80  }
+  81  
+```
+
+**Lines 82–117.** The Ask card: the large question box and Run button, the example chips, the Settings button with its rotating arrow, the two-column settings grid, sliders, menus and checkboxes, and a one-column phone layout.
+
+```css
+  82  /* ---------- Ask ---------- */
+  83  .ask{padding:32px}
+  84  .ask h2{font:600 28px/1.2 var(--serif);margin-bottom:4px}
+  85  .ask .lede{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+  86  label.lbl,.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+  87  .qrow{display:flex;gap:12px}
+  88  #question{flex:1;min-width:0;height:56px;padding:0 18px;font-size:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+  89  #question::placeholder{color:var(--muted)}
+  90  #question:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+  91  #run{height:56px;padding:0 24px;font-size:16px}
+  92  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+  93  .chips .hint{font-size:13px;color:var(--muted);margin-right:4px}
+  94  .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--ink-2);text-align:left;line-height:1.35}
+  95  .chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  96  .settings{margin-top:24px;border-top:1px solid var(--line);padding-top:8px}
+  97  .disclosure{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:12px 0;font-weight:600;font-size:15px;text-align:left}
+  98  .disclosure .ic{transition:transform .15s}
+  99  .disclosure[aria-expanded="true"] .ic{transform:rotate(90deg)}
+ 100  .disclosure:hover{color:var(--accent)}
+ 101  .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;padding:8px 0 4px}
+ 102  .field-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+ 103  .field-head label{font-weight:600;font-size:14px}
+ 104  .field output{font:700 14px var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+ 105  input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
+ 106  .help{font-size:12.5px;color:var(--muted);margin-top:4px}
+ 107  select{width:100%;height:42px;padding:0 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+ 108  .check{display:flex;gap:12px;align-items:flex-start;grid-column:1/-1;font-size:14.5px;cursor:pointer}
+ 109  .check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+ 110  .check small{display:block;color:var(--muted);font-size:12.5px}
+ 111  @media (max-width:640px){
+ 112    .ask{padding:20px}
+ 113    .qrow{flex-direction:column}
+ 114    #run{width:100%}
+ 115    .settings-grid{grid-template-columns:minmax(0,1fr)}
+ 116  }
+ 117  
+```
+
+**Lines 118–155.** The progress card: the five-step stepper with connecting lines, done/running/waiting styles, a pulse on the running step (turned off if the user prefers less motion), the live log with green and red labels, and a vertical stepper on phones.
+
+```css
+ 118  /* ---------- Progress ---------- */
+ 119  .progress{padding:24px 32px 28px}
+ 120  .progress-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+ 121  #progress-label{font-weight:600;display:flex;align-items:center;gap:10px}
+ 122  #progress-time{font:600 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+ 123  .stepper{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0}
+ 124  .stepper li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:600;font-size:14px;color:var(--muted);padding:0 4px}
+ 125  .stepper li::before{content:"";position:absolute;top:15px;left:calc(-50% + 22px);right:calc(50% + 22px);height:2px;background:var(--line)}
+ 126  .stepper li:first-child::before{display:none}
+ 127  .stepper li.done::before,.stepper li.active::before{background:var(--accent)}
+ 128  .marker{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font:700 12px var(--mono)}
+ 129  .stepper li.done{color:var(--ink)}
+ 130  .stepper li.done .marker{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ 131  .stepper li.active{color:var(--accent)}
+ 132  .stepper li.active .marker{border-color:var(--accent);animation:pulse 1.8s ease-out infinite}
+ 133  .stepper li.active .marker::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+ 134  .stepper .state{font:500 11.5px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+ 135  .stepper li.active .state{color:var(--accent)}
+ 136  @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-ring)}100%{box-shadow:0 0 0 12px transparent}}
+ 137  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.4s ease-in-out infinite}
+ 138  .progress.finished .live-dot{animation:none;background:var(--ok-line)}
+ 139  @keyframes blink{50%{opacity:.25}}
+ 140  @media (prefers-reduced-motion:reduce){.stepper li.active .marker,.live-dot{animation:none}}
+ 141  #log{margin-top:24px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font:12.5px/1.75 var(--mono);color:var(--ink-2);max-height:190px;overflow:auto}
+ 142  #log:empty{display:none}
+ 143  #log div{white-space:pre-wrap;overflow-wrap:anywhere}
+ 144  #log .t{color:var(--muted);margin-right:8px}
+ 145  #log .okk{color:var(--ok);font-weight:700}
+ 146  #log .bd{color:var(--bad);font-weight:700}
+ 147  #log .mode{color:var(--accent);font-weight:700;margin-top:4px}
+ 148  @media (max-width:520px){
+ 149    .progress{padding:20px}
+ 150    .stepper{grid-template-columns:1fr}
+ 151    .stepper li{flex-direction:row;text-align:left;gap:12px;padding:8px 0}
+ 152    .stepper li::before{top:-8px;height:16px;left:15px;right:auto;width:2px}
+ 153    .stepper .state{margin-left:auto}
+ 154  }
+ 155  
+```
+
+**Lines 156–162.** The error box and its close button.
+
+```css
+ 156  /* ---------- Error ---------- */
+ 157  #error{display:flex;align-items:center;gap:12px;background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:12px;padding:12px 12px 12px 16px;color:var(--bad)}
+ 158  #error p{flex:1;font-weight:600;font-size:14.5px}
+ 159  #error p #error-sub{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
+ 160  .icon-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:0;background:none;color:inherit}
+ 161  .icon-btn:hover{background:rgba(0,0,0,.07)}
+ 162  
+```
+
+**Lines 163–182.** The result header: question title, model line, the VeriLit/Baseline toggle, the download buttons, the summary numbers (2, 3 or 6 per row depending on screen width) and the two columns (stacked on narrow screens).
+
+```css
+ 163  /* ---------- Result ---------- */
+ 164  .rhead h2{font:600 clamp(26px,3.4vw,40px)/1.2 var(--serif);max-width:26em;margin:12px 0 12px;letter-spacing:-.005em}
+ 165  .meta{font-size:13.5px;color:var(--muted);font-family:var(--mono);overflow-wrap:anywhere}
+ 166  .toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:24px 0}
+ 167  .seg{display:inline-flex;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;gap:2px}
+ 168  .seg button{border:1px solid transparent;background:none;border-radius:9px;padding:7px 18px;font-weight:600;font-size:14px;color:var(--ink-2)}
+ 169  .seg button[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--accent);box-shadow:var(--shadow)}
+ 170  .seg button:disabled{opacity:.45;cursor:default}
+ 171  .toolbar .btns{display:flex;gap:8px;margin-left:auto}
+ 172  .stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:40px}
+ 173  .stat{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+ 174  .stat .num{font:600 32px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+ 175  .stat .lbl2{font-size:13px;color:var(--muted);margin-top:4px}
+ 176  .stat.ok .num{color:var(--ok)}
+ 177  .stat.bad .num{color:var(--bad)}
+ 178  @media (min-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ 179  @media (min-width:1100px){.stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+ 180  .cols{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:40px;align-items:start}
+ 181  @media (max-width:1060px){.cols{grid-template-columns:minmax(0,1fr);gap:40px}}
+ 182  
+```
+
+**Lines 183–204.** The review card: serif text like a paper, citation pills (red if a number is missing), the evidence-gaps box and the numbered reference list, highlighted when you click a citation.
+
+```css
+ 183  /* Review page */
+ 184  .paper{padding:48px 56px 40px}
+ 185  .paper .kicker{display:block;margin-bottom:24px}
+ 186  .paper h3{font:600 26px/1.2 var(--serif);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+ 187  .prose p{font:400 clamp(17px,1.2vw + 12px,18px)/1.65 var(--serif);max-width:70ch;margin-bottom:1.1em;color:var(--ink);hyphens:auto}
+ 188  .cite{display:inline-block;font:600 12px/1.5 var(--sans);padding:0 6px;margin:0 1px;border-radius:6px;background:var(--accent-soft);color:var(--accent);text-decoration:none;vertical-align:baseline;border:1px solid transparent}
+ 189  .cite:hover{border-color:var(--accent);text-decoration:underline}
+ 190  .cite.missing{background:var(--bad-bg);color:var(--bad)}
+ 191  .gaps{display:flex;gap:16px;margin:32px 0;padding:16px 20px;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r)}
+ 192  .gaps h4{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+ 193  .gaps ul{padding-left:18px;font:15.5px/1.55 var(--serif);color:var(--ink-2)}
+ 194  .gaps li+li{margin-top:4px}
+ 195  .gaps .ic{color:var(--accent);margin-top:2px;width:20px;height:20px}
+ 196  .refs{margin-top:32px}
+ 197  .refs h4{font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;color:var(--ink-2)}
+ 198  .refs ol{padding:0;margin:0;list-style:none;counter-reset:r}
+ 199  .refs li{counter-increment:r;position:relative;padding:8px 8px 8px 40px;font:15px/1.5 var(--serif);color:var(--ink-2);border-radius:8px;overflow-wrap:anywhere}
+ 200  .refs li::before{content:"[" counter(r) "]";position:absolute;left:8px;font:600 12.5px/1.9 var(--sans);color:var(--muted)}
+ 201  .refs li:target{background:var(--accent-soft);color:var(--ink)}
+ 202  .refs em{font-style:italic}
+ 203  @media (max-width:640px){.paper{padding:28px 20px}}
+ 204  
+```
+
+**Lines 205–260.** Claims: sub-question groups, claim cards with a green, red or grey left edge, status badges, the confidence bar with its threshold tick, the 'How it was checked' button and the timeline with coloured dots for each attempt.
+
+```css
+ 205  /* Claims */
+ 206  .claims-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:8px}
+ 207  .claims-head h3{font:600 26px/1.2 var(--serif)}
+ 208  .legend{display:flex;gap:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+ 209  .group{margin-top:32px}
+ 210  .sq-id{font:700 12px var(--mono);color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;white-space:nowrap}
+ 211  .sq-btn{width:100%;background:none;border:0;padding:0;text-align:left;display:flex;gap:10px;align-items:baseline;font:600 17px/1.35 var(--serif)}
+ 212  .sq-btn .ic{align-self:center;transition:transform .15s;margin-left:auto}
+ 213  .sq-btn[aria-expanded="true"] .ic{transform:rotate(90deg)}
+ 214  .sq-btn:hover .txt{color:var(--accent)}
+ 215  .sq-sum{font:13px var(--sans);color:var(--muted);margin:4px 0 12px 0}
+ 216  .claim{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:var(--r);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+ 217  .claim.ok{border-left-color:var(--ok-line)}
+ 218  .claim.bad{border-left-color:var(--bad-line)}
+ 219  .claim.grey{border-left-color:var(--grey-line);background:var(--surface)}
+ 220  .claim-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+ 221  .cid{font:700 12px var(--mono);color:var(--muted)}
+ 222  .badge{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--sans);padding:5px 10px 5px 8px;border-radius:999px;white-space:nowrap}
+ 223  .badge .ic{width:13px;height:13px;stroke-width:2.6}
+ 224  .badge.ok{background:var(--ok-bg);color:var(--ok)}
+ 225  .badge.bad{background:var(--bad-bg);color:var(--bad)}
+ 226  .badge.grey{background:var(--grey-bg);color:var(--grey)}
+ 227  .claim-text{font:400 16.5px/1.55 var(--serif)}
+ 228  .source{font-size:13px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+ 229  .source a.title{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--line)}
+ 230  .source a.title:hover{color:var(--accent);border-bottom-color:var(--accent)}
+ 231  .conf{margin-top:14px}
+ 232  .conf-label{font-size:12.5px;color:var(--ink-2);margin-bottom:8px;font-variant-numeric:tabular-nums}
+ 233  .conf-label b{font-family:var(--mono);color:var(--ink)}
+ 234  .bar{position:relative;height:6px;border-radius:999px;background:var(--line-2);border:1px solid var(--line);margin:8px 0 4px}
+ 235  .bar .fill{position:absolute;left:0;top:-1px;bottom:-1px;border-radius:999px;background:var(--ok-line);width:var(--p)}
+ 236  .bar.bad .fill{background:var(--bad-line)}
+ 237  .bar .tick{position:absolute;left:var(--t);top:-5px;width:2px;height:14px;margin-left:-1px;background:var(--ink);border-radius:1px}
+ 238  .bar.empty{background:transparent;border-style:dashed}
+ 239  .bar.empty .tick{opacity:.35}
+ 240  .how{display:flex;align-items:center;gap:6px;margin-top:12px;background:none;border:0;padding:6px 0;font-weight:600;font-size:13.5px;color:var(--accent)}
+ 241  .how .ic{width:14px;height:14px;transition:transform .15s}
+ 242  .how[aria-expanded="true"] .ic{transform:rotate(90deg)}
+ 243  .how:hover{text-decoration:underline}
+ 244  .how-panel{border-top:1px solid var(--line-2);margin-top:4px;padding-top:12px}
+ 245  .timeline{list-style:none;margin:0;padding:0 0 0 2px}
+ 246  .timeline li{position:relative;padding:0 0 16px 26px;font-size:14px;line-height:1.5}
+ 247  .timeline li:last-child{padding-bottom:0}
+ 248  .timeline li::before{content:"";position:absolute;left:6px;top:16px;bottom:-2px;width:2px;background:var(--line)}
+ 249  .timeline li:last-child::before{display:none}
+ 250  .timeline li::after{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--grey-line);background:var(--surface)}
+ 251  .timeline li.ok::after{border-color:var(--ok-line);background:var(--ok-bg)}
+ 252  .timeline li.bad::after{border-color:var(--bad-line);background:var(--bad-bg)}
+ 253  .timeline .arrow{color:var(--muted);margin:0 4px}
+ 254  .timeline .o{font-weight:700}
+ 255  .timeline .o.ok{color:var(--ok)}
+ 256  .timeline .o.bad{color:var(--bad)}
+ 257  .timeline em{display:block;margin-top:4px;font:italic 15px/1.5 var(--serif);color:var(--ink-2)}
+ 258  .timeline .paper-line{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+ 259  .base-note{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--muted);padding:12px 14px;border:1px dashed var(--grey-line);border-radius:var(--r);margin:16px 0 0}
+ 260  
+```
+
+**Lines 261–279.** Saved runs: heading, the filter box with its search icon, the grid of run cards and their tags.
+
+```css
+ 261  /* ---------- Saved ---------- */
+ 262  .saved h2{font:600 clamp(26px,3vw,34px)/1.2 var(--serif)}
+ 263  .saved-top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin:8px 0 24px}
+ 264  .hintline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:8px}
+ 265  .search{position:relative;flex:1 1 280px;max-width:420px}
+ 266  .search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+ 267  #filter{width:100%;height:44px;padding:0 14px 0 40px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+ 268  #filter:focus{border-color:var(--accent)}
+ 269  #runlist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+ 270  #runlist .empty{color:var(--muted);font-size:14px}
+ 271  .runcard{display:flex;flex-direction:column;gap:16px;justify-content:space-between;width:100%;height:100%;text-align:left;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);transition:border-color .15s}
+ 272  .runcard:hover{border-color:var(--accent)}
+ 273  .runcard .q{font:600 18px/1.35 var(--serif)}
+ 274  .tags{display:flex;flex-wrap:wrap;gap:6px}
+ 275  .tag{font:600 11.5px/1 var(--sans);padding:5px 9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+ 276  .tag.v{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+ 277  .runcard .foot{font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+ 278  .runcard .foot b{font-variant-numeric:tabular-nums}
+ 279  
+```
+
+**Lines 280–280.** Narrower side margins on phones.
+
+```css
+ 280  @media (max-width:640px){.wrap{padding:0 16px}}
+```
+
