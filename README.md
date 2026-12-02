@@ -12,7 +12,7 @@ question → Planner → Retriever → Claim Generator → Verifier ─┬─ su
 
 Team: Maryam Asif (23k-0505), Nimra Ashraf (23k-0867)
 
-**Project report:** [docs/REPORT.md](docs/REPORT.md) ([PDF, 3 pages](docs/VeriLit_Report.pdf); [extended version](docs/REPORT_extended.md)) · **Demo video:** [docs/VeriLit_Demo.mp4](docs/VeriLit_Demo.mp4)
+**Project report:** [docs/REPORT.md](docs/REPORT.md) ([PDF, 3 pages](docs/VeriLit_Report.pdf); [extended version](docs/REPORT_extended.md)) · **Slides:** [PDF](docs/VeriLit_Slides.pdf), [PowerPoint](docs/VeriLit_Slides.pptx) · **Demo video:** [docs/VeriLit_Demo.mp4](docs/VeriLit_Demo.mp4)
 
 ## Setup
 
