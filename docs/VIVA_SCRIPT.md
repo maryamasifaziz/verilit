@@ -4,6 +4,21 @@ What to say, what to click and what every line of code does. Read the quoted par
 
 1. Project talk (about 5 minutes)  2. Live demo (about 4 minutes)  3. Code tour (about 3 minutes)  4. Code questions  5. Every line of the core files  6. Every line of the evaluation scripts and the demo page
 
+## 0. The 10-minute plan
+
+Maryam speaks for the first 4.5 minutes, Nimra for the rest.
+
+| Time | Part | Who | What to cover |
+|---|---|---|---|
+| 0:00–1:00 | Intro | Maryam | Slides 1–2: who you are, what VeriLit is, and the problem it solves. |
+| 1:00–3:00 | Problem and system | Maryam | Slides 3–4: the idea (generate, verify, write), the five agents, the retry loop and the baseline. |
+| 3:00–4:30 | Verifier | Maryam | Slides 5–7: NLI, DeBERTa-v3-small fine-tuned on SciFact (0.43 → 0.74), calibration (0.16 → 0.06); retrieval in one sentence. |
+| 4:30–6:00 | Results | Nimra | Slides 8–11: the two test sets, the results table (33.8% → 20.3% in the stress test), v1 → v2, and the takeaway. |
+| 6:00–8:30 | Live demo | Nimra | Slide 12: Demo 1 (open claim C9), Demo 2 (the Baseline toggle) and Demo 4 (saved run stress/Q23). Demos 3 and 5 only if the TA asks or time allows. |
+| 8:30–10:00 | Limits and questions | Nimra | Slides 13–14, then questions. Show the code tour (section 3) only if the TA asks to see the code. |
+
+Practise once with a timer: if you run long, shorten the Verifier part (skip retrieval) and do only Demo 1 and Demo 4.
+
 ## 1. The project talk
 
 **Slide 1 · Title (Maryam)**
